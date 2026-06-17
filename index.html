@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Garden — Brain Games for Seniors</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1710;--ink2:#5C4F3A;--ink3:#9C8E78;
+  --paper:#FAF7F0;--parchment:#F2EBD9;--linen:#E8DEC8;
+  --moss:#4A6741;--mossl:#D4E8C8;--mossd:#2E4228;
+  --amber:#C47A2A;--amberl:#F5E8CC;--amberd:#8A5218;
+  --rose:#B85C5C;--rosel:#F5DADA;
+  --honey:#E8A020;--honeyl:#FDF3DC;
+  --r:16px;--rsm:10px;
+  --sh:0 4px 24px rgba(28,23,16,.10);--shs:0 2px 8px rgba(28,23,16,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:18px;scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'Outfit',sans-serif;line-height:1.6;min-height:100vh;font-size:1rem;}
+.skip{position:absolute;top:-120px;left:0;background:var(--moss);color:#fff;padding:.5rem 1.2rem;font-weight:600;z-index:9999;border-radius:0 0 10px 0;}
+.skip:focus{top:0;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--mossd),var(--moss));padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:#fff;font-weight:600;display:flex;align-items:center;gap:.4rem;}
+.logo em{color:#B8D8A0;font-style:italic;}
+.hdr-right{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.streak-badge{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:20px;padding:.28rem .85rem;font-size:.78rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.35rem;}
+.streak-badge .fire{font-size:.9rem;}
+.streak-badge.streak-bronze{background:rgba(196,122,42,.25);border-color:rgba(196,122,42,.5);}
+.streak-badge.streak-silver{background:rgba(232,160,32,.28);border-color:rgba(232,160,32,.55);}
+.streak-badge.streak-gold{background:rgba(255,215,80,.32);border-color:rgba(255,215,80,.6);color:#fff;}
+.streak-badge.streak-pop{animation:streakPop .9s ease;}
+@keyframes streakPop{0%{transform:scale(1)}30%{transform:scale(1.25)}50%{transform:scale(1.05)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.a11y-bar{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;}
+.a11y-btn{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:.3rem .8rem;font-size:.78rem;font-family:'Outfit',sans-serif;color:#fff;cursor:pointer;font-weight:500;transition:all .15s;}
+.a11y-btn:hover,.a11y-btn:focus{background:rgba(255,255,255,.28);outline:2px solid #B8D8A0;outline-offset:2px;}
+.a11y-btn.on{background:#B8D8A0;color:var(--mossd);border-color:#B8D8A0;}
+.fs-wrap{display:flex;align-items:center;gap:.4rem;}
+.fs-label{color:rgba(255,255,255,.8);font-size:.72rem;font-weight:500;white-space:nowrap;}
+.fs-slider{-webkit-appearance:none;appearance:none;width:80px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);outline:none;cursor:pointer;}
+.fs-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#B8D8A0;cursor:pointer;}
+.fs-slider:focus{outline:2px solid #B8D8A0;outline-offset:2px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--mossd),var(--moss));padding:2.2rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50px;background:var(--paper);clip-path:ellipse(60% 100% at 50% 100%);}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:#fff;font-weight:600;margin-bottom:.4rem;position:relative;}
+.hero p{color:#C8E0B0;font-size:.92rem;max-width:460px;margin:0 auto;font-weight:300;position:relative;}
+.daily-banner{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.35);border-radius:20px;padding:.4rem 1.1rem;font-size:.8rem;color:#fff;font-weight:600;margin-top:.85rem;cursor:pointer;transition:background .15s;}
+.daily-banner:hover{background:rgba(255,255,255,.25);}
+
+/* MAIN */
+main{max-width:920px;margin:0 auto;padding:1.8rem 1.2rem 5rem;}
+
+/* GAME NAV */
+.game-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.75rem;margin-bottom:2rem;}
+.gnb{background:var(--paper);border:2px solid var(--linen);border-radius:var(--r);padding:.9rem .7rem;cursor:pointer;text-align:center;font-family:'Outfit',sans-serif;transition:all .2s;position:relative;box-shadow:var(--shs);}
+.gnb:hover,.gnb:focus{border-color:var(--moss);background:var(--mossl);transform:translateY(-2px);box-shadow:var(--sh);outline:3px solid var(--moss);outline-offset:2px;}
+.gnb.active{border-color:var(--mossd);background:var(--mossl);border-width:2.5px;box-shadow:var(--sh);}
+.gicon{font-size:1.7rem;margin-bottom:.25rem;display:block;}
+.glabel{font-size:.82rem;font-weight:700;color:var(--ink);display:block;}
+.gdesc{font-size:.68rem;color:var(--ink3);display:block;margin-top:1px;}
+.gbadge{position:absolute;top:-8px;right:-8px;background:var(--amber);color:#fff;font-size:.58rem;font-weight:700;padding:2px 6px;border-radius:20px;}
+.gbest{display:block;font-size:.65rem;color:var(--moss);font-weight:600;margin-top:3px;}
+.glast{display:block;font-size:.62rem;color:var(--ink3);margin-top:1px;}
+
+/* PANELS */
+.panel{display:none;background:var(--paper);border:1.5px solid var(--linen);border-radius:var(--r);padding:1.8rem 1.6rem;box-shadow:var(--sh);animation:sIn .22s ease;}
+.panel.active{display:block;}
+@keyframes sIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ptitle{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--ink);margin-bottom:.15rem;font-weight:600;}
+.psub{font-size:.8rem;color:var(--ink3);margin-bottom:1rem;font-style:italic;}
+.instr{background:var(--amberl);border-left:4px solid var(--amber);padding:.8rem 1rem;border-radius:0 var(--rsm) var(--rsm) 0;margin-bottom:1.3rem;font-size:.86rem;color:var(--ink2);line-height:1.6;}
+.instr strong{color:var(--ink);}
+.read-aloud{background:transparent;border:1.5px solid var(--linen);border-radius:20px;padding:.3rem .85rem;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--ink3);font-family:'Outfit',sans-serif;display:inline-flex;align-items:center;gap:.35rem;margin-bottom:.9rem;transition:all .15s;}
+.read-aloud:hover,.read-aloud:focus{background:var(--amberl);border-color:var(--amber);color:var(--amberd);outline:2px solid var(--amber);outline-offset:2px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.6rem 1.2rem;border:2px solid var(--linen);border-radius:var(--rsm);background:var(--parchment);color:var(--ink);font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn:hover,.btn:focus{background:var(--mossl);border-color:var(--moss);outline:3px solid var(--moss);outline-offset:2px;}
+.bgreen{background:var(--moss);color:#fff;border-color:var(--mossd);}
+.bgreen:hover,.bgreen:focus{background:var(--mossd);}
+.bamber{background:var(--amber);color:#fff;border-color:var(--amberd);}
+.bamber:hover,.bamber:focus{background:var(--amberd);}
+.brose{background:var(--rosel);color:var(--rose);border-color:var(--rose);}
+.brow{display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;}
+
+/* MESSAGES */
+.msg{padding:.88rem 1rem;border-radius:var(--rsm);font-size:.88rem;font-weight:600;margin-top:.9rem;text-align:center;display:none;animation:pop .2s ease;}
+@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
+.msg.ok{background:var(--mossl);color:var(--mossd);border:2px solid var(--moss);}
+.msg.no{background:var(--rosel);color:var(--rose);border:2px solid var(--rose);}
+.msg.show{display:block;}
+
+/* STATS */
+.stats{display:flex;gap:.65rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.stat{flex:1;min-width:68px;background:var(--parchment);border-radius:var(--rsm);padding:.68rem;text-align:center;border:1px solid var(--linen);}
+.snum{font-size:1.5rem;font-weight:700;color:var(--mossd);font-family:'Cormorant Garamond',serif;}
+.slbl{font-size:.68rem;color:var(--ink3);margin-top:2px;font-weight:500;}
+
+/* PROGRESS */
+.pgwrap{margin-top:.9rem;}
+.pglbl{font-size:.74rem;color:var(--ink3);margin-bottom:4px;font-weight:500;}
+.pgbar{height:8px;background:var(--linen);border-radius:4px;overflow:hidden;}
+.pgfill{height:100%;background:linear-gradient(90deg,var(--moss),var(--mossd));border-radius:4px;transition:width .4s;}
+
+/* SHARE BUTTON */
+.share-btn{background:linear-gradient(135deg,var(--amber),var(--amberd));color:#fff;border:none;border-radius:var(--rsm);padding:.65rem 1.4rem;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;display:none;align-items:center;gap:.4rem;transition:all .15s;box-shadow:0 2px 10px rgba(196,122,42,.3);}
+.share-btn:hover,.share-btn:focus{transform:translateY(-1px);box-shadow:0 4px 14px rgba(196,122,42,.4);outline:2px solid var(--amber);outline-offset:2px;}
+.share-btn.show{display:inline-flex;}
+
+/* SOUND TOGGLE */
+.sound-btn{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:20px;padding:.28rem .75rem;font-size:.74rem;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;display:flex;align-items:center;gap:.3rem;transition:all .15s;}
+.sound-btn:hover,.sound-btn:focus{background:rgba(255,255,255,.25);outline:2px solid #B8D8A0;outline-offset:2px;}
+.sound-btn.on{background:rgba(184,216,160,.25);border-color:#B8D8A0;}
+
+/* SUDOKU */
+.su-diff{display:flex;gap:.45rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.sudiffbtn{padding:.38rem .95rem;border:2px solid var(--linen);border-radius:20px;background:var(--parchment);font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--ink);transition:all .15s;}
+.sudiffbtn.on{background:var(--moss);color:#fff;border-color:var(--mossd);}
+.sugrid{display:grid;grid-template-columns:repeat(9,1fr);background:var(--ink);gap:1px;border:3px solid var(--ink);max-width:378px;margin:0 auto 1rem;overflow:hidden;}
+.sc{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;border:none;width:100%;font-family:'Outfit',sans-serif;transition:background .1s;}
+.sc.given{color:var(--mossd);background:var(--mossl);}
+.sc.sel{background:#FFFBEB;outline:3px solid var(--amber);outline-offset:-2px;}
+.sc.err{background:var(--rosel);color:var(--rose);}
+.sc.hint{background:#E8F4FD;color:#1A6FA8;outline:2px solid #5BAED4;outline-offset:-1px;animation:hintpop .4s ease;}
+@keyframes hintpop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.sc.br{border-right:2.5px solid var(--ink);}
+.sc.bb{border-bottom:2.5px solid var(--ink);}
+.numpad{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:.8rem 0;}
+.np{width:44px;height:44px;border:2px solid var(--linen);border-radius:8px;background:var(--parchment);font-size:1.08rem;font-weight:700;cursor:pointer;color:var(--ink);font-family:'Outfit',sans-serif;transition:all .15s;}
+.np:hover,.np:focus{background:var(--mossl);border-color:var(--moss);outline:2px solid var(--moss);outline-offset:2px;}
+
+/* MEMORY */
+.mem-size{display:flex;gap:.45rem;margin-bottom:.9rem;}
+.mszbtn{padding:.38rem .95rem;border:2px solid var(--linen);border-radius:20px;background:var(--parchment);font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--ink);transition:all .15s;}
+.mszbtn.on{background:var(--moss);color:#fff;border-color:var(--mossd);}
+.mgrid{display:grid;gap:9px;margin:0 auto 1.2rem;max-width:480px;}
+.mc{aspect-ratio:1;border-radius:11px;border:2px solid var(--linen);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:var(--mossd);transition:transform .18s,background .18s;user-select:none;box-shadow:var(--shs);}
+.mc:hover{transform:scale(1.04);}
+.mc:focus{outline:4px solid var(--amber);outline-offset:2px;}
+.mc.fd{font-size:0;background:linear-gradient(135deg,var(--mossd),var(--moss));}
+.mc.fd::after{content:'🌿';font-size:1.2rem;}
+.mc.fu{background:#fff;}
+.mc.matched{background:var(--mossl);border-color:var(--moss);pointer-events:none;transform:none;}
+
+/* TRIVIA */
+.qtext{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;color:var(--ink);margin-bottom:1.05rem;line-height:1.45;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem;}
+@media(max-width:480px){.qopts{grid-template-columns:1fr;}}
+.opt{background:var(--parchment);border:2px solid var(--linen);border-radius:var(--rsm);padding:.78rem .95rem;text-align:left;font-size:.86rem;font-family:'Outfit',sans-serif;color:var(--ink);cursor:pointer;transition:all .18s;font-weight:500;line-height:1.4;}
+.opt:hover,.opt:focus{background:var(--mossl);border-color:var(--moss);outline:2px solid var(--moss);outline-offset:2px;}
+.opt.correct{background:var(--mossl);border-color:var(--mossd);color:var(--mossd);}
+.opt.wrong{background:var(--rosel);border-color:var(--rose);color:var(--rose);}
+.opt:disabled{cursor:default;}
+.qctr{font-size:.76rem;color:var(--ink3);margin-bottom:.45rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.daily-mode-badge{display:inline-flex;align-items:center;gap:.3rem;background:var(--honeyl);border:1.5px solid var(--honey);border-radius:20px;padding:.22rem .75rem;font-size:.72rem;font-weight:700;color:var(--amberd);margin-bottom:.65rem;}
+
+/* MATH */
+.matheq{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;text-align:center;padding:1.25rem;background:var(--parchment);border-radius:var(--r);margin-bottom:.95rem;color:var(--ink);border:2px solid var(--linen);}
+.mathop{color:var(--amberd);}
+.mathb{color:var(--moss);}
+.mathinp{width:130px;font-size:1.45rem;text-align:center;padding:.58rem;border:2px solid var(--linen);border-radius:var(--rsm);background:#fff;color:var(--ink);font-family:'Cormorant Garamond',serif;display:block;margin:0 auto .5rem;}
+.mathinp:focus{outline:3px solid var(--moss);border-color:var(--moss);}
+.diffrow{display:flex;gap:.45rem;justify-content:center;margin-bottom:1.1rem;}
+.diffbtn{padding:.38rem .95rem;border:2px solid var(--linen);border-radius:20px;background:var(--parchment);font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--ink);transition:all .15s;}
+.diffbtn.on{background:var(--moss);color:#fff;border-color:var(--mossd);}
+
+/* WORD BUILDER */
+.wbtiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:1rem 0;}
+.wbl{width:48px;height:48px;background:linear-gradient(135deg,var(--moss),var(--mossd));color:#fff;border:2px solid var(--mossd);border-radius:10px;font-size:1.25rem;font-weight:700;cursor:pointer;font-family:'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:0 3px 8px rgba(46,66,40,.22);}
+.wbl:hover,.wbl:focus{transform:translateY(-2px);box-shadow:0 5px 12px rgba(46,66,40,.32);outline:2px solid var(--amber);outline-offset:2px;}
+.wbl.used{background:var(--linen);color:var(--ink3);border-color:var(--linen);cursor:default;box-shadow:none;transform:none;}
+.wbcur{font-size:1.85rem;font-weight:700;letter-spacing:9px;text-align:center;min-height:3rem;padding:.5rem;background:var(--parchment);border-radius:var(--r);border:2px solid var(--linen);margin-bottom:.75rem;font-family:'Cormorant Garamond',serif;color:var(--ink);}
+.wbfound{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;min-height:2rem;}
+.wbword{background:var(--mossl);color:var(--mossd);border:1.5px solid var(--moss);border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:600;animation:pop .2s ease;}
+.wb-reveal{background:var(--parchment);border:1.5px solid var(--linen);border-radius:var(--rsm);padding:1rem;margin-top:1rem;display:none;}
+.wb-reveal h3{font-size:.88rem;font-weight:700;color:var(--ink2);margin-bottom:.6rem;}
+.wb-reveal-word{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;margin:2px;}
+.wb-reveal-word.found-w{background:var(--mossl);color:var(--mossd);border:1px solid var(--moss);}
+.wb-reveal-word.missed-w{background:var(--rosel);color:var(--rose);border:1px solid var(--rose);}
+
+/* WORD SEARCH */
+.wsgrid{display:inline-grid;gap:2px;background:var(--linen);border:2px solid var(--linen);border-radius:var(--rsm);overflow:hidden;}
+.wscell{width:38px;height:38px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.92rem;font-weight:700;cursor:pointer;color:var(--ink);user-select:none;transition:background .12s;font-family:'Outfit',sans-serif;}
+.wscell:hover{background:var(--amberl);}
+.wscell.sel{background:var(--amberl);color:var(--amberd);}
+.wscell.found{background:var(--mossl);color:var(--mossd);}
+.wswordlist{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;}
+.wsword{padding:3px 12px;border:2px solid var(--linen);border-radius:20px;font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--parchment);}
+.wsword.found{background:var(--mossl);color:var(--mossd);border-color:var(--moss);text-decoration:line-through;}
+
+/* PATTERN MEMORY */
+.pmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:270px;margin:0 auto 1.2rem;}
+.pmcell{aspect-ratio:1;border-radius:12px;border:2px solid var(--linen);cursor:pointer;background:var(--parchment);transition:all .15s;box-shadow:var(--shs);}
+.pmcell:hover,.pmcell:focus{border-color:var(--moss);outline:2px solid var(--moss);outline-offset:2px;}
+.pmcell.lit{background:var(--amber);border-color:var(--amberd);box-shadow:0 0 18px rgba(196,122,42,.5);}
+.pmcell.pressed{background:#5B9BD5;border-color:#2E6DA4;box-shadow:0 0 14px rgba(91,155,213,.4);}
+.pmcell.cflash{background:var(--moss);border-color:var(--mossd);}
+.pmcell.wflash{background:var(--rose);border-color:var(--rose);}
+.pmphase{font-size:.95rem;font-weight:600;text-align:center;padding:.62rem 1rem;background:var(--parchment);border:1px solid var(--linen);border-radius:var(--rsm);margin-bottom:1rem;color:var(--ink2);}
+
+/* SPELLING BEE */
+.hive{display:grid;grid-template-columns:repeat(7,60px);grid-template-rows:repeat(3,60px);gap:4px;margin:0 auto 1.2rem;position:relative;width:fit-content;}
+.hex{width:58px;height:58px;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.3rem;font-weight:700;font-family:'Cormorant Garamond',serif;transition:all .15s;user-select:none;}
+.hex:hover,.hex:focus{filter:brightness(1.1);transform:scale(1.06);outline:none;}
+.hex.outer{background:var(--amberl);color:var(--amberd);border:none;}
+.hex.center{background:var(--amber);color:#fff;}
+.hex.used-h{opacity:.5;cursor:default;}
+.bee-word{font-size:1.6rem;font-weight:700;letter-spacing:8px;text-align:center;min-height:2.8rem;padding:.45rem;background:var(--parchment);border-radius:var(--rsm);border:2px solid var(--linen);margin-bottom:.75rem;font-family:'Cormorant Garamond',serif;color:var(--ink);}
+.bee-rank{font-size:.8rem;font-weight:600;color:var(--ink3);text-align:center;margin-bottom:.75rem;}
+.bee-rank span{color:var(--amber);font-weight:700;}
+.bee-found{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem;min-height:2rem;}
+.bee-w{background:var(--amberl);color:var(--amberd);border:1px solid var(--amber);border-radius:20px;padding:2px 10px;font-size:.77rem;font-weight:600;animation:pop .2s ease;}
+.hive-wrap{display:flex;justify-content:center;margin:1rem 0;}
+.hive-inner{position:relative;width:200px;height:220px;}
+.hex-btn{position:absolute;width:60px;height:60px;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.35rem;font-weight:700;font-family:'Cormorant Garamond',serif;transition:all .15s;user-select:none;border:none;}
+.hex-btn:hover,.hex-btn:focus{filter:brightness(1.12);transform:scale(1.07);outline:none;}
+.hex-btn.outer-h{background:var(--amberl);color:var(--amberd);}
+.hex-btn.center-h{background:var(--amber);color:#fff;}
+
+/* CROSSWORD */
+.cw-themes{display:flex;gap:.45rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.cwthmbtn{padding:.35rem .85rem;border:2px solid var(--linen);border-radius:20px;background:var(--parchment);font-size:.76rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--ink);transition:all .15s;}
+.cwthmbtn.on{background:var(--moss);color:#fff;border-color:var(--mossd);}
+.cwgrid{display:inline-grid;gap:2px;background:var(--ink);border:3px solid var(--ink);}
+.cwc{width:40px;height:40px;background:#fff;position:relative;}
+.cwc.black{background:var(--ink);}
+.cwc input{width:100%;height:100%;border:none;background:transparent;text-align:center;font-size:.94rem;font-weight:700;text-transform:uppercase;color:var(--ink);font-family:'Outfit',sans-serif;outline:none;padding:0;cursor:pointer;}
+.cwc input:focus{background:#FFFBEB;}
+.cwc input.ok{color:var(--mossd);}
+.cwc input.bad{color:var(--rose);background:var(--rosel);}
+.cwnum{position:absolute;top:1px;left:2px;font-size:7px;color:var(--ink3);line-height:1;pointer-events:none;font-weight:700;}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1rem;}
+@media(max-width:500px){.clues{grid-template-columns:1fr;}}
+.cgrp h3{font-size:.76rem;font-weight:700;color:var(--ink3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:1.5px;}
+.ci{font-size:.84rem;color:var(--ink);margin-bottom:.4rem;line-height:1.4;}
+.ci span{color:var(--ink3);font-weight:700;}
+
+/* PRINT MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(28,23,16,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--paper);border-radius:var(--r);padding:2rem;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 48px rgba(28,23,16,.2);}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:1rem;}
+.modal-close{float:right;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink3);}
+.print-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--linen);font-size:.88rem;}
+.print-row:last-child{border:none;}
+@media print{
+  header,.hero,.game-nav,.gnb,.a11y-bar,.a11y-btn,.panel:not(.active){display:none!important;}
+  .modal-bg{position:static;background:none;}
+  .modal{box-shadow:none;max-height:none;}
+  .modal-close,.btn{display:none;}
+}
+
+/* FOOTER */
+footer{background:var(--parchment);border-top:1px solid var(--linen);text-align:center;padding:1.8rem 1rem 1.4rem;color:var(--ink3);font-size:.77rem;}
+footer strong{color:var(--ink2);}
+.footer-btns{display:flex;gap:.6rem;justify-content:center;margin-bottom:.9rem;flex-wrap:wrap;}
+
+/* LARGE TEXT (slider driven) */
+/* font size controlled via html element font-size in JS */
+
+/* LANGUAGE DROPDOWN */
+.lang-opt{display:block;width:100%;padding:.6rem 1rem;text-align:left;border:none;background:transparent;font-family:'Outfit',sans-serif;font-size:.88rem;cursor:pointer;color:#1C1710;white-space:nowrap;transition:background .12s;}
+.lang-opt:hover,.lang-opt:focus{background:#D4E8C8;outline:none;}
+.lang-opt.active-lang{background:#EDF2E8;font-weight:700;color:#2E4228;}
+/* HIGH CONTRAST */
+body.hc{--paper:#0a0a0a;--parchment:#1a1a1a;--linen:#333;--ink:#fff;--ink2:#ddd;--ink3:#aaa;--moss:#4CD964;--mossl:#0a2a10;--mossd:#4CD964;--amber:#FFB347;--amberl:#2a1800;--amberd:#FFB347;--rose:#FF6B6B;--rosel:#2a0808;--honeyl:#2a1500;--honey:#FFB347;}
+body.hc header,body.hc .hero{background:#000;}
+body.hc .mc.fd{background:#333;}
+
+body.easy-mode .wscell{width:44px;height:44px;font-size:1rem;}
+body.easy-mode .cwc{width:46px;height:46px;}
+body.easy-mode .cwc input{font-size:1.05rem;}
+body.easy-mode .np{width:50px;height:50px;font-size:1.2rem;}
+body.easy-mode .mc{font-size:2.2rem;}
+body.easy-mode .hex-btn{width:68px;height:68px;font-size:1.5rem;}
+body.easy-mode .wbl{width:54px;height:54px;font-size:1.4rem;}
+@media(max-width:520px){
+  .hero h1{font-size:1.85rem;}
+  .panel{padding:1.2rem 1rem;}
+  .matheq{font-size:2rem;}
+  .wbcur{font-size:1.35rem;letter-spacing:5px;}
+  .cwc{width:34px;height:34px;}
+  .cwc input{font-size:.86rem;}
+  .wscell{width:32px;height:32px;font-size:.8rem;}
+  .sugrid{max-width:320px;}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to games</a>
+
+<header role="banner">
+  <div class="logo">🌿 Mind <em>Garden</em></div>
+  <div class="hdr-right">
+    <div class="streak-badge" id="streak-badge" title="Days visited in a row">
+      <span class="fire">🔥</span><span id="streak-count">0</span> day streak
+    </div>
+    <button class="sound-btn" id="sound-btn" onclick="toggleSound()" aria-pressed="false">🔇 Sound</button>
+    <nav class="a11y-bar" aria-label="Accessibility">
+      <div class="fs-wrap" role="group" aria-label="Font size">
+        <span class="fs-label">Text size</span>
+        <input type="range" class="fs-slider" id="fs-slider" min="1" max="4" value="1" step="1" aria-label="Font size, 1 smallest to 4 largest" oninput="setFontSize(this.value)">
+      </div>
+      <button class="a11y-btn" id="btn-hc" onclick="toggleHC()" aria-pressed="false">High contrast</button>
+      <button class="a11y-btn" id="btn-easy" onclick="toggleEasyMode()" aria-pressed="false" title="Easiest settings, bigger buttons, slower timing">🌱 Easy mode</button>
+      <div style="position:relative;display:inline-block;">
+        <button class="a11y-btn" id="btn-lang" onclick="toggleLangMenu()" aria-haspopup="listbox" aria-expanded="false" title="Choose language">🌐 English</button>
+        <div id="lang-menu" role="listbox" aria-label="Choose language" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:2px solid var(--linen);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:9999;min-width:180px;overflow:hidden;">
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1 id="site-title">Brain Games for Seniors</h1>
+  <p id="site-tagline">Nine free activities to keep your mind sharp. No sign-up, no cost, play anytime on any device.</p>
+  <button class="daily-banner" onclick="showGame('trivia',document.querySelector('[onclick*=trivia]'));loadDailyTrivia();" aria-label="Play today's daily challenge">
+    ⭐ Daily Challenge — same puzzle for everyone today!
+  </button>
+</div>
+
+<div id="daily-game-section" style="background:var(--amberl);border-top:2px solid var(--amber);border-bottom:2px solid var(--amber);padding:1rem 1.5rem;">
+  <div style="max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;">
+    <div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--amberd);letter-spacing:1px;text-transform:uppercase;" id="daily-date-label">Today</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--ink);" id="daily-game-title">🌟 Today's Game: Trivia</div>
+      <div style="font-size:.8rem;color:var(--ink2);margin-top:2px;" id="daily-game-desc">A fresh set of questions — same for everyone today!</div>
+    </div>
+    <button class="btn bamber" id="daily-play-btn" onclick="playDailyGame()">Play Now →</button>
+  </div>
+</div>
+<div id="continue-section" style="display:none;background:var(--mossl);border-top:2px solid var(--moss);border-bottom:2px solid var(--moss);padding:.85rem 1.5rem;">
+  <div style="max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;">
+    <div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--mossd);letter-spacing:1px;text-transform:uppercase;">Welcome back</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--ink);" id="continue-game-title">Pick up where you left off</div>
+    </div>
+    <button class="btn bgreen" id="continue-play-btn">Continue →</button>
+  </div>
+</div>
+<main id="main">
+  <nav class="game-nav" aria-label="Choose a game">
+    <button class="gnb active" onclick="showGame('sudoku',this)" id="gnb-sudoku"><span class="gicon">🔢</span><span class="glabel">Sudoku</span><span class="gdesc">Fill the grid</span><span class="gbest" id="best-sudoku"></span></button>
+    <button class="gnb" onclick="showGame('memory',this)" id="gnb-memory"><span class="gicon">🃏</span><span class="glabel">Memory Match</span><span class="gdesc">Find the pairs</span><span class="gbest" id="best-memory"></span></button>
+    <button class="gnb" onclick="showGame('trivia',this)" id="gnb-trivia"><span class="gicon">💡</span><span class="glabel">Trivia</span><span class="gdesc">Test your knowledge</span><span class="gbest" id="best-trivia"></span></button>
+    <button class="gnb" onclick="showGame('math',this)" id="gnb-math"><span class="gicon">🧮</span><span class="glabel">Math</span><span class="gdesc">Quick calculations</span><span class="gbest" id="best-math"></span></button>
+    <button class="gnb" onclick="showGame('words',this)" id="gnb-words"><span class="gicon">🔤</span><span class="glabel">Word Builder</span><span class="gdesc">Make words</span><span class="gbest" id="best-words"></span></button>
+    <button class="gnb" onclick="showGame('bee',this)" id="gnb-bee"><span class="gicon">🐝</span><span class="glabel">Spelling Bee</span><span class="gdesc">Honeycomb words</span><span class="gbadge">NEW</span><span class="gbest" id="best-bee"></span></button>
+    <button class="gnb" onclick="showGame('wordsearch',this)" id="gnb-wordsearch"><span class="gicon">🔍</span><span class="glabel">Word Search</span><span class="gdesc">Find hidden words</span><span class="gbest" id="best-wordsearch"></span></button>
+    <button class="gnb" onclick="showGame('pattern',this)" id="gnb-pattern"><span class="gicon">🟡</span><span class="glabel">Pattern Memory</span><span class="gdesc">Repeat the sequence</span><span class="gbest" id="best-pattern"></span></button>
+    <button class="gnb" onclick="showGame('crossword',this)" id="gnb-crossword"><span class="gicon">📝</span><span class="glabel">Crossword</span><span class="gdesc">Solve the clues</span><span class="gbest" id="best-crossword"></span></button>
+  </nav>
+
+  <!-- SUDOKU -->
+  <section id="panel-sudoku" class="panel active" aria-label="Sudoku">
+    <h2 class="ptitle">Sudoku</h2>
+    <p class="psub">A classic logic puzzle — great for warming up your brain</p>
+    <button class="read-aloud" onclick="readAloud('sudoku-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="sudoku-instr"><strong>How to play:</strong> Click any blank square, then tap a number below to fill it in. Every row, column, and 3×3 box must use each number 1–9 exactly once. Green squares are given clues. Use the Hint button if you get stuck!</div>
+    <div class="su-diff" role="group" aria-label="Difficulty">
+      <button class="sudiffbtn on" id="su-easy" onclick="suSetDiff('easy',this)">Easy</button>
+      <button class="sudiffbtn" id="su-med" onclick="suSetDiff('medium',this)">Medium</button>
+      <button class="sudiffbtn" id="su-hard" onclick="suSetDiff('hard',this)">Hard</button>
+    </div>
+    <div style="overflow-x:auto"><div class="sugrid" id="sugrid" role="grid"></div></div>
+    <div class="numpad" id="numpad" role="group" aria-label="Number pad"></div>
+    <div class="brow">
+      <button class="btn" onclick="clearSudoku()">Clear all</button>
+      <button class="btn bamber" onclick="suHint()">💡 Hint</button>
+      <button class="btn bgreen" onclick="checkSudoku()">Check answers</button>
+    </div>
+    <div id="su-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="pgwrap"><div class="pglbl" id="su-lbl">Progress: 0 of 51 filled</div><div class="pgbar"><div class="pgfill" id="su-pg" style="width:0%"></div></div></div>
+  </section>
+
+  <!-- MEMORY -->
+  <section id="panel-memory" class="panel" aria-label="Memory Match">
+    <h2 class="ptitle">Memory Match</h2>
+    <p class="psub">Flip cards and find all matching pairs</p>
+    <button class="read-aloud" onclick="readAloud('mem-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="mem-instr"><strong>How to play:</strong> Click any card to flip it over. Then click another. If the pictures match, they stay face-up! If not, they flip back. Find all pairs to win.</div>
+    <div class="mem-size" role="group" aria-label="Grid size">
+      <button class="mszbtn on" onclick="setMemSize(4,this)">4×4 grid</button>
+      <button class="mszbtn" onclick="setMemSize(5,this)">5×6 grid</button>
+    </div>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><div class="snum" id="mem-moves">0</div><div class="slbl">Moves</div></div>
+      <div class="stat"><div class="snum" id="mem-pairs">0</div><div class="slbl">Pairs found</div></div>
+      <div class="stat"><div class="snum" id="mem-best">--</div><div class="slbl">Best score</div></div>
+    </div>
+    <div class="mgrid" id="mgrid" role="grid"></div>
+    <div class="brow"><button class="btn bgreen" onclick="initMemory()">New game</button></div>
+    <div id="mem-msg" class="msg" role="alert" aria-live="polite"></div>
+    <button class="share-btn" id="mem-share" onclick="shareResult('memory')" aria-label="Share your result">📤 Share result</button>
+  </section>
+
+  <!-- TRIVIA -->
+  <section id="panel-trivia" class="panel" aria-label="Trivia">
+    <h2 class="ptitle">Trivia Challenge</h2>
+    <p class="psub">History, science, nature, music and more</p>
+    <button class="read-aloud" onclick="readAloud('tv-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="tv-instr"><strong>How to play:</strong> Read each question and click the answer you think is correct. You will see if you are right immediately! Try to get a long streak.</div>
+    <div id="tv-daily-badge" class="daily-mode-badge" style="display:none">⭐ Daily Challenge — same questions for everyone today!</div>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><div class="snum" id="tv-score">0</div><div class="slbl">Score</div></div>
+      <div class="stat"><div class="snum" id="tv-streak">0</div><div class="slbl">Streak</div></div>
+    </div>
+    <div class="qctr" id="tv-ctr">Question 1 of 12</div>
+    <div class="qtext" id="tv-q" aria-live="polite">Loading...</div>
+    <div class="qopts" id="tv-opts" role="group" aria-label="Answer options"></div>
+    <div id="tv-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="brow">
+      <button class="btn bgreen" id="tv-next" onclick="nextTrivia()" style="display:none">Next question →</button>
+      <button class="btn" onclick="tvReset()">Restart</button>
+    </div>
+    <div class="pgwrap"><div class="pglbl" id="tv-pglbl">0 of 12 answered</div><div class="pgbar"><div class="pgfill" id="tv-pg" style="width:0%"></div></div></div>
+    <button class="share-btn" id="tv-share" onclick="shareResult('trivia')" aria-label="Share your trivia result">📤 Share result</button>
+  </section>
+
+  <!-- MATH -->
+  <section id="panel-math" class="panel" aria-label="Math Puzzles">
+    <h2 class="ptitle">Math Puzzles</h2>
+    <p class="psub">Quick calculations to keep your mind sharp</p>
+    <button class="read-aloud" onclick="readAloud('math-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="math-instr"><strong>How to play:</strong> Solve the equation shown and type your answer in the box. Press Enter or click Submit to check. Choose your difficulty level below!</div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="math-score">0</div><div class="slbl">Correct</div></div>
+      <div class="stat"><div class="snum" id="math-streak">0</div><div class="slbl">Streak</div></div>
+      <div class="stat"><div class="snum" id="math-best">0</div><div class="slbl">Best streak</div></div>
+    </div>
+    <div class="diffrow" role="group" aria-label="Difficulty">
+      <button class="diffbtn on" onclick="setDiff('easy',this)">Easy</button>
+      <button class="diffbtn" onclick="setDiff('medium',this)">Medium</button>
+      <button class="diffbtn" onclick="setDiff('hard',this)">Hard</button>
+    </div>
+    <div class="matheq" id="math-eq" aria-live="polite">3 <span class="mathop">+</span> 4 = <span class="mathb">?</span></div>
+    <label for="math-inp" style="display:block;text-align:center;font-weight:600;margin-bottom:.4rem;font-size:.86rem;">Your answer:</label>
+    <input class="mathinp" id="math-inp" type="number" min="-999" max="9999" aria-label="Enter your answer"/>
+    <div class="brow">
+      <button class="btn" onclick="skipMath()">Skip</button>
+      <button class="btn bgreen" onclick="checkMath()">Submit</button>
+    </div>
+    <div id="math-msg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- WORD BUILDER -->
+  <section id="panel-words" class="panel" aria-label="Word Builder">
+    <h2 class="ptitle">Word Builder</h2>
+    <p class="psub">Make as many words as you can from the letters</p>
+    <button class="read-aloud" onclick="readAloud('wb-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="wb-instr"><strong>How to play:</strong> Click the letter tiles to spell a word, then press Submit. Each letter can only be used once per word. Longer words score more points!</div>
+    <div id="wb-daily-badge" class="daily-mode-badge" style="display:none">⭐ Daily Challenge — same letters for everyone today!</div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="wb-words">0</div><div class="slbl">Words found</div></div>
+      <div class="stat"><div class="snum" id="wb-pts">0</div><div class="slbl">Points</div></div>
+    </div>
+    <div class="wbcur" id="wbcur" aria-live="polite" aria-label="Current word"></div>
+    <div class="wbtiles" id="wbtiles" role="group" aria-label="Letter tiles"></div>
+    <div class="brow">
+      <button class="btn" onclick="wbClear()">Clear word</button>
+      <button class="btn brose" onclick="wbDelete()">⌫ Delete</button>
+      <button class="btn bgreen" onclick="wbSubmit()">Submit word</button>
+    </div>
+    <div class="brow">
+      <button class="btn bamber" onclick="initWords()">New letters</button>
+      <button class="btn" onclick="wbRevealAll()">Reveal missed words</button>
+    </div>
+    <div id="wb-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="wbfound" id="wbfound" aria-live="polite"></div>
+    <div class="wb-reveal" id="wb-reveal">
+      <h3>Words you could have found:</h3>
+      <div id="wb-reveal-list"></div>
+    </div>
+    <button class="share-btn" id="wb-share" onclick="shareResult('words')" aria-label="Share word builder result">📤 Share result</button>
+  </section>
+
+  <!-- SPELLING BEE -->
+  <section id="panel-bee" class="panel" aria-label="Spelling Bee">
+    <h2 class="ptitle">Spelling Bee 🐝</h2>
+    <p class="psub">Make words using the honeycomb letters — yellow letter required!</p>
+    <button class="read-aloud" onclick="readAloud('bee-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="bee-instr"><strong>How to play:</strong> Make words of 3 or more letters using the honeycomb tiles. Every word MUST include the yellow center letter. You can use letters more than once. Longer words score more points!</div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="bee-words">0</div><div class="slbl">Words found</div></div>
+      <div class="stat"><div class="snum" id="bee-pts">0</div><div class="slbl">Points</div></div>
+    </div>
+    <div class="bee-rank">Rank: <span id="bee-rank">Beginner</span></div>
+    <div class="bee-word" id="bee-word" aria-live="polite" aria-label="Current word being spelled"></div>
+    <div class="hive-wrap">
+      <div class="hive-inner" id="hive" role="group" aria-label="Letter hexagons"></div>
+    </div>
+    <div class="brow">
+      <button class="btn" onclick="beeClear()">Clear</button>
+      <button class="btn brose" onclick="beeDelete()">⌫ Delete</button>
+      <button class="btn bgreen" onclick="beeSubmit()">Submit</button>
+      <button class="btn bamber" onclick="initBee()">New puzzle</button>
+    </div>
+    <div id="bee-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="bee-found" id="bee-found" aria-live="polite"></div>
+  </section>
+
+  <!-- WORD SEARCH -->
+  <section id="panel-wordsearch" class="panel" aria-label="Word Search">
+    <h2 class="ptitle">Word Search</h2>
+    <p class="psub">Find all the hidden words in the grid</p>
+    <button class="read-aloud" onclick="readAloud('ws-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="ws-instr"><strong>How to play:</strong> Click the FIRST letter of a word, then click the LAST letter of that same word. Words go across or down. Found words will turn green in the list!</div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="ws-found">0</div><div class="slbl">Found</div></div>
+      <div class="stat"><div class="snum" id="ws-total">0</div><div class="slbl">Total words</div></div>
+    </div>
+    <div class="wswordlist" id="wswordlist" role="list" aria-label="Words to find"></div>
+    <div style="overflow-x:auto;text-align:center;"><div class="wsgrid" id="wsgrid" role="grid"></div></div>
+    <div class="brow"><button class="btn bgreen" onclick="initWS()">New puzzle</button></div>
+    <div id="ws-msg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- PATTERN MEMORY -->
+  <section id="panel-pattern" class="panel" aria-label="Pattern Memory">
+    <h2 class="ptitle">Pattern Memory</h2>
+    <p class="psub">Watch the pattern, then repeat it back</p>
+    <button class="read-aloud" onclick="readAloud('pm-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="pm-instr"><strong>How to play:</strong> Squares will light up in orange one by one. When it says "Your turn", click the squares in the SAME ORDER you saw them light up. Each round gets one step longer!</div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="pm-level">1</div><div class="slbl">Level</div></div>
+      <div class="stat"><div class="snum" id="pm-best">0</div><div class="slbl">Best level</div></div>
+    </div>
+    <div class="pmphase" id="pmphase" aria-live="polite">Press Start to begin!</div>
+    <div class="pmgrid" id="pmgrid" role="grid" aria-label="Pattern squares"></div>
+    <div class="brow"><button class="btn bgreen" onclick="pmStart()">Start / Next round</button></div>
+    <div id="pm-msg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <!-- CROSSWORD -->
+  <section id="panel-crossword" class="panel" aria-label="Crossword">
+    <h2 class="ptitle">Crossword</h2>
+    <p class="psub" id="cw-theme-label">Seasons &amp; Nature theme</p>
+    <button class="read-aloud" onclick="readAloud('cw-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="cw-instr"><strong>How to play:</strong> Read the clues below and type letters into the white squares. Use the arrow keys to move between squares. Press Check when ready!</div>
+    <div class="cw-themes" role="group" aria-label="Choose theme">
+      <button class="cwthmbtn on" onclick="loadCWTheme(0,this)">🌿 Nature</button>
+      <button class="cwthmbtn" onclick="loadCWTheme(1,this)">🍕 Food</button>
+      <button class="cwthmbtn" onclick="loadCWTheme(2,this)">✈️ Travel</button>
+      <button class="cwthmbtn" onclick="loadCWTheme(3,this)">🎄 Holidays</button>
+    </div>
+    <div style="overflow-x:auto;text-align:left;margin-bottom:1rem;"><div class="cwgrid" id="cwgrid" style="grid-template-columns:repeat(7,40px);grid-template-rows:repeat(7,40px)" role="grid"></div></div>
+    <div class="brow">
+      <button class="btn" onclick="clearCW()">Clear all</button>
+      <button class="btn bgreen" onclick="checkCW()">Check answers</button>
+    </div>
+    <div id="cw-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="clues" id="cw-clues"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-btns">
+    <button class="btn" onclick="openPrintModal()">🖨️ Print session summary</button>
+  </div>
+  <p><strong>Mind Garden</strong> — Created by Aliyna Issac · Seniors in STEM × SAIVA</p>
+  <p style="margin-top:.3rem;">Completely free. No login needed. Share the link with anyone!</p>
+</footer>
+
+<!-- PRINT MODAL -->
+<div class="modal-bg" id="print-modal" role="dialog" aria-modal="true" aria-label="Session summary">
+  <div class="modal">
+    <button class="modal-close" onclick="closePrintModal()" aria-label="Close">×</button>
+    <h2>Today's Session Summary</h2>
+    <div id="print-content"></div>
+    <div style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button class="btn bgreen" onclick="window.print()">🖨️ Print this page</button>
+      <button class="btn" onclick="closePrintModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ===================== UTILS =====================
+function $(id){return document.getElementById(id);}
+function showMsg(id,type,text){var e=$(id);e.className='msg '+type+' show';e.textContent=text;}
+function hideMsg(id){var e=$(id);e.className='msg';e.textContent='';}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function lsj(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null;}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+// ===================== STREAK =====================
+function initStreak(){
+  var today=new Date().toDateString();
+  var data=lsj('mg_streak')||{last:'',count:0};
+  var yesterday=new Date(Date.now()-86400000).toDateString();
+  var isNewDay=(data.last!==today);
+  if(data.last===today){/* same day, no change */}
+  else if(data.last===yesterday){data.count++;data.last=today;lsj('mg_streak',data);}
+  else{data.count=1;data.last=today;lsj('mg_streak',data);}
+  $('streak-count').textContent=data.count;
+  updateStreakVisual(data.count, isNewDay);
+}
+function updateStreakVisual(count, justIncreased){
+  var badge=$('streak-badge');
+  var fire=badge.querySelector('.fire');
+  badge.classList.remove('streak-bronze','streak-silver','streak-gold');
+  if(count>=30){fire.textContent='🏆';badge.classList.add('streak-gold');}
+  else if(count>=7){fire.textContent='🔥';badge.classList.add('streak-silver');}
+  else if(count>=3){fire.textContent='✨';badge.classList.add('streak-bronze');}
+  else{fire.textContent='🔥';}
+  if(justIncreased&&count>1&&(count===3||count===7||count===30||count%30===0)){
+    badge.classList.add('streak-pop');
+    setTimeout(function(){badge.classList.remove('streak-pop');},900);
+  }
+}
+initStreak();
+
+function initContinueBanner(){
+  var lastGame=ls('mg_lastgame');
+  if(!lastGame)return;
+  var names={
+    sudoku:{icon:'🔢',label:'Sudoku'}, memory:{icon:'🃏',label:'Memory Match'},
+    trivia:{icon:'💡',label:'Trivia'}, math:{icon:'🧮',label:'Math Puzzles'},
+    words:{icon:'🔤',label:'Word Builder'}, bee:{icon:'🐝',label:'Spelling Bee'},
+    wordsearch:{icon:'🔍',label:'Word Search'}, pattern:{icon:'🟡',label:'Pattern Memory'},
+    crossword:{icon:'📝',label:'Crossword'}
+  };
+  var info=names[lastGame];
+  if(!info)return;
+  var gnbEl=$('gnb-'+lastGame);
+  if(!gnbEl)return;
+  $('continue-game-title').textContent=info.icon+' Continue '+info.label;
+  $('continue-section').style.display='block';
+  $('continue-play-btn').onclick=function(){
+    showGame(lastGame,gnbEl);
+    $('continue-section').style.display='none';
+  };
+}
+initContinueBanner();
+
+// ===================== ACCESSIBILITY =====================
+function setFontSize(v){
+  var sizes={1:'16px',2:'19px',3:'22px',4:'26px'};
+  document.documentElement.style.fontSize=sizes[v]||'18px';
+  ls('mg_fs',v);
+  // Update slider label for screen readers
+  var labels={1:'Small',2:'Medium',3:'Large',4:'Extra Large'};
+  var slider=$('fs-slider');if(slider)slider.setAttribute('aria-valuetext',labels[v]);
+}
+function toggleHC(){
+  var on=document.body.classList.toggle('hc');
+  $('btn-hc').setAttribute('aria-pressed',on);
+  $('btn-hc').classList.toggle('on',on);
+  ls('mg_hc',on?'1':'0');
+}
+var easyModeOn=false;
+function toggleEasyMode(){
+  easyModeOn=!easyModeOn;
+  $('btn-easy').setAttribute('aria-pressed',easyModeOn);
+  $('btn-easy').classList.toggle('on',easyModeOn);
+  document.body.classList.toggle('easy-mode',easyModeOn);
+  ls('mg_easy',easyModeOn?'1':'0');
+  if(easyModeOn)applyEasyDefaults();
+}
+function applyEasyDefaults(){
+  // Sudoku -> Easy
+  if(typeof suSetDiff==='function'){var b=$('su-easy');if(b)suSetDiff('easy',b);}
+  // Math -> Easy
+  if(typeof setDiff==='function'){var btns=document.querySelectorAll('.diffrow .diffbtn');if(btns[0])setDiff('easy',btns[0]);}
+  // Memory -> smaller 4x4 grid
+  if(typeof setMemSize==='function'){var mbtns=document.querySelectorAll('.mszbtn');if(mbtns[0])setMemSize(4,mbtns[0]);}
+}
+(function(){
+  var fs=ls('mg_fs')||'1';
+  $('fs-slider').value=fs;
+  setFontSize(fs);
+  if(ls('mg_hc')==='1'){document.body.classList.add('hc');$('btn-hc').setAttribute('aria-pressed','true');$('btn-hc').classList.add('on');}
+  if(ls('mg_easy')==='1'){
+    easyModeOn=true;
+    document.body.classList.add('easy-mode');
+    $('btn-easy').setAttribute('aria-pressed','true');
+    $('btn-easy').classList.add('on');
+  }
+})();
+
+// ===================== READ ALOUD =====================
+function readAloud(instrId){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  var el=$(instrId);
+  if(!el)return;
+  var text=el.textContent||el.innerText;
+  var utt=new SpeechSynthesisUtterance(text);
+  utt.rate=0.9;utt.pitch=1;
+  window.speechSynthesis.speak(utt);
+}
+
+// ===================== AMBIENT SOUND =====================
+var audioCtx=null,gainNode=null,oscNode=null,soundOn=false;
+function toggleSound(){
+  soundOn=!soundOn;
+  var btn=$('sound-btn');
+  btn.setAttribute('aria-pressed',soundOn);
+  btn.classList.toggle('on',soundOn);
+  btn.textContent=soundOn?'🔊 Sound':'🔇 Sound';
+  if(soundOn){startAmbient();}else{stopAmbient();}
+  ls('mg_sound',soundOn?'1':'0');
+}
+function startAmbient(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    gainNode=audioCtx.createGain();gainNode.gain.setValueAtTime(0.04,audioCtx.currentTime);
+    gainNode.connect(audioCtx.destination);
+    // gentle brown noise via oscillators
+    var buf=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate);
+    var d=buf.getChannelData(0);
+    var last=0;
+    for(var i=0;i<d.length;i++){var white=(Math.random()*2-1);last=(last+0.02*white)/1.02;d[i]=last*8;}
+    var src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    src.connect(gainNode);src.start();oscNode=src;
+  }catch(e){soundOn=false;}
+}
+function stopAmbient(){if(oscNode){try{oscNode.stop();}catch(e){}oscNode=null;}if(gainNode){gainNode.disconnect();gainNode=null;}}
+function playTone(freq,dur,vol){
+  try{
+    if(!audioCtx)return;
+    var o=audioCtx.createOscillator();var g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    o.frequency.value=freq;g.gain.setValueAtTime(vol||0.15,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.3));
+    o.start();o.stop(audioCtx.currentTime+(dur||0.3));
+  }catch(e){}
+}
+if(ls('mg_sound')==='1'){toggleSound();}
+
+// ===================== NAV =====================
+function showGame(id,el){
+  document.querySelectorAll('.gnb').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  var panel=$('panel-'+id);panel.classList.add('active');
+  setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+  ls('mg_lastgame',id);
+  trackGameOpen(id);
+}
+
+// ===================== LIGHTWEIGHT ANALYTICS (local only, no external calls) =====================
+// Tracks how often each game is opened and basic engagement, purely client-side.
+// Nothing is sent anywhere; this is for the site owner to optionally inspect via
+// browser devtools (localStorage 'mg_analytics') or export later if desired.
+function trackGameOpen(id){
+  var data=lsj('mg_analytics')||{opens:{},firstVisit:new Date().toISOString(),sessions:0};
+  data.opens[id]=(data.opens[id]||0)+1;
+  data.lastEvent=new Date().toISOString();
+  lsj('mg_analytics',data);
+}
+function trackSession(){
+  var data=lsj('mg_analytics')||{opens:{},firstVisit:new Date().toISOString(),sessions:0};
+  var today=new Date().toDateString();
+  if(data.lastSessionDate!==today){
+    data.sessions=(data.sessions||0)+1;
+    data.lastSessionDate=today;
+    lsj('mg_analytics',data);
+  }
+}
+function getAnalyticsSummary(){
+  var data=lsj('mg_analytics')||{opens:{}};
+  return data;
+}
+trackSession();
+
+// ===================== BEST SCORES =====================
+function saveBest(game,val){
+  var cur=lsj('mg_best')||{};
+  if(cur[game]===undefined||val<cur[game]||(game==='math'&&val>cur[game])||(game==='trivia'&&val>cur[game])||(game==='words'&&val>cur[game])||(game==='bee'&&val>cur[game])||(game==='pattern'&&val>cur[game])){
+    cur[game]=val;lsj('mg_best',cur);
+  }
+  updateBadges();
+}
+function getBest(game){var d=lsj('mg_best')||{};return d[game]!==undefined?d[game]:null;}
+function updateBadges(){
+  var d=lsj('mg_best')||{};
+  var map={sudoku:'sudoku',memory:'memory',trivia:'trivia',math:'math',words:'words',bee:'bee',wordsearch:'wordsearch',pattern:'pattern',crossword:'crossword'};
+  Object.keys(map).forEach(function(g){
+    var el=$('best-'+g);if(!el)return;
+    var v=d[g];
+    if(v===undefined){el.textContent='';return;}
+    if(g==='memory')el.textContent='Best: '+v+' moves';
+    else if(g==='pattern')el.textContent='Best: level '+v;
+    else el.textContent='Best: '+v;
+  });
+}
+updateBadges();
+
+// ===================== SESSION LOG =====================
+var sessionLog={};
+function logGame(name,detail){sessionLog[name]={detail:detail,time:new Date().toLocaleTimeString()};}
+
+// ===================== DAILY SEED =====================
+function dailySeed(){
+  var d=new Date();
+  return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+}
+function seededRand(seed){
+  var x=Math.sin(seed)*10000;return x-Math.floor(x);
+}
+function seededShuffle(arr,seed){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    seed=seed*1664525+1013904223;
+    var j=Math.abs(seed)%(i+1);
+    var t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+
+// ===================== SHARE =====================
+var shareData={};
+function shareResult(game){
+  var text=shareData[game]||'I played Mind Garden brain games today!';
+  text+='\n\nPlay free at Mind Garden — brain games for seniors!';
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){alert('Result copied to clipboard! Paste it in a text or email to share.');});
+  } else {
+    prompt('Copy this result:',text);
+  }
+}
+
+// ===================== SUDOKU =====================
+var SU_PUZZLES={
+  easy:{
+    puz:[[6,0,0,2,5,0,0,0,0],[0,5,1,0,4,0,9,0,3],[2,0,9,0,0,0,0,0,0],[8,1,0,0,2,5,3,0,0],[3,0,5,0,0,0,6,0,9],[0,0,7,1,3,0,0,8,5],[0,0,4,0,0,0,8,0,7],[5,0,8,0,6,0,4,9,0],[0,0,0,0,8,3,0,0,6]],
+    sol:[[6,7,3,2,5,9,1,4,8],[4,5,1,8,4,6,9,7,3],[2,8,9,3,1,4,5,6,7],[8,1,6,9,2,5,3,7,4],[3,4,5,7,8,1,6,2,9],[9,2,7,1,3,6,2,8,5],[1,6,4,5,9,2,8,3,7],[5,3,8,6,6,7,4,9,2],[7,9,2,4,8,3,7,1,6]]
+  },
+  medium:{
+    puz:[[0,0,0,2,6,0,7,0,1],[6,8,0,0,7,0,0,9,0],[1,9,0,0,0,4,5,0,0],[8,2,0,1,0,0,0,4,0],[0,0,4,6,0,2,9,0,0],[0,5,0,0,0,3,0,2,8],[0,0,9,3,0,0,0,7,4],[0,4,0,0,5,0,0,3,6],[7,0,3,0,1,8,0,0,0]],
+    sol:[[4,3,5,2,6,9,7,8,1],[6,8,2,5,7,1,4,9,3],[1,9,7,8,3,4,5,6,2],[8,2,6,1,9,5,3,4,7],[3,7,4,6,8,2,9,1,5],[9,5,1,7,4,3,6,2,8],[5,1,9,3,2,6,8,7,4],[2,4,8,9,5,7,1,3,6],[7,6,3,4,1,8,2,5,9]]
+  },
+  hard:{
+    puz:[[0,2,0,0,0,0,0,0,0],[0,0,0,6,0,0,0,0,3],[0,7,4,0,8,0,0,0,0],[0,0,0,0,0,3,0,0,2],[0,8,0,0,4,0,0,1,0],[6,0,0,5,0,0,0,0,0],[0,0,0,0,1,0,7,8,0],[5,0,0,0,0,9,0,0,0],[0,0,0,0,0,0,0,4,0]],
+    sol:[[1,2,6,4,3,7,9,5,8],[8,9,5,6,2,1,4,7,3],[3,7,4,9,8,5,1,2,6],[4,5,7,1,9,3,8,6,2],[9,8,3,2,4,6,5,1,7],[6,1,2,5,7,8,3,9,4],[2,6,9,3,1,4,7,8,5],[5,4,8,7,6,9,2,3,1],[7,3,1,8,5,2,6,4,9]]
+  }
+};
+var suDiff='easy',suGrid=[],suSel=null,suBlanks=0;
+function suSetDiff(d,el){
+  suDiff=d;
+  ls('mg_su_diff',d);
+  document.querySelectorAll('.sudiffbtn').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on');
+  initSudoku();
+}
+function suCountBlanks(puz){var n=0;for(var r=0;r<9;r++)for(var c=0;c<9;c++)if(puz[r][c]===0)n++;return n;}
+function initSudoku(){
+  var pd=SU_PUZZLES[suDiff];
+  suGrid=pd.puz.map(function(r){return r.slice();});suBlanks=suCountBlanks(pd.puz);suSel=null;
+  var g=$('sugrid');g.innerHTML='';
+  for(var r=0;r<9;r++){
+    for(var c=0;c<9;c++){
+      var cell=document.createElement('button');cell.className='sc';
+      if(pd.puz[r][c]!==0){cell.textContent=pd.puz[r][c];cell.classList.add('given');cell.disabled=true;cell.setAttribute('aria-label','Given: '+pd.puz[r][c]+' row '+(r+1)+' col '+(c+1));}
+      else{cell.tabIndex=0;cell.setAttribute('aria-label','Empty row '+(r+1)+' col '+(c+1));}
+      if((c+1)%3===0&&c<8)cell.classList.add('br');
+      if((r+1)%3===0&&r<8)cell.classList.add('bb');
+      cell.dataset.r=r;cell.dataset.c=c;
+      cell.addEventListener('click',function(){suPick(this);});
+      cell.addEventListener('keydown',function(e){
+        if(e.key>='1'&&e.key<='9'){e.preventDefault();suEnter(+e.key);}
+        if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();suEnter(0);}
+        var nr=+this.dataset.r,nc=+this.dataset.c;
+        var moves={ArrowRight:[nr,nc+1],ArrowLeft:[nr,nc-1],ArrowDown:[nr+1,nc],ArrowUp:[nr-1,nc]};
+        if(moves[e.key]){e.preventDefault();var t=document.querySelector('.sc[data-r="'+moves[e.key][0]+'"][data-c="'+moves[e.key][1]+'"]');if(t&&!t.classList.contains('given'))suPick(t);}
+      });
+      g.appendChild(cell);
+    }
+  }
+  var np=$('numpad');np.innerHTML='';
+  for(var i=1;i<=9;i++){
+    (function(n){var b=document.createElement('button');b.className='np';b.textContent=n;b.setAttribute('aria-label','Enter '+n);b.addEventListener('click',function(){suEnter(n);});np.appendChild(b);})(i);
+  }
+  var clrb=document.createElement('button');clrb.className='np';clrb.textContent='X';clrb.setAttribute('aria-label','Clear cell');clrb.addEventListener('click',function(){suEnter(0);});np.appendChild(clrb);
+  hideMsg('su-msg');suUpdProg();
+}
+function suPick(el){if(el.classList.contains('given'))return;document.querySelectorAll('.sc').forEach(function(c){c.classList.remove('sel');});el.classList.add('sel');suSel=el;el.focus();}
+function suEnter(n){if(!suSel)return;var r=+suSel.dataset.r,c=+suSel.dataset.c;suGrid[r][c]=n;suSel.textContent=n||'';suSel.classList.remove('err','hint');suSel.setAttribute('aria-label',(n?'Value '+n:'Empty')+' row '+(r+1)+' col '+(c+1));suUpdProg();}
+function clearSudoku(){initSudoku();}
+function suHint(){
+  var pd=SU_PUZZLES[suDiff];
+  var empties=[];
+  document.querySelectorAll('.sc:not(.given)').forEach(function(cell){
+    var r=+cell.dataset.r,c=+cell.dataset.c;
+    if(suGrid[r][c]===0)empties.push(cell);
+  });
+  if(empties.length===0){showMsg('su-msg','ok','The puzzle is complete!');return;}
+  var pick=empties[Math.floor(Math.random()*empties.length)];
+  var r=+pick.dataset.r,c=+pick.dataset.c;
+  suGrid[r][c]=pd.sol[r][c];
+  pick.textContent=pd.sol[r][c];
+  pick.classList.remove('err');pick.classList.add('hint');
+  setTimeout(function(){pick.classList.remove('hint');},1500);
+  suUpdProg();
+  showMsg('su-msg','ok','Hint revealed!');
+}
+function checkSudoku(){
+  var pd=SU_PUZZLES[suDiff];var ok=0,tot=0;
+  document.querySelectorAll('.sc:not(.given)').forEach(function(cell){
+    var r=+cell.dataset.r,c=+cell.dataset.c;
+    if(suGrid[r][c]!==0){tot++;if(suGrid[r][c]===pd.sol[r][c]){ok++;cell.classList.remove('err');}else cell.classList.add('err');}
+  });
+  if(tot===0){showMsg('su-msg','no','Select a blank square then tap a number below to start!');return;}
+  if(ok===tot){showMsg('su-msg','ok','Great work! All '+ok+' filled cells are correct!');playTone(523,.4);logGame('Sudoku',ok+' correct cells');}
+  else{showMsg('su-msg','no',ok+' correct, '+(tot-ok)+' to fix. Wrong cells are shown in red.');}
+  saveBest('sudoku',ok);
+}
+function suUpdProg(){
+  var pd=SU_PUZZLES[suDiff];var f=0;
+  for(var r=0;r<9;r++)for(var c=0;c<9;c++)if(pd.puz[r][c]===0&&suGrid[r][c]!==0)f++;
+  var p=Math.round(f/suBlanks*100);
+  $('su-pg').style.width=p+'%';$('su-lbl').textContent='Progress: '+f+' of '+suBlanks+' filled';
+}
+(function(){
+  var savedDiff=ls('mg_su_diff');
+  if(savedDiff&&SU_PUZZLES[savedDiff]){
+    suDiff=savedDiff;
+    document.querySelectorAll('.sudiffbtn').forEach(function(b){b.classList.remove('on');});
+    var map={easy:'su-easy',medium:'su-med',hard:'su-hard'};
+    var btn=$(map[savedDiff]);if(btn)btn.classList.add('on');
+  }
+})();
+initSudoku();
+
+// ===================== MEMORY MATCH =====================
+var MEM_SETS={
+  4:['🌸','🦋','🍎','🌙','⭐','🎵','🐦','🌺'],
+  5:['🌸','🦋','🍎','🌙','⭐','🎵','🐦','🌺','🍋','🌊','🦊','🌵','🍄','🎨','🎭']
+};
+var mCols=4,mFlipped=[],mMatched=[],mMoves=0,mLock=false,mBest=null;
+function setMemSize(cols,el){
+  mCols=cols;
+  ls('mg_mem_size',cols);
+  document.querySelectorAll('.mszbtn').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on');
+  initMemory();
+}
+function initMemory(){
+  mFlipped=[];mMatched=[];mMoves=0;mLock=false;
+  $('mem-moves').textContent='0';$('mem-pairs').textContent='0';
+  hideMsg('mem-msg');$('mem-share').classList.remove('show');
+  var symbols=MEM_SETS[mCols];
+  var rows=mCols===4?4:5;var pairsNeeded=Math.floor(mCols*rows/2);
+  var syms=symbols.slice(0,pairsNeeded);
+  var deck=syms.concat(syms);deck.sort(function(){return Math.random()-.5;});
+  var g=$('mgrid');g.innerHTML='';
+  g.style.gridTemplateColumns='repeat('+mCols+',1fr)';
+  deck.forEach(function(sym,i){
+    var c=document.createElement('button');c.className='mc fd';c.dataset.val=sym;
+    c.innerHTML=sym;c.setAttribute('aria-label','Card '+(i+1)+', face down');c.tabIndex=0;
+    c.addEventListener('click',function(){mFlip(this);});
+    g.appendChild(c);
+  });
+}
+function mFlip(el){
+  if(mLock||el.classList.contains('matched')||el.classList.contains('fu'))return;
+  el.classList.remove('fd');el.classList.add('fu');el.setAttribute('aria-label','Card showing '+el.dataset.val);
+  mFlipped.push(el);
+  if(mFlipped.length===2){
+    mMoves++;$('mem-moves').textContent=mMoves;mLock=true;
+    if(mFlipped[0].dataset.val===mFlipped[1].dataset.val){
+      mFlipped[0].classList.add('matched');mFlipped[1].classList.add('matched');
+      mMatched.push(mFlipped[0].dataset.val);$('mem-pairs').textContent=mMatched.length;
+      mFlipped=[];mLock=false;playTone(659,.3,.12);
+      var pairsTotal=parseInt($('mgrid').children.length)/2;
+      if(mMatched.length===pairsTotal){
+        if(mBest===null||mMoves<mBest){mBest=mMoves;$('mem-best').textContent=mBest;saveBest('memory',mBest);}
+        showMsg('mem-msg','ok','You found all pairs in '+mMoves+' moves!'+(mBest===mMoves?' New best!':''));
+        playTone(784,.5,.15);logGame('Memory Match',mMoves+' moves');
+        var emojis=mMatched.map(function(){return mMoves<20?'🟩':mMoves<30?'🟨':'🟥';}).join('');
+        shareData['memory']='🃏 Memory Match\nSolved in '+mMoves+' moves!\n'+emojis;
+        $('mem-share').classList.add('show');
+      }
+    } else {
+      var f=mFlipped.slice();
+      setTimeout(function(){
+        f[0].classList.remove('fu');f[0].classList.add('fd');f[1].classList.remove('fu');f[1].classList.add('fd');
+        f[0].setAttribute('aria-label','Card face down');f[1].setAttribute('aria-label','Card face down');
+        mFlipped=[];mLock=false;
+      },950);
+    }
+  }
+}
+(function(){
+  var savedSize=ls('mg_mem_size');
+  if(savedSize&&(savedSize==='4'||savedSize==='5')){
+    mCols=parseInt(savedSize,10);
+    document.querySelectorAll('.mszbtn').forEach(function(b){b.classList.remove('on');});
+    var idx=mCols===4?0:1;
+    var btns=document.querySelectorAll('.mszbtn');
+    if(btns[idx])btns[idx].classList.add('on');
+  }
+})();
+initMemory();
+
+// ===================== TRIVIA =====================
+var TV_ALL=[
+  {q:{en:"What planet is known as the Red Planet?",es:"¿Qué planeta es conocido como el Planeta Rojo?",fr:"Quelle planète est connue comme la planète rouge ?",de:"Welcher Planet wird als der Rote Planet bezeichnet?",zh:"哪个行星被称为红色行星？",ar:"أي كوكب يُعرف بالكوكب الأحمر؟",pt:"Qual planeta é conhecido como o Planeta Vermelho?",ru:"Какая планета известна как Красная планета?",ja:"赤い惑星として知られているのはどの惑星ですか？",hi:"किस ग्रह को लाल ग्रह के नाम से जाना जाता है?"},o:[{en:"Mars",es:"Marte",fr:"Mars",de:"Mars",zh:"火星",ar:"المريخ",pt:"Marte",ru:"Марс",ja:"火星",hi:"मंगल"},{en:"Venus",es:"Venus",fr:"Vénus",de:"Venus",zh:"金星",ar:"الزهرة",pt:"Vênus",ru:"Венера",ja:"金星",hi:"शुक्र"},{en:"Jupiter",es:"Júpiter",fr:"Jupiter",de:"Jupiter",zh:"木星",ar:"المشتري",pt:"Júpiter",ru:"Юпитер",ja:"木星",hi:"बृहस्पति"},{en:"Saturn",es:"Saturno",fr:"Saturne",de:"Saturn",zh:"土星",ar:"زحل",pt:"Saturno",ru:"Сатурн",ja:"土星",hi:"शनि"}],a:0},
+  {q:{en:"What is the capital of Japan?",es:"¿Cuál es la capital de Japón?",fr:"Quelle est la capitale du Japon ?",de:"Was ist die Hauptstadt von Japan?",zh:"日本的首都是哪里？",ar:"ما هي عاصمة اليابان؟",pt:"Qual é a capital do Japão?",ru:"Какая столица Японии?",ja:"日本の首都はどこですか？",hi:"जापान की राजधानी क्या है?"},o:[{en:"Beijing",es:"Pekín",fr:"Pékin",de:"Peking",zh:"北京",ar:"بكين",pt:"Pequim",ru:"Пекин",ja:"北京",hi:"बीजिंग"},{en:"Seoul",es:"Seúl",fr:"Séoul",de:"Seoul",zh:"首尔",ar:"سيول",pt:"Seul",ru:"Сеул",ja:"ソウル",hi:"सियोल"},{en:"Tokyo",es:"Tokio",fr:"Tokyo",de:"Tokio",zh:"东京",ar:"طوكيو",pt:"Tóquio",ru:"Токио",ja:"東京",hi:"टोक्यो"},{en:"Bangkok",es:"Bangkok",fr:"Bangkok",de:"Bangkok",zh:"曼谷",ar:"بانكوك",pt:"Bangkok",ru:"Бангкок",ja:"バンコク",hi:"बैंकॉक"}],a:2},
+  {q:{en:"How many sides does a hexagon have?",es:"¿Cuántos lados tiene un hexágono?",fr:"Combien de côtés a un hexagone ?",de:"Wie viele Seiten hat ein Sechseck?",zh:"六边形有几条边？",ar:"كم عدد أضلاع المسدس؟",pt:"Quantos lados tem um hexágono?",ru:"Сколько сторон у шестиугольника?",ja:"六角形には辺がいくつありますか？",hi:"षट्भुज की कितनी भुजाएँ होती हैं?"},o:[{en:"Five",es:"Cinco",fr:"Cinq",de:"Fünf",zh:"五",ar:"خمسة",pt:"Cinco",ru:"Пять",ja:"5つ",hi:"पाँच"},{en:"Six",es:"Seis",fr:"Six",de:"Sechs",zh:"六",ar:"ستة",pt:"Seis",ru:"Шесть",ja:"6つ",hi:"छह"},{en:"Seven",es:"Siete",fr:"Sept",de:"Sieben",zh:"七",ar:"سبعة",pt:"Sete",ru:"Семь",ja:"7つ",hi:"सात"},{en:"Eight",es:"Ocho",fr:"Huit",de:"Acht",zh:"八",ar:"ثمانية",pt:"Oito",ru:"Восемь",ja:"8つ",hi:"आठ"}],a:1},
+  {q:{en:"What gas do plants absorb to make food?",es:"¿Qué gas absorben las plantas para producir alimento?",fr:"Quel gaz les plantes absorbent-elles pour produire de la nourriture ?",de:"Welches Gas nehmen Pflanzen auf, um Nahrung herzustellen?",zh:"植物吸收什么气体来制造食物？",ar:"أي غاز تمتصه النباتات لصنع الغذاء؟",pt:"Que gás as plantas absorvem para produzir alimento?",ru:"Какой газ растения поглощают для производства пищи?",ja:"植物が食物を作るために吸収する気体は何ですか？",hi:"भोजन बनाने के लिए पौधे कौन सी गैस अवशोषित करते हैं?"},o:[{en:"Oxygen",es:"Oxígeno",fr:"Oxygène",de:"Sauerstoff",zh:"氧气",ar:"الأكسجين",pt:"Oxigênio",ru:"Кислород",ja:"酸素",hi:"ऑक्सीजन"},{en:"Nitrogen",es:"Nitrógeno",fr:"Azote",de:"Stickstoff",zh:"氮气",ar:"النيتروجين",pt:"Nitrogênio",ru:"Азот",ja:"窒素",hi:"नाइट्रोजन"},{en:"Carbon dioxide",es:"Dióxido de carbono",fr:"Dioxyde de carbone",de:"Kohlendioxid",zh:"二氧化碳",ar:"ثاني أكسيد الكربون",pt:"Dióxido de carbono",ru:"Углекислый газ",ja:"二酸化炭素",hi:"कार्बन डाइऑक्साइड"},{en:"Hydrogen",es:"Hidrógeno",fr:"Hydrogène",de:"Wasserstoff",zh:"氢气",ar:"الهيدروجين",pt:"Hidrogênio",ru:"Водород",ja:"水素",hi:"हाइड्रोजन"}],a:2},
+  {q:{en:"Who painted the Mona Lisa?",es:"¿Quién pintó la Mona Lisa?",fr:"Qui a peint la Joconde ?",de:"Wer malte die Mona Lisa?",zh:"谁画了《蒙娜丽莎》？",ar:"من رسم لوحة الموناليزا؟",pt:"Quem pintou a Mona Lisa?",ru:"Кто написал «Мону Лизу»?",ja:"モナリザを描いたのは誰ですか？",hi:"मोना लीसा किसने बनाई?"},o:[{en:"Michelangelo",es:"Miguel Ángel",fr:"Michel-Ange",de:"Michelangelo",zh:"米开朗基罗",ar:"مايكل أنجلو",pt:"Michelangelo",ru:"Микеланджело",ja:"ミケランジェロ",hi:"माइकल एंजेलो"},{en:"Leonardo da Vinci",es:"Leonardo da Vinci",fr:"Léonard de Vinci",de:"Leonardo da Vinci",zh:"列奥纳多·达·芬奇",ar:"ليوناردو دافنشي",pt:"Leonardo da Vinci",ru:"Леонардо да Винчи",ja:"レオナルド・ダ・ヴィンチ",hi:"लियोनार्दो दा विंची"},{en:"Rembrandt",es:"Rembrandt",fr:"Rembrandt",de:"Rembrandt",zh:"伦勃朗",ar:"رامبرانت",pt:"Rembrandt",ru:"Рембрандт",ja:"レンブラント",hi:"रेम्ब्रांट"},{en:"Picasso",es:"Picasso",fr:"Picasso",de:"Picasso",zh:"毕加索",ar:"بيكاسو",pt:"Picasso",ru:"Пикассо",ja:"ピカソ",hi:"पिकासो"}],a:1},
+  {q:{en:"What is the largest organ in the human body?",es:"¿Cuál es el órgano más grande del cuerpo humano?",fr:"Quel est le plus grand organe du corps humain ?",de:"Was ist das größte Organ im menschlichen Körper?",zh:"人体最大的器官是什么？",ar:"ما هو أكبر عضو في جسم الإنسان؟",pt:"Qual é o maior órgão do corpo humano?",ru:"Какой самый большой орган в человеческом теле?",ja:"人体で最も大きな器官は何ですか？",hi:"मानव शरीर का सबसे बड़ा अंग कौन सा है?"},o:[{en:"Heart",es:"Corazón",fr:"Cœur",de:"Herz",zh:"心脏",ar:"القلب",pt:"Coração",ru:"Сердце",ja:"心臓",hi:"हृदय"},{en:"Brain",es:"Cerebro",fr:"Cerveau",de:"Gehirn",zh:"大脑",ar:"الدماغ",pt:"Cérebro",ru:"Мозг",ja:"脳",hi:"मस्तिष्क"},{en:"Liver",es:"Hígado",fr:"Foie",de:"Leber",zh:"肝脏",ar:"الكبد",pt:"Fígado",ru:"Печень",ja:"肝臓",hi:"लीवर"},{en:"Skin",es:"Piel",fr:"Peau",de:"Haut",zh:"皮肤",ar:"الجلد",pt:"Pele",ru:"Кожа",ja:"皮膚",hi:"त्वचा"}],a:3},
+  {q:{en:"What year did the first man walk on the moon?",es:"¿En qué año el primer hombre caminó en la luna?",fr:"En quelle année le premier homme a-t-il marché sur la lune ?",de:"In welchem Jahr betrat der erste Mensch den Mond?",zh:"第一个人是哪一年登上月球的？",ar:"في أي عام مشى أول إنسان على القمر؟",pt:"Em que ano o primeiro homem pisou na lua?",ru:"В каком году первый человек ступил на Луну?",ja:"最初に人類が月面を歩いたのは何年ですか？",hi:"पहला व्यक्ति चाँद पर किस वर्ष चला?"},o:[{en:"1965",es:"1965",fr:"1965",de:"1965",zh:"1965",ar:"1965",pt:"1965",ru:"1965",ja:"1965",hi:"1965"},{en:"1967",es:"1967",fr:"1967",de:"1967",zh:"1967",ar:"1967",pt:"1967",ru:"1967",ja:"1967",hi:"1967"},{en:"1969",es:"1969",fr:"1969",de:"1969",zh:"1969",ar:"1969",pt:"1969",ru:"1969",ja:"1969",hi:"1969"},{en:"1971",es:"1971",fr:"1971",de:"1971",zh:"1971",ar:"1971",pt:"1971",ru:"1971",ja:"1971",hi:"1971"}],a:2},
+  {q:{en:"Which bird is famous for its colorful fanned tail?",es:"¿Qué ave es famosa por su colorida cola en abanico?",fr:"Quel oiseau est célèbre pour sa queue colorée en éventail ?",de:"Welcher Vogel ist berühmt für seinen bunten Fächerschwanz?",zh:"哪种鸟以其色彩鲜艳的扇形尾巴而闻名？",ar:"أي طائر يشتهر بذيله الملون المروحي؟",pt:"Qual ave é famosa por sua cauda colorida em leque?",ru:"Какая птица знаменита своим разноцветным веерообразным хвостом?",ja:"色とりどりの扇のような尾で有名な鳥は何ですか？",hi:"कौन सा पक्षी अपनी रंगीन पंखे जैसी पूंछ के लिए प्रसिद्ध है?"},o:[{en:"Peacock",es:"Pavo real",fr:"Paon",de:"Pfau",zh:"孔雀",ar:"الطاووس",pt:"Pavão",ru:"Павлин",ja:"クジャク",hi:"मोर"},{en:"Parrot",es:"Papagayo",fr:"Perroquet",de:"Papagei",zh:"鹦鹉",ar:"الببغاء",pt:"Papagaio",ru:"Попугай",ja:"オウム",hi:"तोता"},{en:"Flamingo",es:"Flamenco",fr:"Flamant",de:"Flamingo",zh:"火烈鸟",ar:"النحام",pt:"Flamingo",ru:"Фламинго",ja:"フラミンゴ",hi:"फ्लेमिंगो"},{en:"Toucan",es:"Tucán",fr:"Toucan",de:"Tukan",zh:"巨嘴鸟",ar:"الطوقان",pt:"Tucano",ru:"Тукан",ja:"オオハシ",hi:"टूकान"}],a:0},
+  {q:{en:"What is the tallest mountain in the world?",es:"¿Cuál es la montaña más alta del mundo?",fr:"Quelle est la montagne la plus haute du monde ?",de:"Was ist der höchste Berg der Welt?",zh:"世界上最高的山是什么？",ar:"ما هو أعلى جبل في العالم؟",pt:"Qual é a montanha mais alta do mundo?",ru:"Какая самая высокая гора в мире?",ja:"世界で最も高い山は何ですか？",hi:"दुनिया का सबसे ऊँचा पर्वत कौन सा है?"},o:[{en:"K2",es:"K2",fr:"K2",de:"K2",zh:"乔戈里峰",ar:"كي 2",pt:"K2",ru:"К2",ja:"K2",hi:"के2"},{en:"Kilimanjaro",es:"Kilimanjaro",fr:"Kilimandjaro",de:"Kilimandscharo",zh:"乞力马扎罗山",ar:"كيليمانجارو",pt:"Kilimanjaro",ru:"Килиманджаро",ja:"キリマンジャロ",hi:"किलिमंजारो"},{en:"Everest",es:"Everest",fr:"Everest",de:"Everest",zh:"珠穆朗玛峰",ar:"إفرست",pt:"Everest",ru:"Эверест",ja:"エベレスト",hi:"एवरेस्ट"},{en:"Denali",es:"Denali",fr:"Denali",de:"Denali",zh:"德纳利峰",ar:"دينالي",pt:"Denali",ru:"Денали",ja:"デナリ",hi:"डेनाली"}],a:2},
+  {q:{en:"In what country was the Eiffel Tower built?",es:"¿En qué país se construyó la Torre Eiffel?",fr:"Dans quel pays a été construite la tour Eiffel ?",de:"In welchem Land wurde der Eiffelturm gebaut?",zh:"埃菲尔铁塔建在哪个国家？",ar:"في أي بلد بُني برج إيفل؟",pt:"Em que país foi construída a Torre Eiffel?",ru:"В какой стране построена Эйфелева башня?",ja:"エッフェル塔はどの国に建てられましたか？",hi:"एफिल टॉवर किस देश में बनाया गया था?"},o:[{en:"Italy",es:"Italia",fr:"Italie",de:"Italien",zh:"意大利",ar:"إيطاليا",pt:"Itália",ru:"Италия",ja:"イタリア",hi:"इटली"},{en:"Spain",es:"España",fr:"Espagne",de:"Spanien",zh:"西班牙",ar:"إسبانيا",pt:"Espanha",ru:"Испания",ja:"スペイン",hi:"स्पेन"},{en:"France",es:"Francia",fr:"France",de:"Frankreich",zh:"法国",ar:"فرنسا",pt:"França",ru:"Франция",ja:"フランス",hi:"फ्रांस"},{en:"Germany",es:"Alemania",fr:"Allemagne",de:"Deutschland",zh:"德国",ar:"ألمانيا",pt:"Alemanha",ru:"Германия",ja:"ドイツ",hi:"जर्मनी"}],a:2},
+  {q:{en:"What instrument does an orchestra conductor use to lead?",es:"¿Qué instrumento usa un director de orquesta para dirigir?",fr:"Quel instrument un chef d'orchestre utilise-t-il pour diriger ?",de:"Welches Instrument benutzt ein Dirigent zum Leiten?",zh:"乐队指挥用什么乐器来指挥？",ar:"ما الأداة التي يستخدمها قائد الأوركسترا للقيادة؟",pt:"Que instrumento um maestro usa para reger?",ru:"Каким инструментом дирижёр оркестра управляет музыкантами?",ja:"指揮者が指揮するために使う道具は何ですか？",hi:"ऑर्केस्ट्रा संचालक नेतृत्व के लिए किस वाद्य का उपयोग करता है?"},o:[{en:"A baton",es:"Una batuta",fr:"Une baguette",de:"Ein Taktstock",zh:"指挥棒",ar:"عصا القيادة",pt:"Uma batuta",ru:"Дирижёрская палочка",ja:"指揮棒",hi:"एक बैटन"},{en:"Drumsticks",es:"Palillos de tambor",fr:"Baguettes de tambour",de:"Trommelstöcke",zh:"鼓槌",ar:"عصي الطبل",pt:"Baquetas",ru:"Барабанные палочки",ja:"ドラムスティック",hi:"ड्रमस्टिक"},{en:"A bow",es:"Un arco",fr:"Un archet",de:"Ein Bogen",zh:"琴弓",ar:"قوس",pt:"Um arco",ru:"Скрипичный лук",ja:"弓",hi:"एक धनुष"},{en:"Their voice",es:"Su voz",fr:"Leur voix",de:"Ihre Stimme",zh:"他们的声音",ar:"صوته",pt:"Sua voz",ru:"Свой голос",ja:"自分の声",hi:"उनकी आवाज़"}],a:0},
+  {q:{en:"How many bones are in the adult human body?",es:"¿Cuántos huesos tiene el cuerpo humano adulto?",fr:"Combien d'os y a-t-il dans le corps humain adulte ?",de:"Wie viele Knochen hat der erwachsene menschliche Körper?",zh:"成年人体有多少块骨头？",ar:"كم عدد عظام جسم الإنسان البالغ؟",pt:"Quantos ossos tem o corpo humano adulto?",ru:"Сколько костей в теле взрослого человека?",ja:"成人の人体には何本の骨がありますか？",hi:"वयस्क मानव शरीर में कितनी हड्डियाँ होती हैं?"},o:[{en:"186",es:"186",fr:"186",de:"186",zh:"186",ar:"186",pt:"186",ru:"186",ja:"186",hi:"186"},{en:"206",es:"206",fr:"206",de:"206",zh:"206",ar:"206",pt:"206",ru:"206",ja:"206",hi:"206"},{en:"226",es:"226",fr:"226",de:"226",zh:"226",ar:"226",pt:"226",ru:"226",ja:"226",hi:"226"},{en:"246",es:"246",fr:"246",de:"246",zh:"246",ar:"246",pt:"246",ru:"246",ja:"246",hi:"246"}],a:1},
+  {q:{en:"What is the capital city of Australia?",es:"¿Cuál es la capital de Australia?",fr:"Quelle est la capitale de l'Australie ?",de:"Was ist die Hauptstadt von Australien?",zh:"澳大利亚的首都是哪里？",ar:"ما هي عاصمة أستراليا؟",pt:"Qual é a capital da Austrália?",ru:"Какая столица Австралии?",ja:"オーストラリアの首都はどこですか？",hi:"ऑस्ट्रेलिया की राजधानी क्या है?"},o:[{en:"Sydney",es:"Sídney",fr:"Sydney",de:"Sydney",zh:"悉尼",ar:"سيدني",pt:"Sydney",ru:"Сидней",ja:"シドニー",hi:"सिडनी"},{en:"Melbourne",es:"Melbourne",fr:"Melbourne",de:"Melbourne",zh:"墨尔本",ar:"ملبورن",pt:"Melbourne",ru:"Мельбурн",ja:"メルボルン",hi:"मेलबर्न"},{en:"Brisbane",es:"Brisbane",fr:"Brisbane",de:"Brisbane",zh:"布里斯班",ar:"بريزبن",pt:"Brisbane",ru:"Брисбен",ja:"ブリスベン",hi:"ब्रिस्बेन"},{en:"Canberra",es:"Canberra",fr:"Canberra",de:"Canberra",zh:"堪培拉",ar:"كانبيرا",pt:"Camberra",ru:"Канберра",ja:"キャンベラ",hi:"कैनबरा"}],a:3},
+  {q:{en:"Which ocean is the largest on Earth?",es:"¿Cuál es el océano más grande de la Tierra?",fr:"Quel est le plus grand océan de la Terre ?",de:"Welcher Ozean ist der größte auf der Erde?",zh:"地球上最大的大洋是哪个？",ar:"أي محيط هو الأكبر على الأرض؟",pt:"Qual é o maior oceano da Terra?",ru:"Какой океан самый большой на Земле?",ja:"地球上で最も大きい海はどれですか？",hi:"पृथ्वी पर सबसे बड़ा महासागर कौन सा है?"},o:[{en:"Atlantic",es:"Atlántico",fr:"Atlantique",de:"Atlantik",zh:"大西洋",ar:"المحيط الأطلسي",pt:"Atlântico",ru:"Атлантический",ja:"大西洋",hi:"अटलांटिक"},{en:"Indian",es:"Índico",fr:"Indien",de:"Indischer Ozean",zh:"印度洋",ar:"المحيط الهندي",pt:"Índico",ru:"Индийский",ja:"インド洋",hi:"हिंद महासागर"},{en:"Arctic",es:"Ártico",fr:"Arctique",de:"Arktischer Ozean",zh:"北冰洋",ar:"المحيط المتجمد الشمالي",pt:"Ártico",ru:"Северный Ледовитый",ja:"北極海",hi:"आर्कटिक"},{en:"Pacific",es:"Pacífico",fr:"Pacifique",de:"Pazifik",zh:"太平洋",ar:"المحيط الهادئ",pt:"Pacífico",ru:"Тихий",ja:"太平洋",hi:"प्रशांत"}],a:3},
+  {q:{en:"What is the chemical symbol for gold?",es:"¿Cuál es el símbolo químico del oro?",fr:"Quel est le symbole chimique de l'or ?",de:"Was ist das chemische Symbol für Gold?",zh:"金的化学符号是什么？",ar:"ما هو الرمز الكيميائي للذهب؟",pt:"Qual é o símbolo químico do ouro?",ru:"Какой химический символ золота?",ja:"金の化学記号は何ですか？",hi:"सोने का रासायनिक संकेत क्या है?"},o:[{en:"Go",es:"Go",fr:"Go",de:"Go",zh:"Go",ar:"Go",pt:"Go",ru:"Go",ja:"Go",hi:"Go"},{en:"Gd",es:"Gd",fr:"Gd",de:"Gd",zh:"Gd",ar:"Gd",pt:"Gd",ru:"Gd",ja:"Gd",hi:"Gd"},{en:"Au",es:"Au",fr:"Au",de:"Au",zh:"Au",ar:"Au",pt:"Au",ru:"Au",ja:"Au",hi:"Au"},{en:"Ag",es:"Ag",fr:"Ag",de:"Ag",zh:"Ag",ar:"Ag",pt:"Ag",ru:"Ag",ja:"Ag",hi:"Ag"}],a:2},
+  {q:{en:"How many players are on a standard soccer team?",es:"¿Cuántos jugadores tiene un equipo de fútbol estándar?",fr:"Combien de joueurs y a-t-il dans une équipe de football standard ?",de:"Wie viele Spieler hat eine normale Fußballmannschaft?",zh:"一个标准足球队有多少名球员？",ar:"كم عدد لاعبي فريق كرة القدم القياسي؟",pt:"Quantos jogadores tem uma equipe padrão de futebol?",ru:"Сколько игроков в стандартной футбольной команде?",ja:"標準的なサッカーチームの選手は何人ですか？",hi:"एक मानक फुटबॉल टीम में कितने खिलाड़ी होते हैं?"},o:[{en:"9",es:"9",fr:"9",de:"9",zh:"9",ar:"9",pt:"9",ru:"9",ja:"9",hi:"9"},{en:"10",es:"10",fr:"10",de:"10",zh:"10",ar:"10",pt:"10",ru:"10",ja:"10",hi:"10"},{en:"11",es:"11",fr:"11",de:"11",zh:"11",ar:"11",pt:"11",ru:"11",ja:"11",hi:"11"},{en:"12",es:"12",fr:"12",de:"12",zh:"12",ar:"12",pt:"12",ru:"12",ja:"12",hi:"12"}],a:2},
+  {q:{en:"What type of animal is a Komodo dragon?",es:"¿Qué tipo de animal es el dragón de Komodo?",fr:"Quel type d'animal est le dragon de Komodo ?",de:"Was für ein Tier ist der Komodowaran?",zh:"科莫多巨蜥是什么类型的动物？",ar:"ما نوع حيوان تنين كومودو؟",pt:"Que tipo de animal é o dragão de Komodo?",ru:"Какой тип животного — комодский варан?",ja:"コモドドラゴンはどのような動物ですか？",hi:"कोमोडो ड्रैगन किस प्रकार का जानवर है?"},o:[{en:"Snake",es:"Serpiente",fr:"Serpent",de:"Schlange",zh:"蛇",ar:"ثعبان",pt:"Cobra",ru:"Змея",ja:"ヘビ",hi:"साँप"},{en:"Lizard",es:"Lagarto",fr:"Lézard",de:"Eidechse",zh:"蜥蜴",ar:"سحلية",pt:"Lagarto",ru:"Ящерица",ja:"トカゲ",hi:"छिपकली"},{en:"Crocodile",es:"Cocodrilo",fr:"Crocodile",de:"Krokodil",zh:"鳄鱼",ar:"تمساح",pt:"Crocodilo",ru:"Крокодил",ja:"ワニ",hi:"मगरमच्छ"},{en:"Turtle",es:"Tortuga",fr:"Tortue",de:"Schildkröte",zh:"乌龟",ar:"سلحفاة",pt:"Tartaruga",ru:"Черепаха",ja:"カメ",hi:"कछुआ"}],a:1},
+  {q:{en:"Which planet has the most moons?",es:"¿Qué planeta tiene más lunas?",fr:"Quelle planète a le plus de lunes ?",de:"Welcher Planet hat die meisten Monde?",zh:"哪个行星的卫星最多？",ar:"أي كوكب لديه أكبر عدد من الأقمار؟",pt:"Qual planeta tem mais lunas?",ru:"У какой планеты больше всего лун?",ja:"最も多くの衛星を持つ惑星はどれですか？",hi:"किस ग्रह के सबसे अधिक चंद्रमा हैं?"},o:[{en:"Jupiter",es:"Júpiter",fr:"Jupiter",de:"Jupiter",zh:"木星",ar:"المشتري",pt:"Júpiter",ru:"Юпитер",ja:"木星",hi:"बृहस्पति"},{en:"Saturn",es:"Saturno",fr:"Saturne",de:"Saturn",zh:"土星",ar:"زحل",pt:"Saturno",ru:"Сатурн",ja:"土星",hi:"शनि"},{en:"Uranus",es:"Urano",fr:"Uranus",de:"Uranus",zh:"天王星",ar:"أورانوس",pt:"Urano",ru:"Уран",ja:"天王星",hi:"यूरेनस"},{en:"Neptune",es:"Neptuno",fr:"Neptune",de:"Neptun",zh:"海王星",ar:"نبتون",pt:"Neptuno",ru:"Нептун",ja:"海王星",hi:"नेपच्यून"}],a:1},
+  {q:{en:"What is the longest river in the world?",es:"¿Cuál es el río más largo del mundo?",fr:"Quel est le fleuve le plus long du monde ?",de:"Was ist der längste Fluss der Welt?",zh:"世界上最长的河流是什么？",ar:"ما هو أطول نهر في العالم؟",pt:"Qual é o rio mais longo do mundo?",ru:"Какая самая длинная река в мире?",ja:"世界で最も長い川は何ですか？",hi:"दुनिया की सबसे लंबी नदी कौन सी है?"},o:[{en:"Amazon",es:"Amazonas",fr:"Amazone",de:"Amazonas",zh:"亚马逊河",ar:"الأمازون",pt:"Amazonas",ru:"Амазонка",ja:"アマゾン川",hi:"अमेज़न"},{en:"Mississippi",es:"Misisipi",fr:"Mississippi",de:"Mississippi",zh:"密西西比河",ar:"المسيسيبي",pt:"Mississippi",ru:"Миссисипи",ja:"ミシシッピ川",hi:"मिसिसिपी"},{en:"Nile",es:"Nilo",fr:"Nil",de:"Nil",zh:"尼罗河",ar:"النيل",pt:"Nilo",ru:"Нил",ja:"ナイル川",hi:"नील"},{en:"Yangtze",es:"Yangtsé",fr:"Yangzi",de:"Jangtse",zh:"长江",ar:"يانغتسي",pt:"Yangtzé",ru:"Янцзы",ja:"長江",hi:"यांगत्ज़ी"}],a:2},
+  {q:{en:"What year did World War II end?",es:"¿En qué año terminó la Segunda Guerra Mundial?",fr:"En quelle année la Seconde Guerre mondiale a-t-elle pris fin ?",de:"In welchem Jahr endete der Zweite Weltkrieg?",zh:"第二次世界大战是哪一年结束的？",ar:"في أي عام انتهت الحرب العالمية الثانية؟",pt:"Em que ano terminou a Segunda Guerra Mundial?",ru:"В каком году закончилась Вторая мировая война?",ja:"第二次世界大戦が終わったのは何年ですか？",hi:"द्वितीय विश्व युद्ध किस वर्ष समाप्त हुआ?"},o:[{en:"1943",es:"1943",fr:"1943",de:"1943",zh:"1943",ar:"1943",pt:"1943",ru:"1943",ja:"1943",hi:"1943"},{en:"1944",es:"1944",fr:"1944",de:"1944",zh:"1944",ar:"1944",pt:"1944",ru:"1944",ja:"1944",hi:"1944"},{en:"1945",es:"1945",fr:"1945",de:"1945",zh:"1945",ar:"1945",pt:"1945",ru:"1945",ja:"1945",hi:"1945"},{en:"1946",es:"1946",fr:"1946",de:"1946",zh:"1946",ar:"1946",pt:"1946",ru:"1946",ja:"1946",hi:"1946"}],a:2}
+];
+var tvQueue=[],tvIdx=0,tvScore=0,tvStreak=0,tvAnswered=false,tvDaily=false;
+function loadDailyTrivia(){
+  tvDaily=true;
+  $('tv-daily-badge').style.display='inline-flex';
+  var seed=dailySeed();
+  tvQueue=seededShuffle(TV_ALL,seed).slice(0,10);
+  tvIdx=0;tvScore=0;tvStreak=0;tvAnswered=false;
+  $('tv-score').textContent='0';$('tv-streak').textContent='0';
+  loadTrivia();
+}
+function tvReset(){
+  tvDaily=false;tvQueue=TV_ALL.slice();tvQueue.sort(function(){return Math.random()-.5;});
+  tvIdx=0;tvScore=0;tvStreak=0;tvAnswered=false;
+  $('tv-daily-badge').style.display='none';
+  $('tv-score').textContent='0';$('tv-streak').textContent='0';
+  $('tv-share').classList.remove('show');hideMsg('tv-msg');
+  loadTrivia();
+}
+function loadTrivia(){
+  if(!tvQueue.length)tvQueue=TV_ALL.slice();
+  if(tvIdx>=tvQueue.length){
+    var emoji=tvScore>=tvQueue.length*0.8?'🟩':tvScore>=tvQueue.length*0.5?'🟨':'🟥';
+    shareData['trivia']='💡 Trivia Challenge\nScore: '+tvScore+'/'+tvQueue.length+'\n'+Array(tvScore+1).join(emoji)+Array(tvQueue.length-tvScore+1).join('⬜');
+    showMsg('tv-msg','ok','Finished! Score: '+tvScore+'/'+tvQueue.length+'. Well done!');
+    $('tv-next').style.display='none';$('tv-share').classList.add('show');
+    saveBest('trivia',tvScore);logGame('Trivia',tvScore+'/'+tvQueue.length);
+    return;
+  }
+  tvAnswered=false;
+  var q=tvQueue[tvIdx];
+  $('tv-ctr').textContent='Question '+(tvIdx+1)+' of '+tvQueue.length;
+  $('tv-q').textContent=(q.q[curLang]||q.q.en);
+  $('tv-pg').style.width=Math.round(tvIdx/tvQueue.length*100)+'%';
+  $('tv-pglbl').textContent=tvIdx+' of '+tvQueue.length+' answered';
+  var opts=$('tv-opts');opts.innerHTML='';
+  q.o.forEach(function(opt,i){
+    var b=document.createElement('button');b.className='opt';b.textContent=(opt[curLang]||opt.en);b.tabIndex=0;
+    b.addEventListener('click',function(){tvAnswer(i,b,q.a);});
+    opts.appendChild(b);
+  });
+  hideMsg('tv-msg');$('tv-next').style.display='none';
+}
+function tvAnswer(chosen,btn,correct){
+  if(tvAnswered)return;tvAnswered=true;
+  $('tv-opts').querySelectorAll('.opt').forEach(function(b,i){b.disabled=true;if(i===correct)b.classList.add('correct');});
+  if(chosen===correct){tvScore++;tvStreak++;showMsg('tv-msg','ok','Correct! Well done.');playTone(659,.3,.1);}
+  else{tvStreak=0;btn.classList.add('wrong');var correctOpt=tvQueue[tvIdx].o[correct];showMsg('tv-msg','no','Not quite — the answer was: '+(correctOpt[curLang]||correctOpt.en));}
+  $('tv-score').textContent=tvScore;$('tv-streak').textContent=tvStreak;
+  $('tv-next').style.display='inline-flex';
+}
+function nextTrivia(){tvIdx++;loadTrivia();}
+tvReset();
+
+// ===================== MATH =====================
+var mathDiff='easy',mathScore=0,mathStreak=0,mathBest=0,mathAns=0;
+function setDiff(d,el){
+  mathDiff=d;ls('mg_math_diff',d);document.querySelectorAll('.diffbtn').forEach(function(b){b.classList.remove('on');});el.classList.add('on');loadMath();
+}
+function loadMath(){
+  hideMsg('math-msg');$('math-inp').value='';
+  var a,b,op,ans;
+  if(mathDiff==='easy'){
+    a=Math.floor(Math.random()*10)+1;b=Math.floor(Math.random()*10)+1;
+    op=Math.random()>.5?'+':'-';if(op==='-'&&b>a){var t=a;a=b;b=t;}
+    ans=op==='+'?a+b:a-b;
+  } else if(mathDiff==='medium'){
+    a=Math.floor(Math.random()*9)+2;b=Math.floor(Math.random()*9)+2;
+    if(Math.random()>.5){op='×';ans=a*b;}else{ans=Math.floor(Math.random()*8)+2;a=ans*b;op='÷';}
+  } else {
+    var rn=Math.random();
+    if(rn<.4){a=Math.floor(Math.random()*50)+20;b=Math.floor(Math.random()*50)+20;op='+';ans=a+b;}
+    else if(rn<.7){a=Math.floor(Math.random()*9)+3;b=Math.floor(Math.random()*9)+3;op='×';ans=a*b;}
+    else{ans=Math.floor(Math.random()*10)+2;b=Math.floor(Math.random()*9)+2;a=ans*b;op='÷';}
+  }
+  mathAns=ans;
+  $('math-eq').innerHTML=a+' <span class="mathop">'+op+'</span> '+b+' = <span class="mathb">?</span>';
+  setTimeout(function(){$('math-inp').focus();},80);
+}
+function checkMath(){
+  var v=parseInt($('math-inp').value);
+  if(isNaN(v)){showMsg('math-msg','no','Please type a number first.');return;}
+  if(v===mathAns){
+    mathScore++;mathStreak++;
+    if(mathStreak>mathBest){mathBest=mathStreak;$('math-best').textContent=mathBest;saveBest('math',mathBest);}
+    $('math-score').textContent=mathScore;$('math-streak').textContent=mathStreak;
+    showMsg('math-msg','ok','Correct! The answer is '+mathAns+'.');playTone(523,.25,.1);
+    logGame('Math',mathScore+' correct');setTimeout(loadMath,1200);
+  } else {
+    mathStreak=0;$('math-streak').textContent=0;
+    showMsg('math-msg','no','Not quite — the answer was '+mathAns+'. Try the next one!');
+    setTimeout(loadMath,1700);
+  }
+}
+function skipMath(){showMsg('math-msg','no','The answer was '+mathAns+'.');mathStreak=0;$('math-streak').textContent=0;setTimeout(loadMath,1200);}
+$('math-inp').addEventListener('keydown',function(e){if(e.key==='Enter')checkMath();});
+(function(){
+  var savedMathDiff=ls('mg_math_diff');
+  if(savedMathDiff&&(savedMathDiff==='easy'||savedMathDiff==='medium'||savedMathDiff==='hard')){
+    mathDiff=savedMathDiff;
+    document.querySelectorAll('.diffrow .diffbtn').forEach(function(b){b.classList.remove('on');});
+    var idx=savedMathDiff==='easy'?0:savedMathDiff==='medium'?1:2;
+    var btns=document.querySelectorAll('.diffrow .diffbtn');
+    if(btns[idx])btns[idx].classList.add('on');
+  }
+})();
+loadMath();
+
+// ===================== WORD BUILDER =====================
+var WB_SETS=[
+  {letters:['G','A','R','D','E','N','S'],words:['GARDEN','GARDENS','GRADE','ANGER','RANGE','DEAR','EARN','NEAR','READ','DEAN','DARE','DENS','ENDS','SEND','REND','GEAR','AGES','SAGER','DEANS','RAGED','SANE','GRANS','GRAN','GANDER','DANGER','GRANDS','DRAGS','DRAG','NERD','NERDS','GRADS','GRAD']},
+  {letters:['S','P','R','I','N','G','E'],words:['SPRING','SINGER','RINSE','REIGN','RISEN','SPINE','PINES','REINS','SNIPE','PRISE','PINE','RIPE','SINE','GRIN','PINS','SPIN','SIREN','GRIPE','SPIRE','PENS','REIN','RIGS','SNIP','RINS','GRIS','PRIG','PRIGS','PINGS','PING']},
+  {letters:['F','L','O','W','E','R','S'],words:['FLOWERS','FLOWER','LOWER','FOWL','OWLS','LORE','ROLE','ROWS','FLOW','FLEW','SLOW','WOLF','SOLE','LOSE','WORE','WOES','FOES','FOWLS','LOWERS','LOWES','OWES','FORE','FROE','ORLE','SERF','ROLF']},
+  {letters:['B','R','A','I','N','S','E'],words:['BRAINS','BRINE','BRAIN','RISEN','REINS','RAINS','SIREN','BARE','EARN','NEAR','RAIN','BRAN','SANE','BEAR','RAISE','BANES','BASER','BANE','BINS','BARS','NABS','RIBS','AIRNS','BAIRNS','NABES','BRANS']},
+  {letters:['H','E','A','L','T','H','Y'],words:['HEALTH','HEALTHY','LATH','LATE','TALE','HALT','HEAT','HATE','TEAL','HEAL','YALE','LYTE','LATH','HALE','HEEL','THEY','YELL','HALL','TALE','ATELY','LATHE','LEAHY']},
+  {letters:['M','U','S','I','C','A','L'],words:['MUSICAL','CLAIMS','CLAMS','MAILS','SLIME','MALES','CALM','CLAM','MICA','MAIL','AIMS','SAIL','SLIM','LACE','AILS','ALUM','MISC','SCAM','MALUS','ALISM','CULMS','CULM','ACUM']}
+];
+var wbCur='',wbUsed=[],wbFound=[],wbPts=0,wbSet=null,wbLetters=[],wbDaily=false;
+function initWords(dailyMode){
+  wbDaily=!!dailyMode;
+  if(dailyMode){
+    var seed=dailySeed();
+    var idx=Math.abs(seed)%WB_SETS.length;
+    wbSet=WB_SETS[idx];
+    $('wb-daily-badge').style.display='inline-flex';
+  } else {
+    wbSet=WB_SETS[Math.floor(Math.random()*WB_SETS.length)];
+    $('wb-daily-badge').style.display='none';
+  }
+  wbLetters=wbSet.letters.slice();wbCur='';wbUsed=[];wbFound=[];wbPts=0;
+  $('wb-words').textContent='0';$('wb-pts').textContent='0';
+  $('wbfound').innerHTML='';$('wbcur').textContent='';$('wb-reveal').style.display='none';$('wb-reveal-list').innerHTML='';
+  $('wb-share').classList.remove('show');
+  hideMsg('wb-msg');
+  var cont=$('wbtiles');cont.innerHTML='';
+  wbLetters.forEach(function(l,i){
+    var b=document.createElement('button');b.className='wbl';b.textContent=l;b.dataset.idx=i;
+    b.setAttribute('aria-label','Letter '+l);
+    b.addEventListener('click',function(){wbAdd(+this.dataset.idx,this);});
+    cont.appendChild(b);
+  });
+}
+function wbAdd(idx,el){if(wbUsed.indexOf(idx)!==-1)return;wbUsed.push(idx);wbCur+=wbLetters[idx];el.classList.add('used');el.disabled=true;$('wbcur').textContent=wbCur;}
+function wbDelete(){if(!wbCur)return;var li=wbUsed.pop();wbCur=wbCur.slice(0,-1);$('wbcur').textContent=wbCur;var tiles=$('wbtiles').querySelectorAll('.wbl');tiles[li].classList.remove('used');tiles[li].disabled=false;}
+function wbClear(){wbCur='';wbUsed=[];$('wbcur').textContent='';$('wbtiles').querySelectorAll('.wbl').forEach(function(b){b.classList.remove('used');b.disabled=false;});}
+function wbSubmit(){
+  var w=wbCur.toUpperCase();
+  if(w.length<3){showMsg('wb-msg','no','Words must be at least 3 letters long.');wbClear();return;}
+  if(wbFound.indexOf(w)!==-1){showMsg('wb-msg','no','You already found "'+w+'" — try another!');wbClear();return;}
+  var valid=wbSet.words.map(function(x){return x.toUpperCase();}).indexOf(w)!==-1;
+  if(valid){
+    wbFound.push(w);var pts=w.length*(w.length>5?2:1);wbPts+=pts;
+    $('wb-words').textContent=wbFound.length;$('wb-pts').textContent=wbPts;
+    showMsg('wb-msg','ok','"'+w+'" is correct! +'+pts+' points'+(w.length>5?' — bonus for long word!':'')+'.');
+    playTone(523,.25,.1);
+    var tag=document.createElement('span');tag.className='wbword';tag.textContent=w;$('wbfound').appendChild(tag);
+    logGame('Word Builder',wbPts+' pts, '+wbFound.length+' words');saveBest('words',wbPts);
+    if(wbFound.length>=5){
+      shareData['words']='🔤 Word Builder\n'+wbFound.length+' words, '+wbPts+' points!\n'+wbFound.slice(0,5).join(' · ')+(wbFound.length>5?' +more':'');
+      $('wb-share').classList.add('show');
+    }
+  } else {showMsg('wb-msg','no','"'+w+'" is not in the list — try a different combination!');}
+  wbClear();
+}
+function wbRevealAll(){
+  var list=$('wb-reveal-list');list.innerHTML='';
+  wbSet.words.forEach(function(w){
+    var s=document.createElement('span');s.className='wb-reveal-word';
+    var found=wbFound.indexOf(w.toUpperCase())!==-1;
+    s.classList.add(found?'found-w':'missed-w');s.textContent=w.toUpperCase();list.appendChild(s);
+    list.appendChild(document.createTextNode(' '));
+  });
+  $('wb-reveal').style.display='block';
+}
+initWords();
+
+// ===================== SPELLING BEE =====================
+var BEE_SETS=[
+  {center:'A',outer:['R','E','T','S','L','N'],words:['RENTS','RANT','RENT','LEAN','LANE','LEANS','RANT','EARN','EARNS','STERN','SLANT','LANER','LEARN','ALERT','ALTER','ANTLER','ALTERS','ALERTS','RENTAL','RENTALS','LEARNT','ANTLERS','LANTERN']},
+  {center:'E',outer:['R','S','T','N','D','G'],words:['TREND','TRENDS','RENDS','REND','STERN','DENS','TERNS','TERN','DENTS','DENT','RESTED','NESTED','GENDER','GENDERS','TENDERS','TENDER','STERNER','RENTED','DENTED']},
+  {center:'O',outer:['R','S','T','N','G','L'],words:['LONG','LONGS','LOTS','LOST','SLOT','SNOT','TONS','TONGS','TONG','LORS','SONG','SONGS','GROT','GROTS','LORN','STRONG','STRONGHOLD','GRONO','STORED']},
+  {center:'I',outer:['N','G','H','T','S','L'],words:['LIGHT','LIGHTS','NIGHTS','NIGHT','THING','THINGS','STING','SLING','TINS','LINT','LINTHS','GITHS','SLIGHT','SLIGHTING','LISTING']}
+];
+var beeSet=null,beeCur='',beeFound=[],beePts=0;
+var BEE_POSITIONS=[[70,10],[130,10],[160,70],[130,130],[70,130],[40,70],[100,70]];
+function initBee(){
+  beeSet=BEE_SETS[Math.floor(Math.random()*BEE_SETS.length)];
+  beeCur='';beeFound=[];beePts=0;
+  $('bee-words').textContent='0';$('bee-pts').textContent='0';$('bee-rank').textContent='Beginner';
+  $('bee-word').textContent='';$('bee-found').innerHTML='';
+  hideMsg('bee-msg');
+  var hive=$('hive');hive.innerHTML='';
+  var allLetters=[beeSet.center].concat(beeSet.outer);
+  allLetters.forEach(function(l,i){
+    var pos=BEE_POSITIONS[i];
+    var b=document.createElement('button');b.className='hex-btn '+(i===0?'center-h':'outer-h');
+    b.textContent=l;b.style.left=pos[0]+'px';b.style.top=pos[1]+'px';
+    b.setAttribute('aria-label',(i===0?'Center letter (required): ':'Letter: ')+l);
+    b.dataset.letter=l;
+    b.addEventListener('click',function(){beeAdd(l,this);});
+    hive.appendChild(b);
+  });
+}
+function beeAdd(l){beeCur+=l;$('bee-word').textContent=beeCur;playTone(440,.1,.05);}
+function beeDelete(){if(!beeCur)return;beeCur=beeCur.slice(0,-1);$('bee-word').textContent=beeCur;}
+function beeClear(){beeCur='';$('bee-word').textContent='';}
+function beeSubmit(){
+  var w=beeCur.toUpperCase();
+  if(w.length<3){showMsg('bee-msg','no','Words must be at least 3 letters long.');beeClear();return;}
+  if(w.indexOf(beeSet.center)===-1){showMsg('bee-msg','no','Every word must contain the center letter "'+beeSet.center+'"!');beeClear();return;}
+  if(beeFound.indexOf(w)!==-1){showMsg('bee-msg','no','Already found "'+w+'"!');beeClear();return;}
+  var valid=beeSet.words.map(function(x){return x.toUpperCase();}).indexOf(w)!==-1;
+  if(valid){
+    beeFound.push(w);var pts=w.length<5?1:w.length<7?w.length:w.length*2;beePts+=pts;
+    $('bee-words').textContent=beeFound.length;$('bee-pts').textContent=beePts;
+    var ranks=['Beginner','Good Start!','Moving Up','Getting There','Nice!','Great!','Amazing!','Genius!'];
+    var rankIdx=Math.min(Math.floor(beeFound.length/2),ranks.length-1);
+    $('bee-rank').textContent=ranks[rankIdx];
+    showMsg('bee-msg','ok','"'+w+'" — +'+pts+' points!');playTone(659,.3,.12);
+    var tag=document.createElement('span');tag.className='bee-w';tag.textContent=w;$('bee-found').appendChild(tag);
+    saveBest('bee',beePts);logGame('Spelling Bee',beePts+' pts');
+  } else {showMsg('bee-msg','no','"'+w+'" is not in the word list — try another!');}
+  beeClear();
+}
+initBee();
+
+// ===================== WORD SEARCH =====================
+var WS_WORDSETS=[
+  ['SPRING','BLOOM','GARDEN','RAIN','SUN','BIRD','LEAF'],
+  ['WINTER','SNOW','FROST','COLD','ICE','WIND','CLOUD'],
+  ['SUMMER','BEACH','SWIM','HEAT','SAND','WAVE','FISH'],
+  ['AUTUMN','APPLE','MAPLE','BROWN','GOLD','MIST','WOOD']
+];
+var wsFoundWords=[],wsPlaced=[],wsGridData=[],wsSize=9,wsFirst=null,wsAllCells=[];
+function initWS(){
+  wsFoundWords=[];wsFirst=null;hideMsg('ws-msg');
+  var wl=WS_WORDSETS[Math.floor(Math.random()*WS_WORDSETS.length)];
+  var res=buildWS(wl,wsSize);wsGridData=res.grid;wsPlaced=res.placed;
+  $('ws-found').textContent='0';$('ws-total').textContent=wsPlaced.length;
+  renderWSWordList();renderWSGrid();
+}
+function buildWS(words,n){
+  var grid=[];for(var r=0;r<n;r++){grid.push([]);for(var c=0;c<n;c++)grid[r].push('');}
+  var placed=[];
+  words.forEach(function(word){
+    var dirs=[[0,1],[1,0]];
+    for(var att=0;att<300;att++){
+      var d=dirs[Math.floor(Math.random()*2)];var r=Math.floor(Math.random()*n);var c=Math.floor(Math.random()*n);var fits=true;
+      for(var i=0;i<word.length;i++){var nr=r+d[0]*i;var nc=c+d[1]*i;if(nr<0||nr>=n||nc<0||nc>=n||(grid[nr][nc]!==''&&grid[nr][nc]!==word[i])){fits=false;break;}}
+      if(fits){for(var i=0;i<word.length;i++)grid[r+d[0]*i][c+d[1]*i]=word[i];placed.push({word:word,r:r,c:c,dr:d[0],dc:d[1]});break;}
+    }
+  });
+  var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(grid[r][c]==='')grid[r][c]=alpha[Math.floor(Math.random()*26)];
+  return{grid:grid,placed:placed};
+}
+function renderWSWordList(){
+  var cont=$('wswordlist');cont.innerHTML='';
+  wsPlaced.forEach(function(w){var s=document.createElement('span');s.className='wsword';s.textContent=w.word;s.id='wswrd-'+w.word;s.setAttribute('role','listitem');cont.appendChild(s);});
+}
+function renderWSGrid(){
+  var g=$('wsgrid');g.innerHTML='';g.style.gridTemplateColumns='repeat('+wsSize+',38px)';g.style.gridTemplateRows='repeat('+wsSize+',38px)';wsAllCells=[];
+  for(var r=0;r<wsSize;r++){
+    for(var c=0;c<wsSize;c++){
+      var cell=document.createElement('div');cell.className='wscell';cell.textContent=wsGridData[r][c];cell.dataset.r=r;cell.dataset.c=c;cell.setAttribute('role','gridcell');cell.tabIndex=0;
+      cell.addEventListener('click',function(){wsClick(this);});
+      cell.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')wsClick(this);});
+      g.appendChild(cell);wsAllCells.push(cell);
+    }
+  }
+}
+function wsClick(el){
+  if(el.classList.contains('found'))return;
+  if(!wsFirst){wsFirst=el;el.classList.add('sel');showMsg('ws-msg','ok','First letter selected! Now click the last letter of the word.');return;}
+  var r1=+wsFirst.dataset.r,c1=+wsFirst.dataset.c,r2=+el.dataset.r,c2=+el.dataset.c;
+  wsFirst.classList.remove('sel');wsFirst=null;
+  var matched=null;
+  wsPlaced.forEach(function(w){
+    if(wsFoundWords.indexOf(w.word)!==-1)return;
+    var er=w.r+w.dr*(w.word.length-1),ec=w.c+w.dc*(w.word.length-1);
+    if((r1===w.r&&c1===w.c&&r2===er&&c2===ec)||(r2===w.r&&c2===w.c&&r1===er&&c1===ec))matched=w;
+  });
+  if(matched){
+    wsFoundWords.push(matched.word);
+    for(var i=0;i<matched.word.length;i++){var tr=matched.r+matched.dr*i,tc=matched.c+matched.dc*i;wsAllCells[tr*wsSize+tc].classList.add('found');}
+    var wEl=$('wswrd-'+matched.word);if(wEl)wEl.classList.add('found');
+    $('ws-found').textContent=wsFoundWords.length;playTone(440,.2,.08);
+    if(wsFoundWords.length===wsPlaced.length){showMsg('ws-msg','ok','You found all the words! Amazing work!');playTone(784,.5,.15);logGame('Word Search',wsFoundWords.length+' words found');saveBest('wordsearch',wsFoundWords.length);}
+    else showMsg('ws-msg','ok','Found "'+matched.word+'"! Keep going!');
+  } else showMsg('ws-msg','no','That is not a match. Click the FIRST letter of a word, then the LAST letter.');
+}
+initWS();
+
+// ===================== PATTERN MEMORY =====================
+var pmSeq=[],pmPlayer=[],pmLevel=1,pmBest=0,pmCanClick=false,pmCells=[];
+function initPattern(){
+  var g=$('pmgrid');g.innerHTML='';pmCells=[];
+  for(var i=0;i<9;i++){
+    var c=document.createElement('button');c.className='pmcell';c.dataset.i=i;c.setAttribute('aria-label','Square '+(i+1));c.tabIndex=0;
+    c.addEventListener('click',function(){pmPress(+this.dataset.i,this);});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')pmPress(+this.dataset.i,this);});
+    g.appendChild(c);pmCells.push(c);
+  }
+}
+function pmStart(){
+  if(pmSeq.length===0){pmLevel=1;pmSeq=[];$('pm-level').textContent=1;}
+  pmPlayer=[];pmSeq.push(Math.floor(Math.random()*9));
+  $('pmphase').textContent='Watch carefully...';$('pm-level').textContent=pmLevel;pmCanClick=false;hideMsg('pm-msg');
+  var i=0;
+  var litMs=easyModeOn?900:580, gapMs=easyModeOn?500:320, startMs=easyModeOn?700:500;
+  function next(){
+    if(i>=pmSeq.length){pmCanClick=true;$('pmphase').textContent='Your turn! Repeat the pattern.';return;}
+    var ci=pmSeq[i];pmCells[ci].classList.add('lit');
+    setTimeout(function(){pmCells[ci].classList.remove('lit');i++;setTimeout(next,gapMs);},litMs);
+  }
+  setTimeout(next,startMs);
+}
+function pmPress(idx,el){
+  if(!pmCanClick)return;
+  el.classList.add('pressed');setTimeout(function(){el.classList.remove('pressed');},240);playTone(440,.15,.08);
+  pmPlayer.push(idx);var pos=pmPlayer.length-1;
+  if(pmPlayer[pos]!==pmSeq[pos]){
+    pmCanClick=false;
+    el.classList.add('wflash');setTimeout(function(){el.classList.remove('wflash');},400);
+    var reached=pmLevel;
+    if(reached>pmBest){pmBest=reached;$('pm-best').textContent=pmBest;saveBest('pattern',pmBest);}
+    showMsg('pm-msg','no','Wrong square! You reached level '+reached+'. Press Start to try again!');
+    $('pmphase').textContent='Game over — press Start to play again!';pmSeq=[];pmLevel=1;$('pm-level').textContent=1;
+    logGame('Pattern Memory','Level '+reached);
+    return;
+  }
+  if(pmPlayer.length===pmSeq.length){
+    pmCanClick=false;pmCells.forEach(function(c){c.classList.add('cflash');});
+    setTimeout(function(){pmCells.forEach(function(c){c.classList.remove('cflash');});pmLevel++;$('pm-level').textContent=pmLevel;showMsg('pm-msg','ok','Well done! Level '+pmLevel+' — press Start for the next round!');$('pmphase').textContent='Correct! Press Start for the next round.';},400);
+  }
+}
+initPattern();
+
+// ===================== CROSSWORD =====================
+var CW_THEMES=[
+  {
+    name:'Seasons & Nature',
+    layout:[['S','U','M','M','E','R','.'],['U','.','.','.','.','A','.'],['N','.','.','.','.','I','.'],['S','N','O','W','.','N','.'],['.','.','.','.','.','.','.'],['.','L','E','A','F','.','.'],['.','.','.','.','.','.','.']],
+    nums:{'0-0':'1','0-5':'2','3-0':'3','5-1':'4'},
+    across:[{n:'1',c:'Warm season after spring (6)'},{n:'3',c:'Frozen water that falls from clouds (4)'},{n:'4',c:'Green plant part that falls in autumn (4)'}],
+    down:[{n:'1',c:'Bright star in our solar system (3)'},{n:'2',c:'Water drops that fall from clouds (4)'}]
+  },
+  {
+    name:'Food & Cooking',
+    layout:[['B','A','K','E','.','.','.'],['U','.','.','G','.','.','.'],['N','.','.','G','.','.','.'],['F','R','U','I','T','.','.'],['.','.','.','.','.','.','.'],['.','S','A','L','T','.','.'],['.','.','.','.','.','.','.']],
+    nums:{'0-0':'1','0-3':'2','3-0':'3','5-1':'4'},
+    across:[{n:'1',c:'Cook in an oven (4)'},{n:'3',c:'Apple, orange, banana are all this (5)'},{n:'4',c:'Common seasoning (4)'}],
+    down:[{n:'1',c:'Soft bread roll (3)'},{n:'2',c:'Laid by a hen, used in baking (3)'}]
+  },
+  {
+    name:'Travel & Places',
+    layout:[['P','L','A','N','E','.','.'],['I','.','.','.','.','.','.'],['T','.','.','.','.','.','.'],['H','O','T','E','L','.','.'],['.','.','.','.','.','.','.'],['.','R','O','A','D','.','.'],['.','.','.','.','.','.','.']],
+    nums:{'0-0':'1','3-0':'2','5-1':'3'},
+    across:[{n:'1',c:'Flies through the air with passengers (5)'},{n:'2',c:'Place to stay the night when travelling (5)'},{n:'3',c:'Drive along this to get there (4)'}],
+    down:[{n:'1',c:'Stop for racing cars to refuel (3)'}]
+  },
+  {
+    name:'Holidays & Celebrations',
+    layout:[['C','A','K','E','.','.','.'],['.','.','.','.','.','.','.'],['.','.','.','.','.','.','.'],['G','I','F','T','.','.','.'],['.','.','.','.','.','.','.'],['.','S','T','A','R','.','.'],['.','.','.','.','.','.','.']],
+    nums:{'0-0':'1','3-0':'2','5-1':'3'},
+    across:[{n:'1',c:'Birthday treat with candles (4)'},{n:'2',c:'A present wrapped in paper (4)'},{n:'3',c:'Decorative shape on a tree (4)'}],
+    down:[]
+  }
+];var cwThemeIdx=0;
+function loadCWTheme(idx,el){
+  cwThemeIdx=idx;
+  document.querySelectorAll('.cwthmbtn').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on');
+  initCW();
+}
+function initCW(){
+  var t=CW_THEMES[cwThemeIdx];
+  $('cw-theme-label').textContent=t.name+' theme';
+  var g=$('cwgrid');g.innerHTML='';
+  g.style.gridTemplateColumns='repeat(7,40px)';
+  g.style.gridTemplateRows='repeat(7,40px)';
+  for(var r=0;r<7;r++){
+    for(var c=0;c<7;c++){
+      var cell=document.createElement('div');cell.className='cwc';
+      if(t.layout[r][c]==='.'){cell.classList.add('black');cell.setAttribute('aria-hidden','true');}
+      else{
+        var inp=document.createElement('input');inp.maxLength=1;inp.dataset.r=r;inp.dataset.c=c;inp.dataset.ans=t.layout[r][c];
+        inp.setAttribute('aria-label','Row '+(r+1)+' col '+(c+1));
+        inp.addEventListener('input',function(){this.value=this.value.toUpperCase().slice(-1);this.classList.remove('ok','bad');});
+        inp.addEventListener('keydown',function(e){
+          var nr=+this.dataset.r,nc=+this.dataset.c;
+          var m={ArrowRight:[nr,nc+1],ArrowLeft:[nr,nc-1],ArrowDown:[nr+1,nc],ArrowUp:[nr-1,nc]};
+          if(m[e.key]){var n=document.querySelector('input[data-r="'+m[e.key][0]+'"][data-c="'+m[e.key][1]+'"]');if(n){e.preventDefault();n.focus();}}
+        });
+        cell.appendChild(inp);
+        var k=r+'-'+c;if(t.nums[k]){var num=document.createElement('span');num.className='cwnum';num.textContent=t.nums[k];num.setAttribute('aria-hidden','true');cell.appendChild(num);}
+      }
+      g.appendChild(cell);
+    }
+  }
+  var clues=$('cw-clues');clues.innerHTML='';
+  var ac=document.createElement('div');ac.className='cgrp';ac.innerHTML='<h3>Across</h3>';
+  t.across.forEach(function(cl){var d=document.createElement('div');d.className='ci';d.innerHTML='<span>'+cl.n+'.</span> '+cl.c;ac.appendChild(d);});
+  clues.appendChild(ac);
+  if(t.down.length){
+    var dn=document.createElement('div');dn.className='cgrp';dn.innerHTML='<h3>Down</h3>';
+    t.down.forEach(function(cl){var d=document.createElement('div');d.className='ci';d.innerHTML='<span>'+cl.n+'.</span> '+cl.c;dn.appendChild(d);});
+    clues.appendChild(dn);
+  }
+}
+function clearCW(){document.querySelectorAll('.cwc input').forEach(function(i){i.value='';i.classList.remove('ok','bad');});hideMsg('cw-msg');}
+function checkCW(){
+  var ok=0,tot=0;
+  document.querySelectorAll('.cwc input').forEach(function(inp){
+    if(!inp.value)return;tot++;
+    if(inp.value.toUpperCase()===inp.dataset.ans){inp.classList.add('ok');inp.classList.remove('bad');ok++;}
+    else{inp.classList.add('bad');inp.classList.remove('ok');}
+  });
+  if(tot===0){showMsg('cw-msg','no','Click a white square and type a letter to begin!');return;}
+  if(ok===tot){showMsg('cw-msg','ok','All filled letters are correct! Keep going!');logGame('Crossword',ok+' correct');}
+  else showMsg('cw-msg','no',ok+' correct, '+(tot-ok)+' to fix. Wrong letters shown in red.');
+}
+initCW();
+
+// ===================== PRINT MODAL =====================
+function openPrintModal(){
+  var content=$('print-content');content.innerHTML='';
+  var today=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  var h=document.createElement('p');h.style.cssText='font-size:.9rem;color:var(--ink3);margin-bottom:1rem;';h.textContent='Date: '+today;content.appendChild(h);
+  var games=Object.keys(sessionLog);
+  if(games.length===0){
+    var p=document.createElement('p');p.textContent='No games played yet in this session.';p.style.color='var(--ink3)';content.appendChild(p);
+  } else {
+    games.forEach(function(g){
+      var row=document.createElement('div');row.className='print-row';
+      row.innerHTML='<span>'+g+'</span><span style="font-weight:600">'+sessionLog[g].detail+'</span>';
+      content.appendChild(row);
+    });
+    var total=document.createElement('div');total.className='print-row';total.style.cssText='font-weight:700;margin-top:.5rem;';
+    total.innerHTML='<span>Games played today</span><span>'+games.length+'</span>';content.appendChild(total);
+  }
+  $('print-modal').classList.add('open');
+}
+function closePrintModal(){$('print-modal').classList.remove('open');}
+$('print-modal').addEventListener('click',function(e){if(e.target===this)closePrintModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePrintModal();});
+
+// ===================== DAILY GAME OF THE DAY =====================
+var DAILY_GAMES=[
+  {id:'trivia',    icon:'💡', en:'Trivia',        es:'Trivia',          den:'Test your knowledge with fresh questions!', des:'¡Pon a prueba tus conocimientos!'},
+  {id:'memory',    icon:'🃏', en:'Memory Match',  es:'Memoria',         den:'Flip cards and find all the pairs.',        des:'Voltea tarjetas y encuentra los pares.'},
+  {id:'sudoku',    icon:'🔢', en:'Sudoku',         es:'Sudoku',          den:'Fill in the grid with logic.',             des:'Completa la cuadrícula con lógica.'},
+  {id:'wordsearch',icon:'🔍', en:'Word Search',   es:'Sopa de Letras',  den:'Find all the hidden words in the grid.',   des:'Encuentra las palabras escondidas.'},
+  {id:'math',      icon:'🧮', en:'Math Puzzles',  es:'Matemáticas',     den:'Quick calculations to sharpen your mind.', des:'Cálculos rápidos para agudizar la mente.'},
+  {id:'words',     icon:'🔤', en:'Word Builder',  es:'Constructor',     den:'Build as many words as you can!',           des:'¡Construye el mayor número de palabras!'},
+  {id:'bee',       icon:'🐝', en:'Spelling Bee',  es:'La Abeja',        den:'Make words from the honeycomb.',           des:'Forma palabras con el panal.'},
+  {id:'crossword', icon:'📝', en:'Crossword',     es:'Crucigrama',      den:'Solve the clues to complete the grid.',    des:'Resuelve las pistas para completar la cuadrícula.'},
+  {id:'pattern',   icon:'🟡', en:'Pattern Memory',es:'Memoria de Patrón',den:'Watch and repeat the pattern.',          des:'Observa y repite el patrón.'}
+];
+function initDailyGame(){
+  var seed=dailySeed();
+  var idx=Math.abs(seed)%DAILY_GAMES.length;
+  var g=DAILY_GAMES[idx];
+  var d=new Date();
+  var dayNames={
+    en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+    fr:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],
+    de:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+    zh:['周日','周一','周二','周三','周四','周五','周六'],
+    ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+    pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],
+    ru:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+    ja:['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'],
+    hi:['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार']
+  };
+  var lang=curLang||'en';
+  var days=dayNames[lang]||dayNames.en;
+  var todayWord=T.today[lang]||T.today.en;
+  var todaysGameWord=T.todaysGame[lang]||T.todaysGame.en;
+  var gameName=T.gameNames[g.id]?T.gameNames[g.id][lang]||T.gameNames[g.id].en:g.en;
+  var gameDesc=T.gameDescs[g.id]?T.gameDescs[g.id][lang]||T.gameDescs[g.id].en:g.den;
+  $('daily-date-label').textContent=todayWord+' · '+days[d.getDay()];
+  $('daily-game-title').textContent=g.icon+' '+todaysGameWord+': '+gameName;
+  $('daily-game-desc').textContent=gameDesc;
+  $('daily-play-btn').dataset.gameId=g.id;
+  var playNowText=T.playNow[lang]||T.playNow.en;
+  $('daily-play-btn').textContent=playNowText;
+}
+function playDailyGame(){
+  var gid=$('daily-play-btn').dataset.gameId||'trivia';
+  var gnbEl=document.getElementById('gnb-'+gid);
+  if(gnbEl){showGame(gid,gnbEl);}
+  if(gid==='trivia')loadDailyTrivia();
+  if(gid==='words')initWords(true);
+}
+
+// ===================== LANGUAGE SYSTEM — 10 LANGUAGES =====================
+var LANGS={
+  en:{name:'English',      flag:'🇺🇸', dir:'ltr'},
+  es:{name:'Español',      flag:'🇪🇸', dir:'ltr'},
+  fr:{name:'Français',     flag:'🇫🇷', dir:'ltr'},
+  de:{name:'Deutsch',      flag:'🇩🇪', dir:'ltr'},
+  zh:{name:'中文',          flag:'🇨🇳', dir:'ltr'},
+  ar:{name:'العربية',      flag:'🇸🇦', dir:'rtl'},
+  pt:{name:'Português',    flag:'🇧🇷', dir:'ltr'},
+  ru:{name:'Русский',      flag:'🇷🇺', dir:'ltr'},
+  ja:{name:'日本語',        flag:'🇯🇵', dir:'ltr'},
+  hi:{name:'हिन्दी',       flag:'🇮🇳', dir:'ltr'}
+};
+
+var T={
+  // site title area
+  siteTagline:{
+    en:'Nine free activities to keep your mind sharp. No sign-up, no cost, play anytime on any device.',
+    es:'Nueve actividades gratuitas para mantener la mente activa. Sin registro ni costo.',
+    fr:'Neuf activités gratuites pour garder l\'esprit alerte. Sans inscription ni frais.',
+    de:'Neun kostenlose Aktivitäten für einen aktiven Geist. Keine Anmeldung erforderlich.',
+    zh:'九项免费活动，保持思维敏锐。无需注册，随时随地畅玩。',
+    ar:'تسع أنشطة مجانية للحفاظ على نشاط عقلك. بدون تسجيل أو تكلفة.',
+    pt:'Nove atividades gratuitas para manter a mente ativa. Sem cadastro, sem custo.',
+    ru:'Девять бесплатных занятий для поддержания остроты ума. Без регистрации.',
+    ja:'頭を鍛える無料の9つのゲーム。登録不要、いつでもどこでも。',
+    hi:'मन को तेज रखने के लिए नौ मुफ्त गतिविधियाँ। कोई साइन-अप नहीं।'
+  },
+  dailyChallenge:{
+    en:'⭐ Daily Challenge — same puzzle for everyone today!',
+    es:'⭐ Desafío del Día — ¡el mismo juego para todos hoy!',
+    fr:'⭐ Défi du Jour — même puzzle pour tout le monde!',
+    de:'⭐ Tagesherausforderung — heute das gleiche Rätsel für alle!',
+    zh:'⭐ 每日挑战 — 今天大家做同一道题！',
+    ar:'⭐ تحدي اليوم — نفس اللغز للجميع اليوم!',
+    pt:'⭐ Desafio do Dia — o mesmo jogo para todos hoje!',
+    ru:'⭐ Ежедневный вызов — одна головоломка для всех!',
+    ja:'⭐ デイリーチャレンジ — 今日みんな同じパズル！',
+    hi:'⭐ दैनिक चुनौती — आज सभी के लिए एक ही पहेली!'
+  },
+  playNow:{
+    en:'Play Now →',es:'Jugar Ahora →',fr:'Jouer →',de:'Jetzt spielen →',
+    zh:'立即游戏 →',ar:'العب الآن →',pt:'Jogar Agora →',ru:'Играть →',ja:'今すぐ遊ぶ →',hi:'अभी खेलें →'
+  },
+  today:{
+    en:'Today',es:'Hoy',fr:"Aujourd'hui",de:'Heute',zh:'今天',ar:'اليوم',pt:'Hoje',ru:'Сегодня',ja:'今日',hi:'आज'
+  },
+  todaysGame:{
+    en:"Today's Game",es:'Juego de Hoy',fr:"Jeu d'Aujourd'hui",de:'Spiel des Tages',
+    zh:'今日游戏',ar:'لعبة اليوم',pt:'Jogo de Hoje',ru:'Игра дня',ja:'今日のゲーム',hi:'आज का खेल'
+  },
+  textSize:{
+    en:'Text size',es:'Tamaño',fr:'Taille',de:'Schriftgröße',zh:'字体大小',ar:'حجم الخط',pt:'Tamanho',ru:'Размер',ja:'文字サイズ',hi:'अक्षर आकार'
+  },
+  highContrast:{
+    en:'High contrast',es:'Alto contraste',fr:'Contraste élevé',de:'Hoher Kontrast',
+    zh:'高对比度',ar:'تباين عالٍ',pt:'Alto contraste',ru:'Высокий контраст',ja:'ハイコントラスト',hi:'उच्च कंट्रास्ट'
+  },
+  sound:{
+    en:'Sound',es:'Sonido',fr:'Son',de:'Ton',zh:'声音',ar:'الصوت',pt:'Som',ru:'Звук',ja:'音',hi:'ध्वनि'
+  },
+  readAloud:{
+    en:'🔊 Read instructions aloud',es:'🔊 Leer en voz alta',fr:'🔊 Lire à voix haute',
+    de:'🔊 Vorlesen',zh:'🔊 朗读说明',ar:'🔊 قراءة التعليمات بصوت عالٍ',
+    pt:'🔊 Ler em voz alta',ru:'🔊 Читать вслух',ja:'🔊 説明を読み上げる',hi:'🔊 निर्देश ज़ोर से पढ़ें'
+  },
+  dayStreak:{
+    en:'day streak',es:'días seguidos',fr:'jours consécutifs',de:'Tage in Folge',
+    zh:'天连续',ar:'أيام متتالية',pt:'dias seguidos',ru:'дней подряд',ja:'日連続',hi:'दिन की लकीर'
+  },
+  // game nav labels
+  gameNames:{
+    sudoku:     {en:'Sudoku',       es:'Sudoku',        fr:'Sudoku',       de:'Sudoku',       zh:'数独',      ar:'سودوكو',    pt:'Sudoku',       ru:'Судоку',     ja:'数独',       hi:'सुडोकू'},
+    memory:     {en:'Memory Match', es:'Memoria',       fr:'Mémoire',      de:'Gedächtnis',   zh:'记忆配对',  ar:'لعبة الذاكرة',pt:'Memória',     ru:'Память',     ja:'神経衰弱',   hi:'मेमोरी'},
+    trivia:     {en:'Trivia',       es:'Trivia',        fr:'Quiz',         de:'Quiz',         zh:'知识问答',  ar:'معلومات',   pt:'Curiosidades', ru:'Викторина',  ja:'クイズ',     hi:'ट्रिविया'},
+    math:       {en:'Math',         es:'Matemáticas',   fr:'Mathématiques',de:'Mathematik',   zh:'数学',      ar:'الرياضيات', pt:'Matemática',   ru:'Математика', ja:'算数',       hi:'गणित'},
+    words:      {en:'Word Builder', es:'Constructor',   fr:'Mots',         de:'Wörter',       zh:'造词',      ar:'بناء الكلمات',pt:'Palavras',    ru:'Слова',      ja:'単語作り',   hi:'शब्द बनाएं'},
+    bee:        {en:'Spelling Bee', es:'La Abeja',      fr:'Orthographe',  de:'Buchstaben',   zh:'拼写蜜蜂',  ar:'النحلة',    pt:'Soletração',   ru:'Пчела',      ja:'スペリング',  hi:'स्पेलिंग बी'},
+    wordsearch: {en:'Word Search',  es:'Sopa de Letras',fr:'Mots Cachés',  de:'Wortsuche',    zh:'找词',      ar:'كلمة مخفية',pt:'Caça Palavras', ru:'Поиск слов', ja:'ワード探し', hi:'शब्द खोज'},
+    pattern:    {en:'Pattern',      es:'Patrón',        fr:'Séquence',     de:'Muster',       zh:'图案记忆',  ar:'النمط',     pt:'Padrão',       ru:'Паттерн',    ja:'パターン',   hi:'पैटर्न'},
+    crossword:  {en:'Crossword',    es:'Crucigrama',    fr:'Mots Croisés', de:'Kreuzworträtsel',zh:'填字游戏', ar:'كلمات متقاطعة',pt:'Palavras Cruzadas',ru:'Кроссворд',ja:'クロスワード',hi:'वर्ग पहेली'}
+  },
+  gameDescs:{
+    sudoku:     {en:'Fill the grid',     es:'Llena la cuadrícula', fr:'Remplir la grille',  de:'Gitter füllen',    zh:'填写网格',      ar:'أكمل الشبكة',    pt:'Preencher grade',  ru:'Заполни сетку',  ja:'グリッドを埋める',hi:'ग्रिड भरें'},
+    memory:     {en:'Find the pairs',    es:'Encuentra los pares', fr:'Trouver les paires', de:'Paare finden',     zh:'找出配对',      ar:'ابحث عن الأزواج',pt:'Encontre pares',   ru:'Найди пары',     ja:'ペアを探す',      hi:'जोड़े खोजें'},
+    trivia:     {en:'Test knowledge',    es:'Pon a prueba',        fr:'Testez vos savoirs', de:'Wissen testen',    zh:'测试知识',      ar:'اختبر معلوماتك',  pt:'Testar conhecimento',ru:'Проверь знания',ja:'知識を試す',      hi:'ज्ञान परखें'},
+    math:       {en:'Quick sums',        es:'Cálculos rápidos',    fr:'Calculs rapides',    de:'Schnell rechnen',  zh:'快速运算',      ar:'حسابات سريعة',   pt:'Cálculos rápidos', ru:'Быстрый счёт',   ja:'計算練習',        hi:'त्वरित गणना'},
+    words:      {en:'Make words',        es:'Forma palabras',      fr:'Faire des mots',     de:'Wörter bilden',    zh:'组词',          ar:'بناء الكلمات',   pt:'Formar palavras',  ru:'Составь слова',  ja:'単語を作る',      hi:'शब्द बनाएं'},
+    bee:        {en:'Honeycomb words',   es:'Palabras en panal',   fr:'Mots du rayon',      de:'Waben-Wörter',     zh:'蜂窝词',        ar:'كلمات الخلية',   pt:'Palavras do favo', ru:'Соты слова',     ja:'ハニカム語',      hi:'मधुमक्खी शब्द'},
+    wordsearch: {en:'Find hidden words', es:'Encuentra palabras',  fr:'Trouver les mots',   de:'Wörter suchen',    zh:'寻找隐藏词',    ar:'ابحث عن الكلمات',pt:'Encontre palavras', ru:'Найди слова',    ja:'隠し語を探す',    hi:'छुपे शब्द खोजें'},
+    pattern:    {en:'Repeat sequence',   es:'Repite la secuencia', fr:'Répéter séquence',   de:'Muster wiederholen',zh:'重复序列',     ar:'كرر النمط',      pt:'Repetir sequência',ru:'Повтори паттерн', ja:'パターンを繰り返す',hi:'अनुक्रम दोहराएं'},
+    crossword:  {en:'Solve the clues',   es:'Resuelve las pistas', fr:'Résoudre les indices',de:'Hinweise lösen',  zh:'解开线索',      ar:'حل التلميحات',   pt:'Resolver pistas',  ru:'Реши подсказки', ja:'ヒントを解く',    hi:'सुराग सुलझाएं'}
+  },
+  panelSubs:{
+    sudoku:     {en:'A classic logic puzzle — great for warming up your brain',
+                 es:'Un clásico de lógica — perfecto para el cerebro',
+                 fr:'Un classique logique — parfait pour le cerveau',
+                 de:'Ein Logik-Klassiker — ideal fürs Gehirn',
+                 zh:'经典逻辑游戏 — 很适合热身大脑',
+                 ar:'لغز منطقي كلاسيكي — رائع لتنشيط العقل',
+                 pt:'Um clássico lógico — ótimo para o cérebro',
+                 ru:'Классическая логика — отлично для ума',
+                 ja:'論理パズルの定番 — 脳の準備運動に最適',
+                 hi:'क्लासिक लॉजिक पज़ल — दिमाग को गर्म करने के लिए'},
+    memory:     {en:'Flip cards and find all matching pairs',
+                 es:'Voltea tarjetas y encuentra todos los pares',
+                 fr:'Retournez les cartes et trouvez les paires',
+                 de:'Karten umdrehen und Paare finden',
+                 zh:'翻牌并找到所有配对',
+                 ar:'اقلب البطاقات وابحث عن الأزواج المتطابقة',
+                 pt:'Vire as cartas e encontre todos os pares',
+                 ru:'Переворачивай карточки и ищи пары',
+                 ja:'カードをめくってすべてのペアを見つけよう',
+                 hi:'कार्ड पलटें और सभी जोड़े खोजें'},
+    trivia:     {en:'History, science, nature, music and more',
+                 es:'Historia, ciencia, naturaleza, música y más',
+                 fr:'Histoire, science, nature, musique et plus',
+                 de:'Geschichte, Wissenschaft, Natur, Musik und mehr',
+                 zh:'历史、科学、自然、音乐等',
+                 ar:'التاريخ والعلوم والطبيعة والموسيقى وأكثر',
+                 pt:'História, ciência, natureza, música e mais',
+                 ru:'История, наука, природа, музыка и многое другое',
+                 ja:'歴史・科学・自然・音楽など',
+                 hi:'इतिहास, विज्ञान, प्रकृति, संगीत और बहुत कुछ'},
+    math:       {en:'Quick calculations to keep your mind sharp',
+                 es:'Cálculos rápidos para mantener la mente activa',
+                 fr:'Calculs rapides pour garder l\'esprit vif',
+                 de:'Schnelle Rechnungen für einen wachen Geist',
+                 zh:'快速计算，保持思维敏锐',
+                 ar:'حسابات سريعة للحفاظ على حدة الذهن',
+                 pt:'Cálculos rápidos para manter a mente afiada',
+                 ru:'Быстрые вычисления для острого ума',
+                 ja:'素早い計算で頭を鍛えよう',
+                 hi:'दिमाग तेज रखने के लिए त्वरित गणना'},
+    words:      {en:'Make as many words as you can from the letters',
+                 es:'Forma el mayor número de palabras con las letras',
+                 fr:'Faites le plus de mots possible avec les lettres',
+                 de:'Bilde so viele Wörter wie möglich aus den Buchstaben',
+                 zh:'用这些字母组成尽可能多的单词',
+                 ar:'اصنع أكبر عدد من الكلمات من الحروف',
+                 pt:'Forme o máximo de palavras com as letras',
+                 ru:'Составь как можно больше слов из букв',
+                 ja:'文字からできるだけ多くの単語を作ろう',
+                 hi:'अक्षरों से अधिक से अधिक शब्द बनाएं'},
+    bee:        {en:'Make words using the honeycomb — yellow letter required!',
+                 es:'Forma palabras con el panal — ¡letra amarilla obligatoria!',
+                 fr:'Faites des mots avec le rayon — lettre jaune obligatoire!',
+                 de:'Bilde Wörter mit den Waben — gelber Buchstabe Pflicht!',
+                 zh:'用蜂巢字母组词 — 黄色字母必须包含！',
+                 ar:'اصنع كلمات من خلية النحل — الحرف الأصفر إلزامي!',
+                 pt:'Forme palavras com o favo — letra amarela obrigatória!',
+                 ru:'Составь слова из сот — жёлтая буква обязательна!',
+                 ja:'ハニカムで単語を作ろう — 黄色の文字は必須！',
+                 hi:'हनीकॉम से शब्द बनाएं — पीला अक्षर जरूरी!'},
+    wordsearch: {en:'Find all the hidden words in the grid',
+                 es:'Encuentra todas las palabras escondidas',
+                 fr:'Trouvez tous les mots cachés dans la grille',
+                 de:'Finde alle versteckten Wörter im Gitter',
+                 zh:'在网格中找到所有隐藏的单词',
+                 ar:'ابحث عن جميع الكلمات المخفية في الشبكة',
+                 pt:'Encontre todas as palavras escondidas na grade',
+                 ru:'Найди все спрятанные слова в сетке',
+                 ja:'グリッドの中の隠れた言葉をすべて見つけよう',
+                 hi:'ग्रिड में छुपे सभी शब्द खोजें'},
+    pattern:    {en:'Watch the pattern, then repeat it back',
+                 es:'Observa el patrón y repítelo',
+                 fr:'Regardez le motif puis répétez-le',
+                 de:'Muster beobachten und wiederholen',
+                 zh:'观察规律，然后重复',
+                 ar:'شاهد النمط ثم كرره',
+                 pt:'Observe o padrão e repita',
+                 ru:'Смотри на паттерн и повтори',
+                 ja:'パターンを見て繰り返そう',
+                 hi:'पैटर्न देखें और दोहराएं'},
+    crossword:  {en:'Solve the clues to complete the grid',
+                 es:'Resuelve las pistas para completar el crucigrama',
+                 fr:'Résolvez les indices pour compléter la grille',
+                 de:'Löse die Hinweise, um das Gitter zu füllen',
+                 zh:'根据线索完成填字',
+                 ar:'حل التلميحات لإكمال الشبكة',
+                 pt:'Resolva as pistas para completar o diagrama',
+                 ru:'Реши подсказки, чтобы заполнить кроссворд',
+                 ja:'ヒントを解いてグリッドを完成させよう',
+                 hi:'ग्रिड पूरा करने के लिए सुराग सुलझाएं'}
+  },
+  panelTitles:{
+    sudoku:     {en:'Sudoku',         es:'Sudoku',              fr:'Sudoku',           de:'Sudoku',           zh:'数独',          ar:'سودوكو',          pt:'Sudoku',             ru:'Судоку',         ja:'数独',           hi:'सुडोकू'},
+    memory:     {en:'Memory Match',   es:'Memoria',             fr:'Jeu de Mémoire',   de:'Gedächtnis',       zh:'记忆配对',      ar:'لعبة الذاكرة',    pt:'Jogo da Memória',    ru:'Мемо',           ja:'神経衰弱',       hi:'मेमोरी मैच'},
+    trivia:     {en:'Trivia Challenge',es:'Desafío Trivia',     fr:'Quiz',             de:'Quiz',             zh:'知识挑战',      ar:'تحدي المعلومات',  pt:'Desafio de Curiosidades',ru:'Викторина',   ja:'クイズ',         hi:'ट्रिविया चुनौती'},
+    math:       {en:'Math Puzzles',   es:'Matemáticas',         fr:'Calcul Mental',    de:'Mathe-Rätsel',     zh:'数学题',        ar:'الألغاز الرياضية',pt:'Matemática',         ru:'Математика',     ja:'算数パズル',     hi:'गणित पहेली'},
+    words:      {en:'Word Builder',   es:'Constructor de Palabras',fr:'Constructeur',  de:'Wortbauer',        zh:'造词游戏',      ar:'بناء الكلمات',    pt:'Construtor de Palavras',ru:'Составитель',  ja:'単語ビルダー',   hi:'शब्द निर्माता'},
+    bee:        {en:'Spelling Bee 🐝',es:'La Abeja 🐝',          fr:'Orthographe 🐝',  de:'Buchstaben-Biene 🐝',zh:'拼写蜜蜂 🐝',  ar:'النحلة 🐝',       pt:'Soletração 🐝',      ru:'Пчела 🐝',       ja:'スペリングビー 🐝',hi:'स्पेलिंग बी 🐝'},
+    wordsearch: {en:'Word Search',    es:'Sopa de Letras',      fr:'Mots Cachés',      de:'Wortsuche',        zh:'找词游戏',      ar:'كلمة مخفية',      pt:'Caça-Palavras',      ru:'Поиск слов',     ja:'ワードサーチ',   hi:'शब्द खोज'},
+    pattern:    {en:'Pattern Memory', es:'Memoria de Patrón',   fr:'Mémoire de Séquence',de:'Mustererinnerung',zh:'图案记忆',     ar:'ذاكرة النمط',     pt:'Memória de Padrão',  ru:'Паттерн',        ja:'パターン記憶',   hi:'पैटर्न मेमोरी'},
+    crossword:  {en:'Crossword',      es:'Crucigrama',          fr:'Mots Croisés',     de:'Kreuzworträtsel',  zh:'填字游戏',      ar:'كلمات متقاطعة',   pt:'Palavras Cruzadas',  ru:'Кроссворд',      ja:'クロスワード',   hi:'वर्ग पहेली'}
+  },
+  instrs:{
+    sudoku:{
+      en:'<strong>How to play:</strong> Click any blank square, then tap a number below to fill it in. Every row, column, and 3×3 box must use each number 1–9 exactly once. Green squares are given clues. Use the Hint button if you get stuck!',
+      es:'<strong>Cómo jugar:</strong> Haz clic en un cuadro vacío y luego en un número. Cada fila, columna y caja 3×3 usa los números del 1 al 9 una vez. Los cuadros verdes son pistas fijas.',
+      fr:'<strong>Comment jouer :</strong> Cliquez sur une case vide, puis tapez un numéro. Chaque ligne, colonne et carré 3×3 doit contenir les chiffres 1 à 9 une seule fois.',
+      de:'<strong>Spielanleitung:</strong> Klicke auf ein leeres Feld und tippe eine Zahl. Jede Zeile, Spalte und 3×3-Box muss die Zahlen 1–9 genau einmal enthalten.',
+      zh:'<strong>游戏说明：</strong>点击空格，然后点击下方数字填入。每行、每列和每个3×3方格必须各包含1至9的数字一次。',
+      ar:'<strong>كيفية اللعب:</strong> انقر على أي مربع فارغ ثم اضغط على رقم. يجب أن تحتوي كل صف وعمود ومربع 3×3 على الأرقام من 1 إلى 9 مرة واحدة.',
+      pt:'<strong>Como jogar:</strong> Clique em um quadrado vazio e depois em um número. Cada linha, coluna e caixa 3×3 deve conter os números de 1 a 9 uma vez.',
+      ru:'<strong>Как играть:</strong> Нажми на пустую клетку, затем выбери цифру. Каждая строка, столбец и квадрат 3×3 должны содержать цифры от 1 до 9 по одному разу.',
+      ja:'<strong>遊び方：</strong>空のマスをクリックして、下の数字を選んで入力します。各行・列・3×3ボックスに1〜9の数字を1回ずつ入れましょう。',
+      hi:'<strong>कैसे खेलें:</strong> किसी खाली वर्ग पर क्लिक करें, फिर नीचे दिए गए नंबर पर क्लिक करें। प्रत्येक पंक्ति, स्तंभ और 3×3 बॉक्स में 1 से 9 तक के अंक एक बार आने चाहिए।'
+    },
+    memory:{
+      en:'<strong>How to play:</strong> Click any card to flip it over. Then click another. If the pictures match, they stay face-up! If not, they flip back. Find all pairs to win.',
+      es:'<strong>Cómo jugar:</strong> Haz clic en una tarjeta para voltearla. Si las dos imágenes coinciden, ¡se quedan! Si no, se vuelven a voltear. Encuentra todos los pares.',
+      fr:'<strong>Comment jouer :</strong> Cliquez sur une carte pour la retourner. Si les images correspondent, elles restent ! Sinon, elles se retournent. Trouvez toutes les paires.',
+      de:'<strong>Spielanleitung:</strong> Klicke auf eine Karte zum Umdrehen. Wenn beide Bilder gleich sind, bleiben sie oben! Sonst drehen sie sich zurück. Finde alle Paare.',
+      zh:'<strong>游戏说明：</strong>点击任意卡片翻转，再点另一张。若图案相同则保留，否则翻回。找出所有配对获胜！',
+      ar:'<strong>كيفية اللعب:</strong> انقر على أي بطاقة لقلبها. إذا تطابقت الصور، تبقيان! إذا لم تتطابقا، تُقلبان. اعثر على جميع الأزواج للفوز.',
+      pt:'<strong>Como jogar:</strong> Clique em uma carta para virá-la. Se as imagens forem iguais, ficam! Senão, viram de volta. Encontre todos os pares para vencer.',
+      ru:'<strong>Как играть:</strong> Нажми на карточку, чтобы перевернуть её. Если картинки совпадают — они остаются! Нет — возвращаются. Найди все пары.',
+      ja:'<strong>遊び方：</strong>カードをクリックして裏返します。2枚が一致したら残ります！一致しなければ戻ります。すべてのペアを見つけよう。',
+      hi:'<strong>कैसे खेलें:</strong> किसी कार्ड पर क्लिक करें। दूसरा कार्ड चुनें। अगर चित्र मेल खाते हैं तो रहते हैं! नहीं तो पलट जाते हैं। सभी जोड़े खोजें।'
+    },
+    trivia:{
+      en:'<strong>How to play:</strong> Read each question and click the answer you think is correct. You will see if you are right immediately! Try to get a long streak.',
+      es:'<strong>Cómo jugar:</strong> Lee cada pregunta y haz clic en la respuesta correcta. ¡Verás de inmediato si acertaste! Intenta una racha larga.',
+      fr:'<strong>Comment jouer :</strong> Lisez chaque question et cliquez sur la bonne réponse. Vous verrez immédiatement si vous avez raison ! Essayez d\'enchaîner.',
+      de:'<strong>Spielanleitung:</strong> Lies jede Frage und klicke auf die richtige Antwort. Du siehst sofort, ob du richtig liegst! Versuche, eine Strähne zu bilden.',
+      zh:'<strong>游戏说明：</strong>阅读每道题并点击正确答案，立即知道对错！尝试答对更多题。',
+      ar:'<strong>كيفية اللعب:</strong> اقرأ كل سؤال وانقر على الإجابة الصحيحة. ستعرف على الفور إذا كنت محقاً! حاول تحقيق سلسلة طويلة.',
+      pt:'<strong>Como jogar:</strong> Leia cada pergunta e clique na resposta correta. Você saberá imediatamente se acertou! Tente fazer uma sequência.',
+      ru:'<strong>Как играть:</strong> Читай вопрос и кликай на правильный ответ. Сразу узнаешь, верно ли! Старайся отвечать подряд.',
+      ja:'<strong>遊び方：</strong>質問を読んで正しい答えをクリック。すぐに正誤がわかります！連続正解を目指そう。',
+      hi:'<strong>कैसे खेलें:</strong> प्रत्येक प्रश्न पढ़ें और सही उत्तर पर क्लिक करें। तुरंत पता चलेगा सही है या नहीं! लंबी श्रृंखला बनाने की कोशिश करें।'
+    },
+    math:{
+      en:'<strong>How to play:</strong> Solve the equation and type your answer. Press Enter or click Submit. Choose your difficulty below!',
+      es:'<strong>Cómo jugar:</strong> Resuelve la ecuación y escribe tu respuesta. Presiona Enter o haz clic en Enviar. ¡Elige tu nivel!',
+      fr:'<strong>Comment jouer :</strong> Résolvez l\'équation et saisissez votre réponse. Appuyez sur Entrée ou cliquez sur Envoyer.',
+      de:'<strong>Spielanleitung:</strong> Löse die Gleichung und gib deine Antwort ein. Drücke Enter oder klicke auf Absenden.',
+      zh:'<strong>游戏说明：</strong>解方程并输入答案，按回车或点击提交。',
+      ar:'<strong>كيفية اللعب:</strong> حل المعادلة واكتب إجابتك. اضغط Enter أو انقر إرسال.',
+      pt:'<strong>Como jogar:</strong> Resolva a equação e escreva sua resposta. Pressione Enter ou clique em Enviar.',
+      ru:'<strong>Как играть:</strong> Реши пример и введи ответ. Нажми Enter или кнопку Отправить.',
+      ja:'<strong>遊び方：</strong>計算式を解いて答えを入力。EnterキーかSubmitボタンを押しましょう。',
+      hi:'<strong>कैसे खेलें:</strong> समीकरण हल करें और उत्तर टाइप करें। Enter दबाएं या Submit पर क्लिक करें।'
+    },
+    words:{
+      en:'<strong>How to play:</strong> Click the letter tiles to spell a word, then press Submit. Each letter can only be used once per word. Longer words score more points!',
+      es:'<strong>Cómo jugar:</strong> Haz clic en las letras para deletrear una palabra. Cada letra se usa solo una vez. ¡Las palabras más largas dan más puntos!',
+      fr:'<strong>Comment jouer :</strong> Cliquez sur les lettres pour former un mot. Chaque lettre n\'est utilisée qu\'une fois. Les mots longs rapportent plus de points !',
+      de:'<strong>Spielanleitung:</strong> Klicke auf die Buchstaben, um ein Wort zu schreiben. Jeder Buchstabe kann nur einmal verwendet werden.',
+      zh:'<strong>游戏说明：</strong>点击字母拼写单词，每个字母只能用一次，单词越长得分越高！',
+      ar:'<strong>كيفية اللعب:</strong> انقر على الحروف لتهجئة كلمة. كل حرف يُستخدم مرة واحدة فقط.',
+      pt:'<strong>Como jogar:</strong> Clique nas letras para soletrar uma palavra. Cada letra é usada uma vez. Palavras mais longas valem mais!',
+      ru:'<strong>Как играть:</strong> Кликай на буквы, чтобы составить слово. Каждую букву можно использовать один раз.',
+      ja:'<strong>遊び方：</strong>文字タイルをクリックして単語を作ります。各文字は1回のみ使用可。長い単語ほど高得点！',
+      hi:'<strong>कैसे खेलें:</strong> अक्षर टाइल्स पर क्लिक करके शब्द बनाएं। प्रत्येक अक्षर एक बार। लंबे शब्दों पर अधिक अंक!'
+    },
+    bee:{
+      en:'<strong>How to play:</strong> Make words of 3+ letters using the honeycomb. Every word MUST use the center yellow letter. Use letters more than once!',
+      es:'<strong>Cómo jugar:</strong> Forma palabras de 3+ letras con el panal. Cada palabra DEBE incluir la letra amarilla central.',
+      fr:'<strong>Comment jouer :</strong> Formez des mots d\'au moins 3 lettres. Chaque mot DOIT contenir la lettre jaune centrale.',
+      de:'<strong>Spielanleitung:</strong> Bilde Wörter mit mind. 3 Buchstaben. Jedes Wort MUSS den gelben Mittelbuchstaben enthalten.',
+      zh:'<strong>游戏说明：</strong>用蜂巢字母组成3个或以上字母的单词，每个单词必须包含中心黄色字母。',
+      ar:'<strong>كيفية اللعب:</strong> كوّن كلمات من 3 أحرف أو أكثر. يجب أن تحتوي كل كلمة على الحرف الأصفر المركزي.',
+      pt:'<strong>Como jogar:</strong> Forme palavras com 3+ letras. Cada palavra DEVE conter a letra amarela central.',
+      ru:'<strong>Как играть:</strong> Составляй слова из 3+ букв. Каждое слово ДОЛЖНО содержать жёлтую центральную букву.',
+      ja:'<strong>遊び方：</strong>3文字以上の単語を作ります。すべての単語に中央の黄色い文字が必要です。',
+      hi:'<strong>कैसे खेलें:</strong> 3+ अक्षरों के शब्द बनाएं। हर शब्द में बीच का पीला अक्षर होना जरूरी है।'
+    },
+    wordsearch:{
+      en:'<strong>How to play:</strong> Click the FIRST letter of a word, then the LAST. Words go across or down. Found words turn green!',
+      es:'<strong>Cómo jugar:</strong> Haz clic en la PRIMERA letra de una palabra y luego en la ÚLTIMA. ¡Las palabras encontradas se vuelven verdes!',
+      fr:'<strong>Comment jouer :</strong> Cliquez sur la PREMIÈRE lettre, puis la DERNIÈRE. Les mots trouvés deviennent verts!',
+      de:'<strong>Spielanleitung:</strong> Klicke auf den ERSTEN Buchstaben, dann den LETZTEN. Gefundene Wörter werden grün!',
+      zh:'<strong>游戏说明：</strong>点击单词的首字母，再点击尾字母。找到的单词变绿！',
+      ar:'<strong>كيفية اللعب:</strong> انقر على الحرف الأول ثم الحرف الأخير. الكلمات الموجودة تصبح خضراء!',
+      pt:'<strong>Como jogar:</strong> Clique na PRIMEIRA letra e depois na ÚLTIMA. Palavras encontradas ficam verdes!',
+      ru:'<strong>Как играть:</strong> Кликни на ПЕРВУЮ букву, затем ПОСЛЕДНЮЮ. Найденные слова зеленеют!',
+      ja:'<strong>遊び方：</strong>単語の最初の文字をクリックし、次に最後の文字を。見つかった単語は緑に！',
+      hi:'<strong>कैसे खेलें:</strong> शब्द का पहला अक्षर क्लिक करें फिर अंतिम। मिले शब्द हरे हो जाते हैं!'
+    },
+    pattern:{
+      en:'<strong>How to play:</strong> Watch squares light up in order. When it\'s your turn, click them in the SAME ORDER. Each round adds one more step!',
+      es:'<strong>Cómo jugar:</strong> Observa los cuadros iluminarse en orden. Cuando sea tu turno, haz clic en el MISMO ORDEN. ¡Cada ronda añade un paso!',
+      fr:'<strong>Comment jouer :</strong> Regardez les cases s\'allumer. À votre tour, cliquez dans le MÊME ORDRE. Chaque manche ajoute une étape !',
+      de:'<strong>Spielanleitung:</strong> Beobachte die Felder aufleuchten. Klicke sie in der GLEICHEN REIHENFOLGE. Jede Runde wird länger!',
+      zh:'<strong>游戏说明：</strong>观察方格按顺序亮起，轮到你时，按同样顺序点击。每轮增加一步！',
+      ar:'<strong>كيفية اللعب:</strong> شاهد المربعات تضيء بالترتيب. عندما يكون دورك، انقر عليها بنفس الترتيب.',
+      pt:'<strong>Como jogar:</strong> Veja os quadrados acender em ordem. Na sua vez, clique na MESMA ORDEM. Cada rodada adiciona um passo!',
+      ru:'<strong>Как играть:</strong> Смотри, как квадраты загораются по порядку. В свой ход кликай в ТОМ ЖЕ ПОРЯДКЕ.',
+      ja:'<strong>遊び方：</strong>マスが順番に光ります。あなたの番が来たら同じ順番でクリックしましょう。毎回1ステップ追加！',
+      hi:'<strong>कैसे खेलें:</strong> वर्गों को क्रम में जलते देखें। अपनी बारी में उसी क्रम में क्लिक करें। हर राउंड में एक स्टेप बढ़ता है!'
+    },
+    crossword:{
+      en:'<strong>How to play:</strong> Read the clues below and type letters into the white squares. Use arrow keys to move. Press Check when ready!',
+      es:'<strong>Cómo jugar:</strong> Lee las pistas y escribe letras en los cuadros blancos. Usa las flechas del teclado para moverte.',
+      fr:'<strong>Comment jouer :</strong> Lisez les indices et tapez des lettres dans les cases blanches. Utilisez les flèches pour vous déplacer.',
+      de:'<strong>Spielanleitung:</strong> Lies die Hinweise und tippe Buchstaben in die weißen Felder. Benutze Pfeiltasten zum Bewegen.',
+      zh:'<strong>游戏说明：</strong>阅读提示，在白色方格中输入字母，使用方向键移动。',
+      ar:'<strong>كيفية اللعب:</strong> اقرأ التلميحات واكتب الحروف في المربعات البيضاء. استخدم مفاتيح الأسهم للتنقل.',
+      pt:'<strong>Como jogar:</strong> Leia as pistas e escreva letras nas caixas brancas. Use as setas do teclado para mover.',
+      ru:'<strong>Как играть:</strong> Читай подсказки и вводи буквы в белые клетки. Используй стрелки для навигации.',
+      ja:'<strong>遊び方：</strong>ヒントを読んで白いマスに文字を入力。矢印キーで移動しましょう。',
+      hi:'<strong>कैसे खेलें:</strong> सुराग पढ़ें और सफेद वर्गों में अक्षर टाइप करें। तीर कुंजियों से नेविगेट करें।'
+    }
+  },
+  buttons:{
+    clearAll:{en:'Clear all',es:'Borrar todo',fr:'Tout effacer',de:'Alles löschen',zh:'全部清除',ar:'مسح الكل',pt:'Limpar tudo',ru:'Очистить всё',ja:'すべてクリア',hi:'सब साफ करें'},
+    hint:{en:'💡 Hint',es:'💡 Pista',fr:'💡 Indice',de:'💡 Hinweis',zh:'💡 提示',ar:'💡 تلميح',pt:'💡 Dica',ru:'💡 Подсказка',ja:'💡 ヒント',hi:'💡 संकेत'},
+    check:{en:'Check answers',es:'Verificar',fr:'Vérifier',de:'Prüfen',zh:'检查答案',ar:'تحقق',pt:'Verificar',ru:'Проверить',ja:'答え確認',hi:'जाँचें'},
+    newGame:{en:'New game',es:'Nuevo juego',fr:'Nouvelle partie',de:'Neues Spiel',zh:'新游戏',ar:'لعبة جديدة',pt:'Novo jogo',ru:'Новая игра',ja:'新しいゲーム',hi:'नया खेल'},
+    restart:{en:'Restart',es:'Reiniciar',fr:'Recommencer',de:'Neustart',zh:'重新开始',ar:'إعادة البدء',pt:'Reiniciar',ru:'Сначала',ja:'リスタート',hi:'फिर से शुरू'},
+    newLetters:{en:'New letters',es:'Nuevas letras',fr:'Nouvelles lettres',de:'Neue Buchstaben',zh:'新字母',ar:'حروف جديدة',pt:'Novas letras',ru:'Новые буквы',ja:'新しい文字',hi:'नए अक्षर'},
+    revealMissed:{en:'Reveal missed words',es:'Ver palabras perdidas',fr:'Voir les mots manqués',de:'Fehlende Wörter zeigen',zh:'显示未找到的词',ar:'كشف الكلمات الفائتة',pt:'Revelar palavras perdidas',ru:'Показать пропущенные',ja:'ミス単語を見る',hi:'चूके शब्द दिखाएं'},
+    submitWord:{en:'Submit word',es:'Enviar palabra',fr:'Valider le mot',de:'Wort bestätigen',zh:'提交单词',ar:'إرسال الكلمة',pt:'Enviar palavra',ru:'Отправить слово',ja:'単語を送る',hi:'शब्द जमा करें'},
+    clearWord:{en:'Clear word',es:'Borrar',fr:'Effacer',de:'Löschen',zh:'清除',ar:'مسح',pt:'Limpar',ru:'Очистить',ja:'クリア',hi:'मिटाएं'},
+    newPuzzle:{en:'New puzzle',es:'Nuevo juego',fr:'Nouveau puzzle',de:'Neues Rätsel',zh:'新谜题',ar:'لغز جديد',pt:'Novo puzzle',ru:'Новая головоломка',ja:'新しいパズル',hi:'नई पहेली'},
+    startNext:{en:'Start / Next round',es:'Iniciar / Siguiente',fr:'Démarrer / Suivant',de:'Start / Nächste Runde',zh:'开始 / 下一轮',ar:'ابدأ / التالي',pt:'Iniciar / Próxima',ru:'Старт / Следующий',ja:'スタート / 次へ',hi:'शुरू / अगला'},
+    submit:{en:'Submit',es:'Enviar',fr:'Envoyer',de:'Absenden',zh:'提交',ar:'إرسال',pt:'Enviar',ru:'Отправить',ja:'送信',hi:'जमा करें'},
+    skip:{en:'Skip',es:'Saltar',fr:'Passer',de:'Überspringen',zh:'跳过',ar:'تخطي',pt:'Pular',ru:'Пропустить',ja:'スキップ',hi:'छोड़ें'},
+    print:{en:'🖨️ Print session summary',es:'🖨️ Imprimir resumen',fr:'🖨️ Imprimer résumé',de:'🖨️ Sitzung drucken',zh:'🖨️ 打印总结',ar:'🖨️ طباعة الملخص',pt:'🖨️ Imprimir resumo',ru:'🖨️ Печать итогов',ja:'🖨️ セッション印刷',hi:'🖨️ सारांश प्रिंट करें'},
+    easy:{en:'Easy',es:'Fácil',fr:'Facile',de:'Leicht',zh:'简单',ar:'سهل',pt:'Fácil',ru:'Легко',ja:'かんたん',hi:'आसान'},
+    medium:{en:'Medium',es:'Medio',fr:'Moyen',de:'Mittel',zh:'中等',ar:'متوسط',pt:'Médio',ru:'Средне',ja:'ふつう',hi:'मध्यम'},
+    hard:{en:'Hard',es:'Difícil',fr:'Difficile',de:'Schwer',zh:'困难',ar:'صعب',pt:'Difícil',ru:'Сложно',ja:'むずかしい',hi:'कठिन'},
+    grid4:{en:'4×4 grid',es:'Cuadrícula 4×4',fr:'Grille 4×4',de:'4×4-Gitter',zh:'4×4格',ar:'شبكة 4×4',pt:'Grade 4×4',ru:'Сетка 4×4',ja:'4×4グリッド',hi:'4×4 ग्रिड'},
+    grid5:{en:'5×6 grid',es:'Cuadrícula 5×6',fr:'Grille 5×6',de:'5×6-Gitter',zh:'5×6格',ar:'شبكة 5×6',pt:'Grade 5×6',ru:'Сетка 5×6',ja:'5×6グリッド',hi:'5×6 ग्रिड'},
+    cwNature:{en:'🌿 Nature',es:'🌿 Naturaleza',fr:'🌿 Nature',de:'🌿 Natur',zh:'🌿 自然',ar:'🌿 طبيعة',pt:'🌿 Natureza',ru:'🌿 Природа',ja:'🌿 自然',hi:'🌿 प्रकृति'},
+    cwFood:{en:'🍕 Food',es:'🍕 Comida',fr:'🍕 Nourriture',de:'🍕 Essen',zh:'🍕 食物',ar:'🍕 طعام',pt:'🍕 Comida',ru:'🍕 Еда',ja:'🍕 食べ物',hi:'🍕 खाना'},
+    cwTravel:{en:'✈️ Travel',es:'✈️ Viajes',fr:'✈️ Voyages',de:'✈️ Reisen',zh:'✈️ 旅游',ar:'✈️ سفر',pt:'✈️ Viagens',ru:'✈️ Путешествия',ja:'✈️ 旅行',hi:'✈️ यात्रा'},
+    cwHolidays:{en:'🎄 Holidays',es:'🎄 Fiestas',fr:'🎄 Fêtes',de:'🎄 Feiertage',zh:'🎄 节假日',ar:'🎄 الأعياد',pt:'🎄 Festas',ru:'🎄 Праздники',ja:'🎄 祝日',hi:'🎄 त्योहार'},
+    shareResult:{en:'📤 Share result',es:'📤 Compartir',fr:'📤 Partager',de:'📤 Teilen',zh:'📤 分享',ar:'📤 مشاركة',pt:'📤 Compartilhar',ru:'📤 Поделиться',ja:'📤 シェア',hi:'📤 साझा करें'},
+    nextQ:{en:'Next question →',es:'Siguiente →',fr:'Question suivante →',de:'Nächste Frage →',zh:'下一题 →',ar:'السؤال التالي →',pt:'Próxima →',ru:'Следующий →',ja:'次の問題 →',hi:'अगला प्रश्न →'},
+    deleteBtn:{en:'⌫ Delete',es:'⌫ Borrar',fr:'⌫ Supprimer',de:'⌫ Löschen',zh:'⌫ 删除',ar:'⌫ حذف',pt:'⌫ Apagar',ru:'⌫ Удалить',ja:'⌫ 削除',hi:'⌫ हटाएं'},
+    close:{en:'Close',es:'Cerrar',fr:'Fermer',de:'Schließen',zh:'关闭',ar:'إغلاق',pt:'Fechar',ru:'Закрыть',ja:'閉じる',hi:'बंद करें'},
+    printPage:{en:'🖨️ Print this page',es:'🖨️ Imprimir esta página',fr:'🖨️ Imprimer cette page',de:'🖨️ Seite drucken',zh:'🖨️ 打印此页',ar:'🖨️ طباعة الصفحة',pt:'🖨️ Imprimir página',ru:'🖨️ Распечатать',ja:'🖨️ このページを印刷',hi:'🖨️ यह पृष्ठ प्रिंट करें'},
+    gamesPlayedToday:{en:'Games played today',es:'Juegos jugados hoy',fr:'Jeux joués aujourd\'hui',de:'Heute gespielte Spiele',zh:'今天玩的游戏',ar:'الألعاب التي لُعبت اليوم',pt:'Jogos jogados hoje',ru:'Игр сыграно сегодня',ja:'今日プレイしたゲーム',hi:'आज खेले गए खेल'},
+    acrossLabel:{en:'Across',es:'Horizontal',fr:'Horizontal',de:'Waagerecht',zh:'横向',ar:'أفقي',pt:'Horizontal',ru:'По горизонтали',ja:'横',hi:'क्षैतिज'},
+    downLabel:{en:'Down',es:'Vertical',fr:'Vertical',de:'Senkrecht',zh:'纵向',ar:'عمودي',pt:'Vertical',ru:'По вертикали',ja:'縦',hi:'लंबवत'}
+  },
+  footer:{
+    credit:{en:'Created by Aliyna Issac · Seniors in STEM × SAIVA',es:'Creado por Aliyna Issac · Seniors in STEM × SAIVA',fr:'Créé par Aliyna Issac · Seniors in STEM × SAIVA',de:'Erstellt von Aliyna Issac · Seniors in STEM × SAIVA',zh:'由 Aliyna Issac 创建 · Seniors in STEM × SAIVA',ar:'أُنشئ بواسطة Aliyna Issac · Seniors in STEM × SAIVA',pt:'Criado por Aliyna Issac · Seniors in STEM × SAIVA',ru:'Создано Aliyna Issac · Seniors in STEM × SAIVA',ja:'Aliyna Issac 制作 · Seniors in STEM × SAIVA',hi:'Aliyna Issac द्वारा बनाया गया · Seniors in STEM × SAIVA'},
+    free:{en:'Completely free. No login needed. Share the link with anyone!',es:'Completamente gratis. Sin registro. ¡Comparte el enlace!',fr:'Entièrement gratuit. Sans connexion. Partagez le lien!',de:'Kostenlos. Kein Login. Link teilen!',zh:'完全免费。无需登录。分享链接！',ar:'مجاني تماماً. بدون تسجيل. شارك الرابط!',pt:'Completamente gratuito. Sem login. Compartilhe o link!',ru:'Полностью бесплатно. Без регистрации. Поделитесь ссылкой!',ja:'完全無料。ログイン不要。リンクをシェアしよう！',hi:'बिल्कुल मुफ्त। कोई लॉगिन नहीं। लिंक साझा करें!'}
+  }
+};
+
+var curLang='en';
+
+function buildLangMenu(){
+  var menu=$('lang-menu');menu.innerHTML='';
+  Object.keys(LANGS).forEach(function(code){
+    var lang=LANGS[code];
+    var btn=document.createElement('button');
+    btn.className='lang-opt'+(code===curLang?' active-lang':'');
+    btn.textContent=lang.flag+' '+lang.name;
+    btn.setAttribute('role','option');
+    btn.setAttribute('aria-selected',code===curLang);
+    btn.onclick=function(){setLang(code);};
+    menu.appendChild(btn);
+  });
+}
+
+function toggleLangMenu(){
+  var menu=$('lang-menu');
+  var open=menu.style.display==='none';
+  menu.style.display=open?'block':'none';
+  $('btn-lang').setAttribute('aria-expanded',open);
+  if(open){buildLangMenu();}
+}
+
+// Close menu when clicking outside
+document.addEventListener('click',function(e){
+  var menu=$('lang-menu');
+  if(menu&&menu.style.display!=='none'){
+    if(!menu.contains(e.target)&&e.target!==$('btn-lang')){
+      menu.style.display='none';
+      $('btn-lang').setAttribute('aria-expanded','false');
+    }
+  }
+});
+
+function setLang(code){
+  curLang=code;
+  ls('mg_lang',code);
+  var lang=LANGS[code];
+  document.documentElement.lang=code;
+  document.documentElement.dir=lang.dir;
+  $('lang-menu').style.display='none';
+  $('btn-lang').setAttribute('aria-expanded','false');
+  $('btn-lang').textContent=lang.flag+' '+lang.name;
+  applyLang();
+  initDailyGame();
+  if(typeof tvQueue!=='undefined'&&tvQueue.length&&tvIdx<tvQueue.length&&!tvAnswered){
+    var q=tvQueue[tvIdx];
+    $('tv-q').textContent=(q.q[curLang]||q.q.en);
+    var optBtns=$('tv-opts').querySelectorAll('.opt');
+    q.o.forEach(function(opt,i){if(optBtns[i])optBtns[i].textContent=(opt[curLang]||opt.en);});
+  }
+  if(typeof CW_THEMES!=='undefined'&&$('panel-crossword')&&$('panel-crossword').classList.contains('active')){
+    initCW();
+  }
+}
+
+function t(key){
+  if(typeof key==='string'){
+    // nested key like 'buttons.check'
+    var parts=key.split('.');
+    var obj=T;
+    for(var i=0;i<parts.length;i++){obj=obj[parts[i]];if(!obj)return key;}
+    return obj[curLang]||obj['en']||key;
+  }
+  return (key[curLang]||key['en']||'');
+}
+
+function applyLang(){
+  var lang=LANGS[curLang];
+  // RTL support
+  document.documentElement.dir=lang.dir;
+
+  // Hero
+  var siteTitle=$('site-title');
+  if(siteTitle)siteTitle.textContent=curLang==='zh'?'脑力花园 — 老年人益智游戏':curLang==='ar'?'حديقة العقل — ألعاب للكبار':curLang==='ja'?'マインドガーデン — 脳トレゲーム':curLang==='hi'?'माइंड गार्डन — दिमागी खेल':curLang==='ru'?'Сад Ума — Игры для пожилых':curLang==='de'?'Geistgarten — Gehirnspiele':'Brain Games for Seniors';
+  var siteTag=$('site-tagline');
+  if(siteTag)siteTag.textContent=T.siteTagline[curLang]||T.siteTagline.en;
+  var dailyBan=document.querySelector('.daily-banner');
+  if(dailyBan)dailyBan.textContent=T.dailyChallenge[curLang]||T.dailyChallenge.en;
+
+  // Header controls
+  var fsLbl=$('fs-slider')&&$('fs-slider').previousElementSibling;
+  document.querySelectorAll('.fs-label').forEach(function(el){el.textContent=T.textSize[curLang]||T.textSize.en;});
+  var hcBtn=$('btn-hc');if(hcBtn)hcBtn.textContent=T.highContrast[curLang]||T.highContrast.en;
+  var sBtn=$('sound-btn');if(sBtn)sBtn.textContent=(soundOn?'🔊 ':'🔇 ')+(T.sound[curLang]||T.sound.en);
+  $('btn-lang').textContent=lang.flag+' '+lang.name;
+
+  // Streak badge
+  var sc=$('streak-count');
+  if(sc){
+    var cnt=sc.textContent;
+    var badge=$('streak-badge');
+    if(badge){var fire=badge.querySelector('.fire')?badge.querySelector('.fire').textContent:'🔥';badge.innerHTML='<span class="fire">'+fire+'</span><span id="streak-count">'+cnt+'</span> '+(T.dayStreak[curLang]||T.dayStreak.en);}
+  }
+
+  // Read aloud buttons
+  document.querySelectorAll('.read-aloud').forEach(function(b){b.textContent=T.readAloud[curLang]||T.readAloud.en;});
+
+  // Game nav cards
+  Object.keys(T.gameNames).forEach(function(g){
+    var btn=$('gnb-'+g);if(!btn)return;
+    var lbl=btn.querySelector('.glabel');var dsc=btn.querySelector('.gdesc');
+    if(lbl)lbl.textContent=T.gameNames[g][curLang]||T.gameNames[g].en;
+    if(dsc)dsc.textContent=T.gameDescs[g][curLang]||T.gameDescs[g].en;
+  });
+
+  // Panel titles + subs + instructions
+  var panelIds=['sudoku','memory','trivia','math','words','bee','wordsearch','pattern','crossword'];
+  panelIds.forEach(function(id){
+    var p=$('panel-'+id);if(!p)return;
+    var title=p.querySelector('.ptitle');var sub=p.querySelector('.psub');var instr=$(id+'-instr');
+    if(title&&T.panelTitles[id])title.textContent=T.panelTitles[id][curLang]||T.panelTitles[id].en;
+    if(sub&&T.panelSubs[id])sub.textContent=T.panelSubs[id][curLang]||T.panelSubs[id].en;
+    if(instr&&T.instrs[id])instr.innerHTML=T.instrs[id][curLang]||T.instrs[id].en;
+  });
+
+  // Buttons by onclick
+  var btnMap={
+    clearSudoku:'clearAll',suHint:'hint',checkSudoku:'check',
+    initMemory:'newGame',tvReset:'restart',nextTrivia:'nextQ',
+    initWords:'newLetters',wbRevealAll:'revealMissed',wbSubmit:'submitWord',wbClear:'clearWord',wbDelete:'deleteBtn',
+    initWS:'newPuzzle',pmStart:'startNext',
+    clearCW:'clearAll',checkCW:'check',
+    checkMath:'submit',skipMath:'skip',
+    initBee:'newPuzzle',beeClear:'clearWord',beeSubmit:'submit',beeDelete:'deleteBtn',
+    openPrintModal:'print'
+  };
+  document.querySelectorAll('button').forEach(function(b){
+    var oc=b.getAttribute('onclick')||'';
+    Object.keys(btnMap).forEach(function(fn){
+      if(oc.indexOf(fn)!==-1){
+        var k=btnMap[fn];
+        if(T.buttons[k])b.textContent=T.buttons[k][curLang]||T.buttons[k].en;
+      }
+    });
+    // Share buttons
+    if(oc.indexOf('shareResult')!==-1&&T.buttons.shareResult)b.textContent=T.buttons.shareResult[curLang]||T.buttons.shareResult.en;
+    // Next Q button (display:none toggle)
+    if(b.id==='tv-next'&&T.buttons.nextQ)b.textContent=T.buttons.nextQ[curLang]||T.buttons.nextQ.en;
+  });
+
+  // Difficulty buttons
+  document.querySelectorAll('.sudiffbtn,.diffbtn').forEach(function(b,i){
+    var keys=['easy','medium','hard'];if(T.buttons[keys[i]])b.textContent=T.buttons[keys[i]][curLang]||T.buttons[keys[i]].en;
+  });
+  document.querySelectorAll('.mszbtn').forEach(function(b,i){
+    var keys=['grid4','grid5'];if(T.buttons[keys[i]])b.textContent=T.buttons[keys[i]][curLang]||T.buttons[keys[i]].en;
+  });
+  document.querySelectorAll('.cwthmbtn').forEach(function(b,i){
+    var keys=['cwNature','cwFood','cwTravel','cwHolidays'];if(T.buttons[keys[i]])b.textContent=T.buttons[keys[i]][curLang]||T.buttons[keys[i]].en;
+  });
+
+  // Play Now button in daily strip
+  var playBtn=$('daily-play-btn');
+  if(playBtn)playBtn.textContent=T.playNow[curLang]||T.playNow.en;
+
+  // Footer
+  var fps=document.querySelectorAll('footer p');
+  if(fps[0])fps[0].innerHTML='<strong>Mind Garden</strong> — '+(T.footer.credit[curLang]||T.footer.credit.en);
+  if(fps[1])fps[1].textContent=T.footer.free[curLang]||T.footer.free.en;
+
+  // Print modal games played label
+  var pt=$('print-content');
+  if(pt){
+    var totRow=pt.querySelector('[style*="font-weight:700"]');
+    if(totRow){
+      var cnt=totRow.querySelector('span:last-child');
+      var lbl=totRow.querySelector('span:first-child');
+      if(lbl)lbl.textContent=T.buttons.gamesPlayedToday[curLang]||T.buttons.gamesPlayedToday.en;
+    }
+  }
+  // Modal close button
+  document.querySelectorAll('.modal-close').forEach(function(b){b.setAttribute('aria-label',T.buttons.close[curLang]||T.buttons.close.en);});
+  document.querySelectorAll('button[onclick="window.print()"]').forEach(function(b){b.textContent=T.buttons.printPage[curLang]||T.buttons.printPage.en;});
+  document.querySelectorAll('button[onclick="closePrintModal()"]').forEach(function(b){b.textContent=T.buttons.close[curLang]||T.buttons.close.en;});
+}
+
+// run on page load
+(function(){
+  var saved=ls('mg_lang')||'en';
+  curLang=saved;
+  $('btn-lang').textContent=(LANGS[saved]?LANGS[saved].flag+' '+LANGS[saved].name:'🌐 English');
+  initDailyGame();
+  applyLang();
+})();
+</script>
+</body>
+</html>

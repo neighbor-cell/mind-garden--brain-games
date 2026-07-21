@@ -17,7 +17,7 @@
   --sh:0 4px 24px rgba(28,23,16,.10);--shs:0 2px 8px rgba(28,23,16,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:18px;scroll-behavior:smooth;}
+html{font-size:22px;scroll-behavior:smooth;}
 body{background:var(--paper);color:var(--ink);font-family:'Outfit',sans-serif;line-height:1.6;min-height:100vh;font-size:1rem;}
 .skip{position:absolute;top:-120px;left:0;background:var(--moss);color:#fff;padding:.5rem 1.2rem;font-weight:600;z-index:9999;border-radius:0 0 10px 0;}
 .skip:focus{top:0;}
@@ -641,7 +641,7 @@ initContinueBanner();
 
 // ===================== ACCESSIBILITY =====================
 function setFontSize(v){
-  var sizes={1:'16px',2:'19px',3:'22px',4:'26px'};
+  var sizes={1:'18px',2:'22px',3:'26px',4:'30px'};
   document.documentElement.style.fontSize=sizes[v]||'18px';
   ls('mg_fs',v);
   // Update slider label for screen readers
@@ -1089,13 +1089,14 @@ function loadMath(){
     op=Math.random()>.5?'+':'-';if(op==='-'&&b>a){var t=a;a=b;b=t;}
     ans=op==='+'?a+b:a-b;
   } else if(mathDiff==='medium'){
-    a=Math.floor(Math.random()*9)+2;b=Math.floor(Math.random()*9)+2;
-    if(Math.random()>.5){op='×';ans=a*b;}else{ans=Math.floor(Math.random()*8)+2;a=ans*b;op='÷';}
+    // medium: small multiplications (2-5 times tables) and easy additions up to 30
+    if(Math.random()>.5){a=Math.floor(Math.random()*5)+2;b=Math.floor(Math.random()*5)+2;op='×';ans=a*b;}
+    else{a=Math.floor(Math.random()*20)+11;b=Math.floor(Math.random()*9)+2;op='+';ans=a+b;}
   } else {
+    // hard: slightly larger additions/subtractions and up-to-10 times tables
     var rn=Math.random();
-    if(rn<.4){a=Math.floor(Math.random()*50)+20;b=Math.floor(Math.random()*50)+20;op='+';ans=a+b;}
-    else if(rn<.7){a=Math.floor(Math.random()*9)+3;b=Math.floor(Math.random()*9)+3;op='×';ans=a*b;}
-    else{ans=Math.floor(Math.random()*10)+2;b=Math.floor(Math.random()*9)+2;a=ans*b;op='÷';}
+    if(rn<.5){a=Math.floor(Math.random()*40)+20;b=Math.floor(Math.random()*20)+10;op=Math.random()>.5?'+':'-';if(op==='-'&&b>a){var t=a;a=b;b=t;}ans=op==='+'?a+b:a-b;}
+    else{a=Math.floor(Math.random()*9)+2;b=Math.floor(Math.random()*9)+2;op='×';ans=a*b;}
   }
   mathAns=ans;
   $('math-eq').innerHTML=a+' <span class="mathop">'+op+'</span> '+b+' = <span class="mathb">?</span>';
@@ -1132,12 +1133,12 @@ loadMath();
 
 // ===================== WORD BUILDER =====================
 var WB_SETS=[
-  {letters:['G','A','R','D','E','N','S'],words:['GARDEN','GARDENS','GRADE','ANGER','RANGE','DEAR','EARN','NEAR','READ','DEAN','DARE','DENS','ENDS','SEND','REND','GEAR','AGES','SAGER','DEANS','RAGED','SANE','GRANS','GRAN','GANDER','DANGER','GRANDS','DRAGS','DRAG','NERD','NERDS','GRADS','GRAD']},
-  {letters:['S','P','R','I','N','G','E'],words:['SPRING','SINGER','RINSE','REIGN','RISEN','SPINE','PINES','REINS','SNIPE','PRISE','PINE','RIPE','SINE','GRIN','PINS','SPIN','SIREN','GRIPE','SPIRE','PENS','REIN','RIGS','SNIP','RINS','GRIS','PRIG','PRIGS','PINGS','PING']},
-  {letters:['F','L','O','W','E','R','S'],words:['FLOWERS','FLOWER','LOWER','FOWL','OWLS','LORE','ROLE','ROWS','FLOW','FLEW','SLOW','WOLF','SOLE','LOSE','WORE','WOES','FOES','FOWLS','LOWERS','LOWES','OWES','FORE','FROE','ORLE','SERF','ROLF']},
-  {letters:['B','R','A','I','N','S','E'],words:['BRAINS','BRINE','BRAIN','RISEN','REINS','RAINS','SIREN','BARE','EARN','NEAR','RAIN','BRAN','SANE','BEAR','RAISE','BANES','BASER','BANE','BINS','BARS','NABS','RIBS','AIRNS','BAIRNS','NABES','BRANS']},
-  {letters:['H','E','A','L','T','H','Y'],words:['HEALTH','HEALTHY','LATH','LATE','TALE','HALT','HEAT','HATE','TEAL','HEAL','YALE','LYTE','LATH','HALE','HEEL','THEY','YELL','HALL','TALE','ATELY','LATHE','LEAHY']},
-  {letters:['M','U','S','I','C','A','L'],words:['MUSICAL','CLAIMS','CLAMS','MAILS','SLIME','MALES','CALM','CLAM','MICA','MAIL','AIMS','SAIL','SLIM','LACE','AILS','ALUM','MISC','SCAM','MALUS','ALISM','CULMS','CULM','ACUM']}
+  {letters:['G','A','R','D','E','N','S'],words:['GARDEN','GARDENS','GRADE','ANGER','RANGE','DEAR','EARN','NEAR','READ','DEAN','DARE','DENS','ENDS','SEND','GEAR','AGES','DEANS','SANE','DRAG','DRAGS','NERD','NERDS','GANDER','DANGER','GRAND','GRANDS']},
+  {letters:['S','P','R','I','N','G','E'],words:['SPRING','SINGER','RINSE','SPINE','PINES','PINE','RIPE','GRIN','PINS','SPIN','SIREN','PENS','REIN','SNIP','RING','RINGS','RIGS','GRIP','GRIPS','PINGS','RISEN','REINS']},
+  {letters:['F','L','O','W','E','R','S'],words:['FLOWERS','FLOWER','LOWER','FOWL','OWLS','LORE','ROLE','ROWS','FLOW','FLEW','SLOW','WOLF','SOLE','LOSE','WORE','WOES','FOES','FOWLS','LOWERS','OWES','FORE']},
+  {letters:['B','R','A','I','N','S','E'],words:['BRAINS','BRINE','BRAIN','RISEN','RAINS','SIREN','BARE','EARN','NEAR','RAIN','BRAN','SANE','BEAR','RAISE','BANE','BINS','BARS','RIBS','BRANS']},
+  {letters:['H','E','A','L','T','H','Y'],words:['HEALTH','HEALTHY','LATE','TALE','HALT','HEAT','HATE','TEAL','HEAL','HALE','THEY','TALE','LATHE','YELL','HALL','TALL','TELL','HEAL','HEEL']},
+  {letters:['M','U','S','I','C','A','L'],words:['MUSICAL','CLAIMS','CLAMS','MAILS','MALES','CALM','CLAM','MAIL','AIMS','SAIL','SLIM','LACE','AILS','ALUM','MUSIC','CLAIM','SLUM','SLIMS','LACS']}
 ];
 var wbCur='',wbUsed=[],wbFound=[],wbPts=0,wbSet=null,wbLetters=[],wbDaily=false;
 function initWords(dailyMode){
@@ -1200,10 +1201,10 @@ initWords();
 
 // ===================== SPELLING BEE =====================
 var BEE_SETS=[
-  {center:'A',outer:['R','E','T','S','L','N'],words:['RENTS','RANT','RENT','LEAN','LANE','LEANS','RANT','EARN','EARNS','STERN','SLANT','LANER','LEARN','ALERT','ALTER','ANTLER','ALTERS','ALERTS','RENTAL','RENTALS','LEARNT','ANTLERS','LANTERN']},
-  {center:'E',outer:['R','S','T','N','D','G'],words:['TREND','TRENDS','RENDS','REND','STERN','DENS','TERNS','TERN','DENTS','DENT','RESTED','NESTED','GENDER','GENDERS','TENDERS','TENDER','STERNER','RENTED','DENTED']},
-  {center:'O',outer:['R','S','T','N','G','L'],words:['LONG','LONGS','LOTS','LOST','SLOT','SNOT','TONS','TONGS','TONG','LORS','SONG','SONGS','GROT','GROTS','LORN','STRONG','STRONGHOLD','GRONO','STORED']},
-  {center:'I',outer:['N','G','H','T','S','L'],words:['LIGHT','LIGHTS','NIGHTS','NIGHT','THING','THINGS','STING','SLING','TINS','LINT','LINTHS','GITHS','SLIGHT','SLIGHTING','LISTING']}
+  {center:'A',outer:['T','E','S','L','N','R'],words:['EAT','ATE','ANT','TAN','RAN','NET','TEN','NAP','PAN','LATE','TALE','LANE','LEAN','EARN','NEAR','RENT','RANT','REAL','TEAR','ANTS','RATE','STAR','SALT','LAST','ALSO','ALSO','SEAL','LEAN','LEARN','STARE','LEARN','LEAST','TEARS','LANES','EARNS','TALES','RATES','RENTS']},
+  {center:'O',outer:['S','T','N','G','L','C'],words:['GOT','LOG','COT','SON','TON','NOT','LOT','COG','LONG','SONG','TONS','LOTS','LOST','SLOT','COST','GOON','TOOL','COOL','LOON','SOON','TONGS','SONGS','LONGS','CLOTS','STOOL','TONGS','COOLS','TOOLS','CLOG','CLOGS','CLOT']},
+  {center:'E',outer:['S','T','N','D','R','P'],words:['PET','NET','SET','TEN','DEN','RED','END','PEN','REST','SEND','DENT','RENT','NEST','TEND','STEP','PETS','NETS','PENS','DENS','REND','SPENT','TREND','STERN','PREST','DENTS','RENTS','NESTS','TENDS','TREAD','RENDS']},
+  {center:'I',outer:['T','N','S','G','H','L'],words:['HIT','SIT','TIN','GIN','LIT','HIS','SING','STING','SLING','THIN','SHIN','HITS','SITS','TINS','GIST','HINT','HINTS','STING','LINGS','THING','NIGHT','LIGHT','NIGHT','HINTS','SLING','NIGHTS','LIGHTS','THINGS','STINGS','STING']}
 ];
 var beeSet=null,beeCur='',beeFound=[],beePts=0;
 var BEE_POSITIONS=[[70,10],[130,10],[160,70],[130,130],[70,130],[40,70],[100,70]];
@@ -1331,7 +1332,7 @@ function pmStart(){
   pmPlayer=[];pmSeq.push(Math.floor(Math.random()*9));
   $('pmphase').textContent='Watch carefully...';$('pm-level').textContent=pmLevel;pmCanClick=false;hideMsg('pm-msg');
   var i=0;
-  var litMs=easyModeOn?900:580, gapMs=easyModeOn?500:320, startMs=easyModeOn?700:500;
+  var litMs=easyModeOn?1100:750, gapMs=easyModeOn?600:420, startMs=easyModeOn?900:600;
   function next(){
     if(i>=pmSeq.length){pmCanClick=true;$('pmphase').textContent='Your turn! Repeat the pattern.';return;}
     var ci=pmSeq[i];pmCells[ci].classList.add('lit');

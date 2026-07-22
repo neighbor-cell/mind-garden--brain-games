@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mind Garden — Brain Games for Seniors</title>
+<title>Mind Garden — Brain Games for Seniors | SAIVA × Seniors in STEM</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -289,17 +289,80 @@ body.easy-mode .wbl{width:54px;height:54px;font-size:1.4rem;}
   .wscell{width:32px;height:32px;font-size:.8rem;}
   .sugrid{max-width:320px;}
 }
+/* WORD GUESS (Wordle spin-off) */
+.wg-grid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;max-width:320px;margin:0 auto 1.2rem;perspective:500px;}
+.wg-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.wg-tile{width:56px;height:56px;border:3px solid var(--linen);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;font-family:'Cormorant Garamond',serif;color:var(--ink);background:#fff;transition:background .3s,border-color .3s,transform .1s;text-transform:uppercase;}
+.wg-tile.active{border-color:var(--ink3);}
+.wg-tile.pop{animation:wgpop .1s ease;}
+@keyframes wgpop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.wg-tile.flip{animation:wgflip .4s ease forwards;}
+@keyframes wgflip{0%{transform:scale(1,1)}25%{transform:scale(1,.05)}75%{transform:scale(1,.05)}100%{transform:scale(1,1)}}
+.wg-tile.correct{background:var(--moss);border-color:var(--mossd);color:#fff;}
+.wg-tile.present{background:var(--amber);border-color:var(--amberd);color:#fff;}
+.wg-tile.absent{background:var(--ink3);border-color:var(--ink3);color:#fff;}
+.wg-tile.shake{animation:wgshake .4s ease;}
+@keyframes wgshake{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}100%{transform:translateX(0)}}
+.wg-keyboard{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:.8rem;}
+.wg-krow{display:flex;gap:5px;justify-content:center;}
+.wg-key{min-width:38px;height:52px;border-radius:8px;border:none;background:var(--linen);color:var(--ink);font-size:.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;padding:0 .4rem;}
+.wg-key:hover,.wg-key:focus{background:var(--ink3);color:#fff;outline:2px solid var(--moss);outline-offset:2px;}
+.wg-key.correct{background:var(--moss);color:#fff;}
+.wg-key.present{background:var(--amber);color:#fff;}
+.wg-key.absent{background:var(--ink2);color:#fff;opacity:.6;}
+.wg-key.wide{min-width:58px;font-size:.78rem;}
+.wg-legend{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:.9rem;font-size:.78rem;color:var(--ink2);}
+.wg-legend-item{display:flex;align-items:center;gap:.35rem;}
+.wg-legend-swatch{width:18px;height:18px;border-radius:4px;display:inline-block;}
+
+
+/* NICKNAME SYSTEM */
+.nickname-modal-bg{position:fixed;inset:0;background:rgba(28,23,16,.65);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.nickname-modal-bg.open{display:flex;}
+.nickname-modal{background:var(--paper);border-radius:var(--r);padding:2.2rem;max-width:420px;width:100%;box-shadow:0 8px 48px rgba(28,23,16,.25);text-align:center;}
+.nickname-modal h2{font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:.4rem;color:var(--ink);}
+.nickname-modal p{font-size:.9rem;color:var(--ink3);margin-bottom:1.4rem;line-height:1.5;}
+.nickname-inp{width:100%;font-size:1.2rem;padding:.75rem 1rem;border:2px solid var(--linen);border-radius:var(--rsm);font-family:'Outfit',sans-serif;color:var(--ink);background:#fff;text-align:center;margin-bottom:1rem;}
+.nickname-inp:focus{outline:3px solid var(--moss);border-color:var(--moss);}
+.avatar-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem;}
+.av-opt{width:52px;height:52px;border-radius:50%;border:3px solid var(--linen);font-size:1.6rem;cursor:pointer;background:var(--parchment);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.av-opt:hover,.av-opt:focus{border-color:var(--moss);transform:scale(1.1);outline:2px solid var(--moss);outline-offset:2px;}
+.av-opt.picked{border-color:var(--mossd);background:var(--mossl);box-shadow:0 0 0 3px var(--mossl);}
+.profile-chip{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:20px;padding:.28rem .85rem;font-size:.78rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.4rem;cursor:pointer;transition:background .15s;}
+.profile-chip:hover{background:rgba(255,255,255,.25);}
+.profile-chip .av{font-size:1rem;}
+
+/* COLOR BY NUMBER */
+.cbn-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.cbn-canvas-wrap{position:relative;display:inline-block;border:3px solid var(--linen);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);background:#fff;touch-action:none;}
+.cbn-canvas{display:block;cursor:crosshair;}
+.cbn-palette{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;max-width:520px;}
+.cbn-swatch{width:52px;height:52px;border-radius:10px;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);transition:all .15s;box-shadow:var(--shs);}
+.cbn-swatch:hover{transform:scale(1.1);box-shadow:var(--sh);}
+.cbn-swatch.active{border-color:var(--ink);transform:scale(1.15);box-shadow:0 0 0 3px var(--ink);}
+.cbn-swatch.done{opacity:.45;}
+.cbn-progress{font-size:.82rem;color:var(--ink3);font-weight:600;text-align:center;}
+.cbn-themes{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem;}
+.cbn-theme-btn{padding:.38rem .95rem;border:2px solid var(--linen);border-radius:20px;background:var(--parchment);font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--ink);transition:all .15s;}
+.cbn-theme-btn.on{background:var(--moss);color:#fff;border-color:var(--mossd);}
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to games</a>
 
 <header role="banner">
-  <div class="logo">🌿 Mind <em>Garden</em></div>
+  <div class="logo" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;">
+    <span>🌿 Mind <em>Garden</em></span>
+    <img src="saiva-logo.png" alt="SAIVA logo" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:.9;vertical-align:middle;">
+    <img src="seniors-in-stem-logo.png" alt="Seniors in STEM logo" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:.9;vertical-align:middle;">
+  </div>
   <div class="hdr-right">
     <div class="streak-badge" id="streak-badge" title="Days visited in a row">
       <span class="fire">🔥</span><span id="streak-count">0</span> day streak
     </div>
+    <button class="profile-chip" id="profile-chip" onclick="openNicknameModal()" title="Edit your profile" style="display:none">
+      <span class="av" id="profile-av">🌿</span><span id="profile-name">You</span>
+    </button>
     <button class="sound-btn" id="sound-btn" onclick="toggleSound()" aria-pressed="false">🔇 Sound</button>
     <nav class="a11y-bar" aria-label="Accessibility">
       <div class="fs-wrap" role="group" aria-label="Font size">
@@ -319,7 +382,7 @@ body.easy-mode .wbl{width:54px;height:54px;font-size:1.4rem;}
 
 <div class="hero">
   <h1 id="site-title">Brain Games for Seniors</h1>
-  <p id="site-tagline">Nine free activities to keep your mind sharp. No sign-up, no cost, play anytime on any device.</p>
+  <p id="site-tagline">A free initiative by SAIVA × Seniors in STEM — helping seniors stay mentally sharp through fun, accessible brain games. No sign-up, no cost, play anytime.</p>
   <button class="daily-banner" onclick="showGame('trivia',document.querySelector('[onclick*=trivia]'));loadDailyTrivia();" aria-label="Play today's daily challenge">
     ⭐ Daily Challenge — same puzzle for everyone today!
   </button>
@@ -355,6 +418,8 @@ body.easy-mode .wbl{width:54px;height:54px;font-size:1.4rem;}
     <button class="gnb" onclick="showGame('wordsearch',this)" id="gnb-wordsearch"><span class="gicon">🔍</span><span class="glabel">Word Search</span><span class="gdesc">Find hidden words</span><span class="gbest" id="best-wordsearch"></span></button>
     <button class="gnb" onclick="showGame('pattern',this)" id="gnb-pattern"><span class="gicon">🟡</span><span class="glabel">Pattern Memory</span><span class="gdesc">Repeat the sequence</span><span class="gbest" id="best-pattern"></span></button>
     <button class="gnb" onclick="showGame('crossword',this)" id="gnb-crossword"><span class="gicon">📝</span><span class="glabel">Crossword</span><span class="gdesc">Solve the clues</span><span class="gbest" id="best-crossword"></span></button>
+    <button class="gnb" onclick="showGame('wordguess',this)" id="gnb-wordguess"><span class="gicon">🟩</span><span class="glabel">Word Guess</span><span class="gdesc">Guess the word</span><span class="gbadge">NEW</span><span class="gbest" id="best-wordguess"></span></button>
+    <button class="gnb" onclick="showGame('colornum',this)" id="gnb-colornum"><span class="gicon">🎨</span><span class="glabel">Color by Number</span><span class="gdesc">Tap to paint</span><span class="gbadge">NEW</span><span class="gbest" id="best-colornum"></span></button>
   </nav>
 
   <!-- SUDOKU -->
@@ -557,14 +622,66 @@ body.easy-mode .wbl{width:54px;height:54px;font-size:1.4rem;}
     <div id="cw-msg" class="msg" role="alert" aria-live="polite"></div>
     <div class="clues" id="cw-clues"></div>
   </section>
+  <!-- WORD GUESS -->
+  <section id="panel-wordguess" class="panel" aria-label="Word Guess">
+    <h2 class="ptitle">Word Guess 🟩</h2>
+    <p class="psub">Guess the 5-letter word in 6 tries</p>
+    <button class="read-aloud" onclick="readAloud('wg-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="wg-instr"><strong>How to play:</strong> Type or tap a 5-letter word and press Enter. Green means the letter is correct and in the right spot. Yellow means the letter is in the word but in the wrong spot. Gray means the letter is not in the word. You have 6 tries to guess the word!</div>
+    <div class="wg-legend">
+      <div class="wg-legend-item"><span class="wg-legend-swatch" style="background:var(--moss)"></span> Right letter, right spot</div>
+      <div class="wg-legend-item"><span class="wg-legend-swatch" style="background:var(--amber)"></span> Right letter, wrong spot</div>
+      <div class="wg-legend-item"><span class="wg-legend-swatch" style="background:var(--ink3)"></span> Not in the word</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="wg-wins">0</div><div class="slbl">Wins</div></div>
+      <div class="stat"><div class="snum" id="wg-played">0</div><div class="slbl">Played</div></div>
+      <div class="stat"><div class="snum" id="wg-streak">0</div><div class="slbl">Streak</div></div>
+    </div>
+    <div class="wg-grid" id="wg-grid" role="grid" aria-label="Word guess grid"></div>
+    <div id="wg-msg" class="msg" role="alert" aria-live="polite"></div>
+    <div class="wg-keyboard" id="wg-keyboard" role="group" aria-label="Letter keyboard"></div>
+    <div class="brow" style="margin-top:1.2rem;">
+      <button class="btn bgreen" onclick="wgNewGame()">New word</button>
+    </div>
+    <button class="share-btn" id="wg-share" onclick="shareResult('wordguess')" aria-label="Share your result">📤 Share result</button>
+  </section>
+
+
+  <!-- COLOR BY NUMBER -->
+  <section id="panel-colornum" class="panel" aria-label="Color by Number">
+    <h2 class="ptitle">Color by Number 🎨</h2>
+    <p class="psub">Tap a color, then tap a region to paint it in</p>
+    <button class="read-aloud" onclick="readAloud('cbn-instr')">🔊 Read instructions aloud</button>
+    <div class="instr" id="cbn-instr"><strong>How to play:</strong> First tap a color from the palette below. Then tap any numbered region on the picture to paint it that color. Match the numbers to fill in the whole picture. When all regions are colored correctly, you win!</div>
+    <div class="cbn-themes" role="group" aria-label="Choose a picture">
+      <button class="cbn-theme-btn on" onclick="cbnLoad(0,this)">🌸 Flower</button>
+      <button class="cbn-theme-btn" onclick="cbnLoad(1,this)">🦋 Butterfly</button>
+      <button class="cbn-theme-btn" onclick="cbnLoad(2,this)">🏠 House</button>
+      <button class="cbn-theme-btn" onclick="cbnLoad(3,this)">🌅 Sunset</button>
+    </div>
+    <div class="cbn-wrap">
+      <div class="cbn-canvas-wrap">
+        <canvas id="cbn-canvas" class="cbn-canvas" width="340" height="340" aria-label="Coloring canvas"></canvas>
+      </div>
+      <div class="cbn-progress" id="cbn-progress">Tap a color below to start painting!</div>
+      <div class="cbn-palette" id="cbn-palette" role="group" aria-label="Color palette"></div>
+    </div>
+    <div class="brow">
+      <button class="btn" onclick="cbnReset()">Reset picture</button>
+      <button class="btn bgreen" onclick="cbnLoad(cbnThemeIdx, document.querySelector('.cbn-theme-btn.on'))">New picture</button>
+    </div>
+    <div id="cbn-msg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
 </main>
 
 <footer>
   <div class="footer-btns">
     <button class="btn" onclick="openPrintModal()">🖨️ Print session summary</button>
   </div>
-  <p><strong>Mind Garden</strong> — Created by Aliyna Issac · Seniors in STEM × SAIVA</p>
-  <p style="margin-top:.3rem;">Completely free. No login needed. Share the link with anyone!</p>
+  <p><strong>Mind Garden</strong> — A <strong>SAIVA × Seniors in STEM</strong> initiative · Created by Aliyna Issac to support cognitive health in older adults.</p>
+  <p style="margin-top:.3rem;" id="footer-free">No login needed. Share with a senior you care about!</p>
+  <p style="margin-top:.4rem;font-size:.7rem;"><a href="https://saiva.org" target="_blank" rel="noopener" style="color:var(--ink3);text-decoration:underline;">saiva.org</a> · <a href="https://www.instagram.com/seniorsinstem/" target="_blank" rel="noopener" style="color:var(--ink3);text-decoration:underline;">📸 @seniorsinstem</a></p>
 </footer>
 
 <!-- PRINT MODAL -->
@@ -621,6 +738,8 @@ function initContinueBanner(){
   if(!lastGame)return;
   var names={
     sudoku:{icon:'🔢',label:'Sudoku'}, memory:{icon:'🃏',label:'Memory Match'},
+    wordguess:{icon:'🟩',label:'Word Guess'},
+    colornum:{icon:'🎨',label:'Color by Number'},
     trivia:{icon:'💡',label:'Trivia'}, math:{icon:'🧮',label:'Math Puzzles'},
     words:{icon:'🔤',label:'Word Builder'}, bee:{icon:'🐝',label:'Spelling Bee'},
     wordsearch:{icon:'🔍',label:'Word Search'}, pattern:{icon:'🟡',label:'Pattern Memory'},
@@ -823,7 +942,7 @@ trackSession();
 // ===================== BEST SCORES =====================
 function saveBest(game,val){
   var cur=lsj('mg_best')||{};
-  if(cur[game]===undefined||val<cur[game]||(game==='math'&&val>cur[game])||(game==='trivia'&&val>cur[game])||(game==='words'&&val>cur[game])||(game==='bee'&&val>cur[game])||(game==='pattern'&&val>cur[game])){
+  if(cur[game]===undefined||val<cur[game]||(game==='math'&&val>cur[game])||(game==='trivia'&&val>cur[game])||(game==='words'&&val>cur[game])||(game==='bee'&&val>cur[game])||(game==='pattern'&&val>cur[game])||game==='wordguess'){
     cur[game]=val;lsj('mg_best',cur);
   }
   updateBadges();
@@ -831,13 +950,14 @@ function saveBest(game,val){
 function getBest(game){var d=lsj('mg_best')||{};return d[game]!==undefined?d[game]:null;}
 function updateBadges(){
   var d=lsj('mg_best')||{};
-  var map={sudoku:'sudoku',memory:'memory',trivia:'trivia',math:'math',words:'words',bee:'bee',wordsearch:'wordsearch',pattern:'pattern',crossword:'crossword'};
+  var map={sudoku:'sudoku',memory:'memory',trivia:'trivia',math:'math',words:'words',bee:'bee',wordsearch:'wordsearch',pattern:'pattern',crossword:'crossword',wordguess:'wordguess',colornum:'colornum'};
   Object.keys(map).forEach(function(g){
     var el=$('best-'+g);if(!el)return;
     var v=d[g];
     if(v===undefined){el.textContent='';return;}
     if(g==='memory')el.textContent='Best: '+v+' moves';
     else if(g==='pattern')el.textContent='Best: level '+v;
+    else if(g==='wordguess')el.textContent='Best: '+v+' tries';
     else el.textContent='Best: '+v;
   });
 }
@@ -1587,7 +1707,7 @@ var LANGS={
 var T={
   // site title area
   siteTagline:{
-    en:'Nine free activities to keep your mind sharp. No sign-up, no cost, play anytime on any device.',
+    en:'A free initiative by SAIVA × Seniors in STEM — helping seniors stay mentally sharp through fun, accessible brain games. No sign-up, no cost.',
     es:'Nueve actividades gratuitas para mantener la mente activa. Sin registro ni costo.',
     fr:'Neuf activités gratuites pour garder l\'esprit alerte. Sans inscription ni frais.',
     de:'Neun kostenlose Aktivitäten für einen aktiven Geist. Keine Anmeldung erforderlich.',
@@ -1910,8 +2030,8 @@ var T={
     downLabel:{en:'Down',es:'Vertical',fr:'Vertical',de:'Senkrecht',zh:'纵向',ar:'عمودي',pt:'Vertical',ru:'По вертикали',ja:'縦',hi:'लंबवत'}
   },
   footer:{
-    credit:{en:'Created by Aliyna Issac · Seniors in STEM × SAIVA',es:'Creado por Aliyna Issac · Seniors in STEM × SAIVA',fr:'Créé par Aliyna Issac · Seniors in STEM × SAIVA',de:'Erstellt von Aliyna Issac · Seniors in STEM × SAIVA',zh:'由 Aliyna Issac 创建 · Seniors in STEM × SAIVA',ar:'أُنشئ بواسطة Aliyna Issac · Seniors in STEM × SAIVA',pt:'Criado por Aliyna Issac · Seniors in STEM × SAIVA',ru:'Создано Aliyna Issac · Seniors in STEM × SAIVA',ja:'Aliyna Issac 制作 · Seniors in STEM × SAIVA',hi:'Aliyna Issac द्वारा बनाया गया · Seniors in STEM × SAIVA'},
-    free:{en:'Completely free. No login needed. Share the link with anyone!',es:'Completamente gratis. Sin registro. ¡Comparte el enlace!',fr:'Entièrement gratuit. Sans connexion. Partagez le lien!',de:'Kostenlos. Kein Login. Link teilen!',zh:'完全免费。无需登录。分享链接！',ar:'مجاني تماماً. بدون تسجيل. شارك الرابط!',pt:'Completamente gratuito. Sem login. Compartilhe o link!',ru:'Полностью бесплатно. Без регистрации. Поделитесь ссылкой!',ja:'完全無料。ログイン不要。リンクをシェアしよう！',hi:'बिल्कुल मुफ्त। कोई लॉगिन नहीं। लिंक साझा करें!'}
+    credit:{en:'A SAIVA × Seniors in STEM initiative · Created by Aliyna Issac',es:'Creado por Aliyna Issac · Seniors in STEM × SAIVA',fr:'Créé par Aliyna Issac · Seniors in STEM × SAIVA',de:'Erstellt von Aliyna Issac · Seniors in STEM × SAIVA',zh:'由 Aliyna Issac 创建 · Seniors in STEM × SAIVA',ar:'أُنشئ بواسطة Aliyna Issac · Seniors in STEM × SAIVA',pt:'Criado por Aliyna Issac · Seniors in STEM × SAIVA',ru:'Создано Aliyna Issac · Seniors in STEM × SAIVA',ja:'Aliyna Issac 制作 · Seniors in STEM × SAIVA',hi:'Aliyna Issac द्वारा बनाया गया · Seniors in STEM × SAIVA'},
+    free:{en:'Completely free. No login needed. Share with a senior you care about!',es:'Completamente gratis. Sin registro. ¡Comparte el enlace!',fr:'Entièrement gratuit. Sans connexion. Partagez le lien!',de:'Kostenlos. Kein Login. Link teilen!',zh:'完全免费。无需登录。分享链接！',ar:'مجاني تماماً. بدون تسجيل. شارك الرابط!',pt:'Completamente gratuito. Sem login. Compartilhe o link!',ru:'Полностью бесплатно. Без регистрации. Поделитесь ссылкой!',ja:'完全無料。ログイン不要。リンクをシェアしよう！',hi:'बिल्कुल मुफ्त। कोई लॉगिन नहीं। लिंक साझा करें!'}
   }
 };
 
@@ -2075,7 +2195,7 @@ function applyLang(){
   // Footer
   var fps=document.querySelectorAll('footer p');
   if(fps[0])fps[0].innerHTML='<strong>Mind Garden</strong> — '+(T.footer.credit[curLang]||T.footer.credit.en);
-  if(fps[1])fps[1].textContent=T.footer.free[curLang]||T.footer.free.en;
+  var freeEl=$('footer-free');if(freeEl)freeEl.textContent=T.footer.free[curLang]||T.footer.free.en;
 
   // Print modal games played label
   var pt=$('print-content');
@@ -2101,6 +2221,541 @@ function applyLang(){
   initDailyGame();
   applyLang();
 })();
+var WL_WORDS=["ABOUT","ABOVE","AFTER","AGAIN","AIRED","ALIVE","ALONG","ANGEL","ANGER","ANKLE","ANNEX","APART","APPLE","APPLY","AROSE","ARROW","ATLAS","AVAIL","AVOID","AWARD","AWARE","BADLY","BAKER","BASES","BASIC","BASIS","BEACH","BEGAN","BEGIN","BEING","BELOW","BENCH","BILLY","BIRDS","BLACK","BLADE","BLAND","BLANK","BLAST","BLEED","BLEND","BLESS","BLIND","BLOCK","BLOOD","BLOOM","BLOWN","BLUNT","BLUSH","BOARD","BONUS","BOOST","BOOTS","BOXER","BRACE","BRAIN","BRAKE","BRAND","BRAVE","BREAD","BRING","BROKE","BROOK","BROWN","BRUNT","BRUSH","BUILD","BUILT","BULLY","BUNCH","BURNS","BUYER","CABIN","CABLE","CAMEL","CAMPS","CANDY","CARRY","CATCH","CAUSE","CEDAR","CELLS","CHAIN","CHAIR","CHALK","CHARM","CHASE","CHECK","CHEEK","CHEER","CHESS","CHEST","CHICK","CHILD","CHINA","CHOIR","CHOSE","CIVIC","CIVIL","CLAIM","CLAMP","CLANK","CLASP","CLASS","CLEAN","CLEAR","CLERK","CLICK","CLIFF","CLIMB","CLING","CLOCK","CLONE","CLOSE","CLOTH","CLOUD","COACH","COAST","COINS","COLOR","COMET","COMIC","COMMA","CORAL","COUGH","COULD","COUNT","COURT","COVER","CRACK","CRAFT","CRANE","CRASH","CRAZY","CREAM","CREEK","CREPT","CRISP","CROSS","CROWD","CROWN","CRUSH","CRUST","CURLY","CURVE","CYCLE","DAILY","DAISY","DANCE","DECAY","DELAY","DEPOT","DEPTH","DERBY","DINER","DIRTY","DISCO","DITCH","DIVER","DIZZY","DODGE","DOUGH","DOWEL","DRAFT","DRAIN","DRAMA","DRANK","DRAWL","DREAM","DRINK","DRIVE","DROVE","DRYER","DUSKY","DUSTY","DWARF","EAGLE","EARLY","EARTH","EIGHT","ELBOW","EMBER","ENJOY","ENTER","ENTRY","EQUAL","EQUIP","ESSAY","ETHOS","EVERY","EXACT","EXTRA","FAINT","FAITH","FALLS","FALSE","FANCY","FANGS","FEAST","FELLA","FENCE","FERRY","FETCH","FEVER","FEWER","FIELD","FIERY","FIFTH","FIFTY","FIGHT","FINAL","FIRST","FLAIR","FLAME","FLASH","FLASK","FLOCK","FLOOD","FLOOR","FLOUR","FLOWN","FLUID","FLUSH","FLUTE","FOCUS","FOGGY","FOLLY","FORCE","FORGE","FORTE","FORUM","FOUND","FRAIL","FRAME","FRANK","FRAUD","FRESH","FRONT","FROST","FULLY","FUNGI","FUNKY","FURRY","FUZZY","GATED","GAUZE","GAVEL","GIRTH","GIVEN","GLAND","GLARE","GLASS","GLEAM","GLIDE","GLOOM","GLOSS","GLOVE","GOING","GRACE","GRASP","GRASS","GRATE","GRAVE","GRAZE","GREET","GREYS","GRIEF","GRILL","GRIND","GROAN","GROPE","GROSS","GROUP","GROUT","GROVE","GROWL","GRUEL","GRUFF","GRUMP","GUARD","GUIDE","GUILE","GULCH","GUSTO","GUSTY","HAPPY","HARDY","HARSH","HASTE","HAUNT","HAVEN","HAZEL","HEADY","HEARD","HEART","HEAVY","HEDGE","HEIST","HERBS","HILLY","HINGE","HIPPO","HOIST","HOLLY","HONEY","HUMOR","HURRY","HUSKY","HYENA","IDEAL","IDIOM","IDIOT","IDYLL","IMAGE","INBOX","INLET","INNER","INPUT","INTER","INTRO","ISSUE","ITCHY","IVORY","JAZZY","JEWEL","JOKER","JOLLY","JUICE","JUICY","JUMBO","JUMPY","KARMA","KAYAK","KAZOO","KEYED","KHAKI","KNACK","KNEEL","KNELT","KNIFE","KNOWN","KUDOS","LABEL","LANCE","LANKY","LAPEL","LARGE","LASER","LATCH","LATER","LATHE","LATTE","LAUGH","LAYER","LAZAR","LEAFY","LEARN","LEASE","LEAST","LEAVE","LEGAL","LEMON","LEMUR","LEVEL","LIGHT","LILAC","LINEN","LINER","LIVER","LLAMA","LOCAL","LODGE","LOGIC","LOGIN","LOOSE","LORRY","LOVER","LOWER","LUCKY","LUMPY","LUNAR","LYRIC","MAGIC","MAJOR","MAKER","MANGO","MANOR","MAPLE","MATCH","MAYOR","MEDAL","MELON","MERCY","MERGE","MESSY","MIGHT","MINOR","MINUS","MIRTH","MISER","MISTY","MIXED","MODEL","MONEY","MONTH","MOOSE","MORAL","MOSSY","MOTIF","MOTOR","MOUND","MOUNT","MOUTH","MOVED","MUDDY","MULCH","MUMMY","MURKY","MUSHY","MUSIC","MYRRH","NAIVE","NANNY","NASTY","NAVAL","NERVY","NEVER","NEWLY","NIGHT","NINJA","NOBLE","NOISY","NORTH","NOTCH","NOVEL","NUDGE","NUTTY","NYMPH","OAKEN","OCCUR","OCEAN","OFTEN","OLIVE","OMBRE","ONION","ONSET","OPERA","OPTIC","ORDER","OTHER","OUTER","OXIDE","OZONE","PADDY","PAINT","PAIRS","PANDA","PANIC","PAPAL","PAPER","PARSE","PARTY","PASTA","PATCH","PAUSE","PEACE","PEACH","PEARL","PECAN","PEDAL","PENNY","PESKY","PETTY","PHASE","PHONE","PHOTO","PIANO","PIXEL","PLACE","PLAID","PLAIN","PLANE","PLANT","PLATE","PLAZA","PLEAS","PLUCK","PLUMB","PLUME","PLUNK","PLUSH","POACH","POINT","POKER","POLAR","POLKA","POPPY","PORCH","POSSE","POUCH","POULT","POWER","PRESS","PRICE","PRIDE","PRIME","PRIMP","PRINT","PRIOR","PRISM","PRIZE","PROBE","PRONE","PROOF","PROSE","PROUD","PROVE","PROXY","PRUDE","PRUNE","PSALM","PULSE","PUNCH","PUPIL","PURSE","QUEEN","QUEST","QUEUE","QUIRK","QUOTA","QUOTE","RABBI","RADAR","RADIO","RAINY","RAISE","RALLY","RANCH","RAPID","RATIO","REACH","READY","REALM","REBEL","RECAP","RELAX","REPAY","REPLY","RESET","RIGID","RIPEN","RISKY","RIVAL","RIVER","ROAST","ROBIN","ROCKY","RODEO","ROUGE","ROUGH","ROUND","ROWDY","RUGBY","RULER","RURAL","RUSTY","SADLY","SAINT","SATIN","SAUCE","SAUNA","SAVOR","SAVVY","SCALD","SCALP","SCALY","SCANT","SCARY","SCENE","SCONE","SCOOP","SCOPE","SCORE","SCOUR","SCOUT","SCRAM","SCRAP","SCRUB","SEEDY","SEIZE","SENSE","SERVE","SEVEN","SHARD","SHARE","SHARP","SHEER","SHELF","SHIFT","SHORE","SHORT","SHOUT","SHOWY","SHRUG","SINCE","SIXTH","SIXTY","SIZED","SKILL","SKIMP","SKULL","SKUNK","SLANT","SLATE","SLEEK","SLEEP","SLEET","SLICK","SLIDE","SLOPE","SLOTH","SLUMP","SMART","SMEAR","SMELL","SMILE","SMOKY","SNACK","SNAIL","SNAKE","SNAKY","SNARE","SNEAK","SNIFF","SNORT","SNOWY","SOBER","SOGGY","SOLAR","SOLID","SOLVE","SORRY","SOUND","SOUTH","SPACE","SPADE","SPARE","SPARK","SPECK","SPEED","SPEND","SPICY","SPILL","SPINE","SPOIL","SPOOK","SPOON","SPORT","SPRAY","SQUAD","SQUAT","SQUID","STACK","STAGE","STAIN","STAIR","STAKE","STALE","STALL","STAMP","STAND","STARK","START","STATE","STAYS","STEAK","STEAM","STEEL","STEEP","STEER","STERN","STIFF","STILL","STOCK","STOMP","STONE","STOOD","STOOL","STORY","STOUT","STRAP","STRAW","STRAY","STRIP","STUCK","STUDY","STUMP","STUNG","SUGAR","SUPER","SURGE","SWAMP","SWEAR","SWEAT","SWEEP","SWEET","SWEPT","SWIFT","SWIRL","SWOOP","SWORD","SWORN","SYNTH","SYRUP","TABBY","TACKY","TALON","TANGO","TARDY","TASTY","TAUNT","TAWNY","TEASE","TEMPT","TENSE","TENTH","TEPID","THANK","THEME","THERE","THINK","THORN","THOSE","THREW","THROB","THROW","TIARA","TIDAL","TIGER","TIMID","TIPSY","TIRED","TITAN","TOAST","TODDY","TOKEN","TORSO","TOTAL","TOUCH","TOUGH","TOWEL","TOXIC","TRACE","TRACK","TRADE","TRAIN","TRAMP","TRAPS","TRASH","TREAD","TRIAL","TRICK","TRIED","TROOP","TROUT","TRUCK","TRULY","TRUNK","TRYST","TULIP","TUMOR","TUNER","TUNIC","TUTOR","TWEED","TWICE","TWIST","TYING","UDDER","ULCER","ULTRA","UNCLE","UNDUE","UNFIT","UNION","UNTIL","UPSET","USING","USUAL","USURP","UTTER","VALOR","VAUNT","VERSE","VICAR","VIGIL","VIOLA","VIRAL","VIRUS","VISIT","VISOR","VISTA","VITAL","VIVID","VOCAL","VODKA","VOICE","VOMIT","VOTER","VOUCH","WAFER","WAGER","WALTZ","WANNA","WASTE","WATCH","WATER","WEARY","WEAVE","WEDGE","WEEDY","WEIGH","WEIRD","WELLS","WHACK","WHALE","WHEAT","WHEEL","WHERE","WHICH","WHIFF","WHILE","WHIRL","WHOLE","WHOSE","WIDER","WINDY","WITCH","WITTY","WORLD","WORRY","WORSE","WORST","WORTH","WOUND","WRATH","WRIST","WRITE","WRONG","XENON","YACHT","YEARN","YIELD","YOUNG","YOUTH","ZEBRA","ZESTY","ZIPPY","ZONAL"];
+// ===================== WORD GUESS =====================
+var wgAnswer='',wgRow=0,wgCol=0,wgBoard=[],wgDone=false,wgWins=0,wgPlayed=0,wgStreak=0;
+var WG_KEYS=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','⌫']];
+
+function wgNewGame(){
+  var saved=lsj('mg_wg_stats')||{wins:0,played:0,streak:0};
+  wgWins=saved.wins;wgPlayed=saved.played;wgStreak=saved.streak;
+  $('wg-wins').textContent=wgWins;$('wg-played').textContent=wgPlayed;$('wg-streak').textContent=wgStreak;
+  wgAnswer=WL_WORDS[Math.floor(Math.random()*WL_WORDS.length)];
+  wgRow=0;wgCol=0;wgDone=false;wgBoard=[];
+  for(var r=0;r<6;r++){wgBoard.push(['','','','','']);}
+  hideMsg('wg-msg');$('wg-share').classList.remove('show');
+  wgRenderGrid();wgRenderKeyboard();
+}
+
+function wgRenderGrid(){
+  var g=$('wg-grid');g.innerHTML='';
+  for(var r=0;r<6;r++){
+    var row=document.createElement('div');row.className='wg-row';row.setAttribute('role','row');
+    for(var c=0;c<5;c++){
+      var tile=document.createElement('div');tile.className='wg-tile';
+      tile.id='wg-'+r+'-'+c;
+      tile.textContent=wgBoard[r][c];
+      tile.setAttribute('role','gridcell');
+      row.appendChild(tile);
+    }
+    g.appendChild(row);
+  }
+}
+
+function wgRenderKeyboard(){
+  var kb=$('wg-keyboard');kb.innerHTML='';
+  WG_KEYS.forEach(function(row){
+    var krow=document.createElement('div');krow.className='wg-krow';
+    row.forEach(function(key){
+      var btn=document.createElement('button');
+      btn.className='wg-key'+(key==='ENTER'||key==='⌫'?' wide':'');
+      btn.textContent=key;btn.dataset.key=key;
+      btn.setAttribute('aria-label',key==='⌫'?'Delete':key);
+      btn.addEventListener('click',function(){wgInput(this.dataset.key);});
+      btn.id='wgk-'+key;
+      krow.appendChild(btn);
+    });
+    kb.appendChild(krow);
+  });
+}
+
+function wgInput(key){
+  if(wgDone)return;
+  if(key==='⌫'||key==='BACKSPACE'){
+    if(wgCol>0){wgCol--;wgBoard[wgRow][wgCol]='';wgUpdateTile(wgRow,wgCol,'','');}
+    return;
+  }
+  if(key==='ENTER'){wgSubmit();return;}
+  if(key.length===1&&key>='A'&&key<='Z'){
+    if(wgCol<5){
+      wgBoard[wgRow][wgCol]=key;
+      wgUpdateTile(wgRow,wgCol,key,'pop');
+      wgCol++;
+    }
+  }
+}
+
+function wgUpdateTile(r,c,letter,animClass){
+  var tile=$('wg-'+r+'-'+c);
+  if(!tile)return;
+  tile.textContent=letter;
+  if(animClass){
+    tile.classList.add(animClass);
+    setTimeout(function(){tile.classList.remove(animClass);},200);
+  }
+}
+
+function wgSubmit(){
+  if(wgCol<5){
+    // shake the row
+    for(var c=0;c<5;c++){var t=$('wg-'+wgRow+'-'+c);if(t){t.classList.add('shake');setTimeout((function(tt){return function(){tt.classList.remove('shake');};})(t),400);}}
+    showMsg('wg-msg','no','Not enough letters — type a 5-letter word!');
+    return;
+  }
+  var guess=wgBoard[wgRow].join('');
+  if(WL_WORDS.indexOf(guess)===-1){
+    for(var c=0;c<5;c++){var t=$('wg-'+wgRow+'-'+c);if(t){t.classList.add('shake');setTimeout((function(tt){return function(){tt.classList.remove('shake');};})(t),400);}}
+    showMsg('wg-msg','no','Not in our word list — try a different word!');
+    return;
+  }
+  hideMsg('wg-msg');
+  // Score the guess
+  var result=wgScore(guess,wgAnswer);
+  var keyColors={};
+  // Flip tiles with delay
+  for(var c=0;c<5;c++){
+    (function(col,cls){
+      var tile=$('wg-'+wgRow+'-'+col);
+      setTimeout(function(){
+        tile.style.transition='transform .3s';
+        tile.classList.add('flip');
+        setTimeout(function(){tile.classList.add(cls);tile.classList.remove('flip');},200);
+      },col*120);
+    })(c, result[c]);
+    // track best key color
+    var k=guess[c];var existing=keyColors[k];
+    if(!existing||existing==='absent'||(existing==='present'&&result[c]==='correct'))keyColors[k]=result[c];
+  }
+  // Update keyboard after reveal finishes
+  setTimeout(function(){
+    Object.keys(keyColors).forEach(function(k){
+      var kbtn=$('wgk-'+k);
+      if(!kbtn)return;
+      if(keyColors[k]==='correct'){kbtn.className='wg-key correct';}
+      else if(keyColors[k]==='present'&&!kbtn.classList.contains('correct')){kbtn.className='wg-key present';}
+      else if(keyColors[k]==='absent'&&!kbtn.classList.contains('correct')&&!kbtn.classList.contains('present')){kbtn.className='wg-key absent';}
+    });
+  },5*120+300);
+  wgRow++;wgCol=0;
+  var won=result.every(function(r){return r==='correct';});
+  setTimeout(function(){
+    if(won){
+      wgDone=true;
+      showMsg('wg-msg','ok','You got it! The word was '+wgAnswer+'. Well done!');
+      playTone(659,.4,.12);
+      wgPlayed++;wgWins++;wgStreak++;
+      lsj('mg_wg_stats',{wins:wgWins,played:wgPlayed,streak:wgStreak});
+      $('wg-wins').textContent=wgWins;$('wg-played').textContent=wgPlayed;$('wg-streak').textContent=wgStreak;
+      var emojis=Array(wgRow+1).join('🟩');
+      shareData['wordguess']='🟩 Word Guess\nGot it in '+wgRow+' '+(wgRow===1?'try':'tries')+'!\n'+emojis;
+      $('wg-share').classList.add('show');
+      logGame('Word Guess',wgRow+' tries');saveBest('wordguess',wgRow);
+    } else if(wgRow>=6){
+      wgDone=true;
+      showMsg('wg-msg','no','The word was '+wgAnswer+'. Try a new game!');
+      wgPlayed++;wgStreak=0;
+      lsj('mg_wg_stats',{wins:wgWins,played:wgPlayed,streak:wgStreak});
+      $('wg-played').textContent=wgPlayed;$('wg-streak').textContent=wgStreak;
+    }
+  },5*120+350);
+}
+
+function wgScore(guess,answer){
+  var result=['absent','absent','absent','absent','absent'];
+  var ansArr=answer.split('');
+  var used=[false,false,false,false,false];
+  // First pass: correct
+  for(var i=0;i<5;i++){
+    if(guess[i]===ansArr[i]){result[i]='correct';used[i]=true;}
+  }
+  // Second pass: present
+  for(var i=0;i<5;i++){
+    if(result[i]==='correct')continue;
+    for(var j=0;j<5;j++){
+      if(!used[j]&&guess[i]===ansArr[j]){result[i]='present';used[j]=true;break;}
+    }
+  }
+  return result;
+}
+
+// Physical keyboard support
+document.addEventListener('keydown',function(e){
+  if(!$('panel-wordguess').classList.contains('active'))return;
+  var k=e.key.toUpperCase();
+  if(k==='ENTER'||k==='BACKSPACE'||k==='⌫'||(k.length===1&&k>='A'&&k<='Z')){
+    e.preventDefault();
+    wgInput(k==='BACKSPACE'?'⌫':k);
+  }
+});
+
+wgNewGame();
+
+// ===================== COLOR BY NUMBER =====================
+var cbnThemeIdx=0, cbnActiveColor=null, cbnUserColors={}, cbnCtx=null, cbnCanvas=null, cbnDpr=1;
+
+var CBN_PALETTE=[
+  {n:1, hex:'#E53935', label:'Red'},
+  {n:2, hex:'#FB8C00', label:'Orange'},
+  {n:3, hex:'#FDD835', label:'Yellow'},
+  {n:4, hex:'#43A047', label:'Green'},
+  {n:5, hex:'#1E88E5', label:'Blue'},
+  {n:6, hex:'#8E24AA', label:'Purple'},
+  {n:7, hex:'#F48FB1', label:'Pink'},
+  {n:8, hex:'#795548', label:'Brown'},
+  {n:9, hex:'#90A4AE', label:'Gray'},
+  {n:0, hex:'#87CEEB', label:'Sky Blue'}
+];
+
+// IMPROVED THEMES: background regions listed FIRST so foreground shapes take click priority
+// Regions checked in FORWARD order (index 0 = lowest priority = background)
+var CBN_THEMES=[
+  {
+    name:'Flower',
+    bg:'#E3F2FD',
+    regions:[
+      {n:0,label:'Sky',poly:[[0,0],[340,0],[340,340],[0,340]]},
+      {n:4,label:'Stem',poly:[[158,185],[182,185],[182,310],[158,310]]},
+      {n:4,label:'Leaf L',poly:[[158,235],[110,265],[100,305],[130,310],[158,285]]},
+      {n:4,label:'Leaf R',poly:[[182,235],[230,265],[240,305],[210,310],[182,285]]},
+      {n:7,label:'Petal 1',poly:[[188,155],[180,112],[170,70],[160,112],[152,155]]},
+      {n:7,label:'Petal 2',poly:[[179,170],[211,142],[243,112],[201,124],[161,139]]},
+      {n:7,label:'Petal 3',poly:[[161,170],[201,185],[243,197],[211,167],[179,139]]},
+      {n:7,label:'Petal 4',poly:[[152,155],[160,197],[170,240],[180,197],[188,155]]},
+      {n:7,label:'Petal 5',poly:[[161,139],[128,167],[96,197],[138,185],[179,170]]},
+      {n:7,label:'Petal 6',poly:[[179,139],[138,124],[96,112],[128,142],[161,170]]},
+      {n:3,label:'Center',poly:[[170,125],[185,129],[195,140],[200,155],[195,170],[185,180],[170,185],[155,180],[144,170],[140,155],[144,140],[155,129]]}
+    ]
+  },
+  {
+    name:'Butterfly',
+    bg:'#F1F8E9',
+    regions:[
+      {n:0,label:'BG',poly:[[0,0],[340,0],[340,340],[0,340]]},
+      {n:5,label:'Wing TL',poly:[[160,120],[70,40],[20,110],[60,170],[160,175]]},
+      {n:5,label:'Wing TR',poly:[[180,120],[270,40],[320,110],[280,170],[180,175]]},
+      {n:3,label:'Wing BL',poly:[[160,175],[60,170],[40,240],[130,260],[160,215]]},
+      {n:3,label:'Wing BR',poly:[[180,175],[280,170],[300,240],[210,260],[180,215]]},
+      {n:2,label:'Spot TL',poly:[[100,85],[114,90],[120,105],[114,119],[100,125],[85,119],[80,105],[85,90]]},
+      {n:2,label:'Spot TR',poly:[[240,85],[254,90],[260,105],[254,119],[240,125],[225,119],[220,105],[225,90]]},
+      {n:8,label:'Body',poly:[[170,105],[175,114],[178,140],[180,175],[178,210],[175,235],[170,245],[165,235],[161,210],[160,175],[161,140],[165,114]]},
+      {n:8,label:'Ant L',poly:[[165,108],[140,55],[133,50],[145,58],[168,108]]},
+      {n:8,label:'Ant R',poly:[[175,108],[200,55],[207,50],[195,58],[172,108]]}
+    ]
+  },
+  {
+    name:'House',
+    bg:'#FFF8E1',
+    regions:[
+      {n:5,label:'Sky',poly:[[0,0],[340,0],[340,190],[0,190]]},
+      {n:4,label:'Grass',poly:[[0,270],[340,270],[340,340],[0,340]]},
+      {n:2,label:'Wall',poly:[[60,190],[280,190],[280,270],[60,270]]},
+      {n:1,label:'Roof',poly:[[40,195],[170,85],[300,195]]},
+      {n:8,label:'Chimney',poly:[[195,85],[215,85],[215,140],[195,140]]},
+      {n:8,label:'Door',poly:[[143,215],[197,215],[197,270],[143,270]]},
+      {n:3,label:'Win L',poly:[[75,205],[125,205],[125,255],[75,255]]},
+      {n:3,label:'Win R',poly:[[215,205],[265,205],[265,255],[215,255]]},
+      {n:9,label:'Path',poly:[[143,270],[197,270],[215,340],[125,340]]},
+      {n:3,label:'Sun',poly:[[280,30],[295,34],[305,45],[310,60],[305,75],[295,85],[280,90],[265,85],[254,75],[250,60],[254,45],[265,34]]},
+      {n:0,label:'Cloud',poly:[[40,50],[100,40],[130,55],[110,70],[50,70]]}
+    ]
+  },
+  {
+    name:'Sunset',
+    bg:'#FFF3E0',
+    regions:[
+      {n:2,label:'Sky Top',poly:[[0,0],[340,0],[340,80],[0,80]]},
+      {n:3,label:'Sky Mid',poly:[[0,80],[340,80],[340,160],[0,160]]},
+      {n:7,label:'Sky Low',poly:[[0,160],[340,160],[340,220],[0,220]]},
+      {n:5,label:'Water',poly:[[0,220],[340,220],[340,340],[0,340]]},
+      {n:8,label:'Trunk L',poly:[[30,175],[50,175],[50,340],[30,340]]},
+      {n:4,label:'Tree L',poly:[[0,80],[90,80],[55,175],[25,175]]},
+      {n:8,label:'Trunk R',poly:[[290,175],[310,175],[310,340],[290,340]]},
+      {n:4,label:'Tree R',poly:[[250,80],[340,80],[315,175],[285,175]]},
+      {n:1,label:'Sun',poly:[[170,75],[187,78],[201,88],[211,102],[215,120],[211,137],[201,151],[187,161],[170,165],[152,161],[138,151],[128,137],[125,120],[128,102],[138,88],[152,78]]},
+      {n:1,label:'Reflection',poly:[[170,235],[177,236],[184,240],[188,247],[190,255],[188,262],[184,269],[177,273],[170,275],[162,273],[155,269],[151,262],[150,255],[151,247],[155,240],[162,236]]}
+    ]
+  }
+];
+
+
+function cbnInit(){
+  cbnCanvas=$('cbn-canvas');
+  if(!cbnCanvas)return;
+  cbnCtx=cbnCanvas.getContext('2d');
+  cbnDpr=window.devicePixelRatio||1;
+  var SIZE=340;
+  cbnCanvas.width=SIZE*cbnDpr;
+  cbnCanvas.height=SIZE*cbnDpr;
+  cbnCanvas.style.width=SIZE+'px';
+  cbnCanvas.style.height=SIZE+'px';
+  cbnCtx.scale(cbnDpr,cbnDpr);
+  cbnCanvas.addEventListener('click',cbnHandleClick);
+  cbnCanvas.addEventListener('touchend',function(e){
+    e.preventDefault();
+    var t=e.changedTouches[0];
+    cbnHandleClick(t);
+  },{passive:false});
+  cbnLoad(0,document.querySelector('.cbn-theme-btn.on'));
+}
+
+function cbnLoad(idx,el){
+  cbnThemeIdx=idx;
+  document.querySelectorAll('.cbn-theme-btn').forEach(function(b){b.classList.remove('on');});
+  if(el)el.classList.add('on');
+  cbnUserColors={};
+  cbnActiveColor=null;
+  cbnBuildPalette();
+  cbnDraw();
+  hideMsg('cbn-msg');
+  $('cbn-progress').textContent='Tap a color below, then tap a numbered region to paint it!';
+}
+
+function cbnReset(){
+  cbnUserColors={};
+  cbnActiveColor=null;
+  document.querySelectorAll('.cbn-swatch').forEach(function(s){s.classList.remove('done','active');});
+  cbnDraw();
+  hideMsg('cbn-msg');
+  $('cbn-progress').textContent='Tap a color below, then tap a numbered region to paint it!';
+}
+
+function cbnBuildPalette(){
+  var theme=CBN_THEMES[cbnThemeIdx];
+  var usedNums={};
+  theme.regions.forEach(function(r){usedNums[r.n]=true;});
+  var pal=$('cbn-palette');pal.innerHTML='';
+  CBN_PALETTE.forEach(function(c){
+    if(!usedNums[c.n])return;
+    var sw=document.createElement('button');
+    sw.className='cbn-swatch';
+    sw.style.background=c.hex;
+    sw.textContent=c.n;
+    sw.style.color=(c.n===3||c.n===0)?'#333':'#fff';
+    sw.setAttribute('aria-label',c.label+' — color number '+c.n);
+    sw.setAttribute('aria-pressed','false');
+    sw.dataset.colorNum=c.n;
+    sw.addEventListener('click',function(){cbnSelectColor(c.n,this);});
+    sw.id='cbn-sw-'+c.n;
+    pal.appendChild(sw);
+  });
+}
+
+function cbnSelectColor(n,el){
+  cbnActiveColor=n;
+  document.querySelectorAll('.cbn-swatch').forEach(function(s){
+    s.classList.remove('active');
+    s.setAttribute('aria-pressed','false');
+  });
+  el.classList.add('active');
+  el.setAttribute('aria-pressed','true');
+  var c=CBN_PALETTE.find(function(c){return c.n===n;});
+  $('cbn-progress').textContent=(c?c.label:'Color '+n)+' selected — now tap a region!';
+  hideMsg('cbn-msg');
+}
+
+function cbnHandleClick(e){
+  if(cbnActiveColor===null){
+    showMsg('cbn-msg','no','Pick a color from the palette first!');
+    return;
+  }
+  var rect=cbnCanvas.getBoundingClientRect();
+  // Correct for retina: getBoundingClientRect gives CSS pixels, which is what we want
+  var x=(e.clientX-rect.left);
+  var y=(e.clientY-rect.top);
+  var theme=CBN_THEMES[cbnThemeIdx];
+  // Check FORWARD order — last matching region wins (foreground over background)
+  var hitIdx=-1;
+  for(var i=0;i<theme.regions.length;i++){
+    if(cbnPointInPoly(x,y,theme.regions[i].poly)){
+      hitIdx=i; // keep going so foreground regions (later in array) override
+    }
+  }
+  if(hitIdx>=0){
+    cbnUserColors[hitIdx]=cbnActiveColor;
+    cbnDraw();
+    cbnCheckComplete();
+    return;
+  }
+  showMsg('cbn-msg','no','Tap inside a numbered region!');
+}
+
+function cbnPointInPoly(x,y,poly){
+  var inside=false;
+  for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+    var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+
+function cbnDraw(){
+  if(!cbnCtx)return;
+  var theme=CBN_THEMES[cbnThemeIdx];
+  cbnCtx.clearRect(0,0,340,340);
+  cbnCtx.fillStyle=theme.bg;
+  cbnCtx.fillRect(0,0,340,340);
+  // Draw regions in forward order (background first, foreground on top)
+  theme.regions.forEach(function(r,i){
+    var colorNum=cbnUserColors[i];
+    var filled=colorNum!==undefined;
+    var correct=filled&&(colorNum===r.n);
+    // Fill
+    if(filled){
+      var ce=CBN_PALETTE.find(function(c){return c.n===colorNum;});
+      cbnCtx.fillStyle=ce?ce.hex:'#ccc';
+    } else {
+      cbnCtx.fillStyle='#f0f0f0';
+    }
+    cbnCtx.beginPath();
+    cbnCtx.moveTo(r.poly[0][0],r.poly[0][1]);
+    for(var p=1;p<r.poly.length;p++)cbnCtx.lineTo(r.poly[p][0],r.poly[p][1]);
+    cbnCtx.closePath();
+    cbnCtx.fill();
+    // Outline
+    cbnCtx.strokeStyle=correct?'rgba(46,66,40,.35)':'rgba(80,80,80,.4)';
+    cbnCtx.lineWidth=correct?1:2;
+    cbnCtx.stroke();
+    // Number label (only if not correctly filled)
+    if(!correct){
+      var cx=r.poly.reduce(function(s,p){return s+p[0];},0)/r.poly.length;
+      var cy=r.poly.reduce(function(s,p){return s+p[1];},0)/r.poly.length;
+      // Drop shadow for readability
+      cbnCtx.fillStyle='rgba(255,255,255,.7)';
+      cbnCtx.font='bold 16px Outfit, sans-serif';
+      cbnCtx.textAlign='center';
+      cbnCtx.textBaseline='middle';
+      cbnCtx.fillText(r.n,cx+1,cy+1);
+      cbnCtx.fillStyle=filled?'rgba(0,0,0,.5)':'rgba(0,0,0,.75)';
+      cbnCtx.fillText(r.n,cx,cy);
+    }
+  });
+}
+
+function cbnCheckComplete(){
+  var theme=CBN_THEMES[cbnThemeIdx];
+  var total=theme.regions.length;
+  var correct=0;
+  var numCorrect={},numTotal={};
+  theme.regions.forEach(function(r,i){
+    numTotal[r.n]=(numTotal[r.n]||0)+1;
+    if(cbnUserColors[i]===r.n){correct++;numCorrect[r.n]=(numCorrect[r.n]||0)+1;}
+  });
+  $('cbn-progress').textContent=correct+' of '+total+' regions correct';
+  Object.keys(numTotal).forEach(function(n){
+    var sw=$('cbn-sw-'+n);
+    if(sw)sw.classList.toggle('done',numCorrect[n]===numTotal[n]);
+  });
+  if(correct===total){
+    showMsg('cbn-msg','ok','🎉 Beautiful! You colored the whole picture correctly! Well done!');
+    playTone(659,.5,.15);
+    setTimeout(function(){playTone(784,.4,.12);},300);
+    logGame('Color by Number',theme.name+' completed');
+    saveBest('colornum',correct);
+  }
+}
+
+var _cbnInited=false;
+var _origShowGame=showGame;
+showGame=function(id,el){
+  _origShowGame(id,el);
+  if(id==='colornum'&&!_cbnInited){_cbnInited=true;setTimeout(cbnInit,60);}
+};
+
+// ===================== NICKNAME / PROFILE SYSTEM =====================
+var AVATARS=['🌿','🌸','🦋','🌻','🐦','🌺','🍀','🌈','⭐','🦊','🐢','🌙','🎵','🍎','🌊'];
+var mgProfile={name:'',avatar:'🌿'};
+var pickedAvatar='🌿';
+
+function initProfile(){
+  var saved=lsj('mg_profile');
+  if(saved&&saved.name){
+    mgProfile=saved;
+    showProfileChip();
+  } else {
+    setTimeout(openNicknameModal,800);
+  }
+}
+
+function openNicknameModal(){
+  buildAvatarRow();
+  var inp=$('nickname-inp');
+  if(inp&&mgProfile.name)inp.value=mgProfile.name;
+  pickedAvatar=mgProfile.avatar||'🌿';
+  highlightAvatar(pickedAvatar);
+  $('nickname-modal').classList.add('open');
+  setTimeout(function(){if(inp)inp.focus();},100);
+}
+
+function buildAvatarRow(){
+  var row=$('avatar-row');if(!row)return;
+  row.innerHTML='';
+  AVATARS.forEach(function(av){
+    var btn=document.createElement('button');
+    btn.className='av-opt'+(av===pickedAvatar?' picked':'');
+    btn.textContent=av;btn.dataset.av=av;
+    btn.setAttribute('aria-label','Avatar '+av);
+    btn.setAttribute('aria-pressed',av===pickedAvatar?'true':'false');
+    btn.addEventListener('click',function(){pickedAvatar=av;highlightAvatar(av);});
+    row.appendChild(btn);
+  });
+}
+
+function highlightAvatar(av){
+  document.querySelectorAll('.av-opt').forEach(function(b){
+    b.classList.toggle('picked',b.dataset.av===av);
+    b.setAttribute('aria-pressed',b.dataset.av===av?'true':'false');
+  });
+}
+
+function saveNickname(){
+  var inp=$('nickname-inp');
+  var name=(inp?inp.value.trim():'').slice(0,20)||'Friend';
+  mgProfile={name:name,avatar:pickedAvatar};
+  lsj('mg_profile',mgProfile);
+  $('nickname-modal').classList.remove('open');
+  showProfileChip();
+  playTone(523,.3,.1);
+}
+
+function skipNickname(){
+  $('nickname-modal').classList.remove('open');
+  if(!mgProfile.name){mgProfile={name:'Friend',avatar:'🌿'};}
+}
+
+function showProfileChip(){
+  var chip=$('profile-chip');if(!chip)return;
+  chip.style.display='flex';
+  var av=$('profile-av');if(av)av.textContent=mgProfile.avatar||'🌿';
+  var nm=$('profile-name');if(nm)nm.textContent=mgProfile.name||'You';
+}
+
+document.addEventListener('click',function(e){
+  var modal=$('nickname-modal');
+  if(modal&&modal.classList.contains('open')&&e.target===modal)
+    modal.classList.remove('open');
+});
+
+document.addEventListener('keydown',function(e){
+  var modal=$('nickname-modal');
+  if(e.key==='Enter'&&modal&&modal.classList.contains('open'))saveNickname();
+  if(e.key==='Escape'&&modal&&modal.classList.contains('open'))skipNickname();
+});
+
+initProfile();
+
 </script>
+
+<!-- NICKNAME MODAL -->
+<div class="nickname-modal-bg" id="nickname-modal" role="dialog" aria-modal="true" aria-label="Set your name">
+  <div class="nickname-modal">
+    <div style="font-size:2.5rem;margin-bottom:.5rem;">🌿</div>
+    <h2>Welcome to Mind Garden!</h2>
+    <p>What should we call you? Pick a fun avatar too!</p>
+    <input class="nickname-inp" id="nickname-inp" type="text" maxlength="20" placeholder="Your name or nickname" aria-label="Enter your name"/>
+    <div class="avatar-row" id="avatar-row"></div>
+    <button class="btn bgreen" style="width:100%;justify-content:center;font-size:1rem;padding:.75rem;" onclick="saveNickname()">Let's play! 🌱</button>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:.5rem;font-size:.82rem;" onclick="skipNickname()">Skip for now</button>
+  </div>
+</div>
 </body>
 </html>
